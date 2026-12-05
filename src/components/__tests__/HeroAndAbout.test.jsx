@@ -67,6 +67,22 @@ describe('Navbar, Hero, and AboutSection', () => {
     expect(Number(img?.getAttribute('height'))).toBeGreaterThan(0)
   })
 
+  it('falls back to MLH monogram when profileImage triggers onError', () => {
+    const { container } = render(
+      <Hero
+        owner={{ ...portfolioData.owner, profileImage: './missing-photo.jpg' }}
+        systemFlow={portfolioData.systemFlow}
+      />
+    )
+    const img = container.querySelector('img')
+    expect(img).not.toBeNull()
+
+    fireEvent.error(img)
+
+    expect(container.querySelector('img')).toBeNull()
+    expect(screen.getByText('MLH')).toBeInTheDocument()
+  })
+
   it('hides GPA when showGpa is false and displays GPA when showGpa is true', () => {
     const { rerender } = render(<AboutSection about={portfolioData.about} />)
 

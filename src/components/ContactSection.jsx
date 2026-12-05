@@ -10,7 +10,7 @@ import {
 
 const CURRENT_YEAR = new Intl.DateTimeFormat('id-ID', { year: 'numeric' }).format(new Date())
 
-export function ContactSection({ contact, ownerName }) {
+export function ContactSection({ contact }) {
   const [copyStatus, setCopyStatus] = useState('')
   const [copied, setCopied] = useState(false)
   const resetTimerRef = useRef(null)
@@ -49,7 +49,7 @@ export function ContactSection({ contact, ownerName }) {
   const linkedinUrl = typeof contact.linkedinUrl === 'string' ? contact.linkedinUrl.trim() : ''
 
   return (
-    <footer id="kontak" className="scroll-mt-24 pt-16 pb-12 sm:pt-20">
+    <section id="kontak" className="scroll-mt-24 pt-16 pb-12 sm:pt-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="blueprint-panel rounded-lg p-6 sm:p-10">
           <div className="flex items-baseline gap-3">
@@ -200,10 +200,18 @@ export function ContactSection({ contact, ownerName }) {
             {copyStatus}
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[var(--border-line)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center">
+export function SiteFooter({ ownerName }) {
+  return (
+    <footer className="pb-12">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-[var(--border-line)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center">
           <p>
-            © {CURRENT_YEAR} <span translate="no">{ownerName}</span>. Built with React &amp; Tailwind CSS.
+            © {CURRENT_YEAR} <span translate="no">{ownerName}</span> · Palembang, ID
           </p>
           <p translate="no" className="font-mono-spec">
             INFORMATION SYSTEMS · UNIV. MULTI DATA PALEMBANG

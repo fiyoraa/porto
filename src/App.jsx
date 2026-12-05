@@ -5,7 +5,7 @@ import { Hero } from './components/Hero.jsx'
 import { AboutSection } from './components/AboutSection.jsx'
 import { CapabilitiesSection } from './components/CapabilitiesSection.jsx'
 import { ProjectsSection } from './components/ProjectsSection.jsx'
-import { ContactSection } from './components/ContactSection.jsx'
+import { ContactSection, SiteFooter } from './components/ContactSection.jsx'
 
 export function App() {
   const { theme, toggleTheme } = useTheme()
@@ -33,12 +33,10 @@ export function App() {
           pillars={portfolioData.pillars}
         />
         <ProjectsSection projects={portfolioData.projects} />
+        <ContactSection contact={portfolioData.contact} />
       </main>
 
-      <ContactSection
-        contact={portfolioData.contact}
-        ownerName={portfolioData.owner.fullName}
-      />
+      <SiteFooter ownerName={portfolioData.owner.fullName} />
     </div>
   )
 }

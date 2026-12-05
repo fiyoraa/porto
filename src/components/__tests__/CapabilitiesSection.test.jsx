@@ -36,4 +36,25 @@ describe('CapabilitiesSection', () => {
     expect(flowButton).toHaveAttribute('aria-pressed', 'false')
     expect(dataPillar).toHaveAttribute('data-highlighted', 'neutral')
   })
+
+  it('highlights capability pillar on hover and resets on mouseLeave when not locked by click', () => {
+    const { container } = render(
+      <CapabilitiesSection
+        systemFlow={portfolioData.systemFlow}
+        pillars={portfolioData.pillars}
+      />
+    )
+
+    const appFlowButton = screen.getByRole('button', { name: /02.*Web & OOP/i })
+    const appPillar = container.querySelector('[data-pillar-id="app"]')
+    const dataPillar = container.querySelector('[data-pillar-id="data"]')
+
+    fireEvent.mouseEnter(appFlowButton)
+    expect(appFlowButton).toHaveAttribute('aria-pressed', 'false')
+    expect(appPillar).toHaveAttribute('data-highlighted', 'true')
+    expect(dataPillar).toHaveAttribute('data-highlighted', 'false')
+
+    fireEvent.mouseLeave(appFlowButton)
+    expect(appPillar).toHaveAttribute('data-highlighted', 'neutral')
+  })
 })

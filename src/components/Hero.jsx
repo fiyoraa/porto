@@ -1,10 +1,13 @@
+import { useState } from 'react'
 import { ArrowDownIcon } from './Icons.jsx'
 
 function IdentitySpecCard({ owner, systemFlow }) {
+  const [failedSrc, setFailedSrc] = useState(null)
   const imageSrc =
     typeof owner.profileImage === 'string' && owner.profileImage.trim().length > 0
       ? owner.profileImage.trim()
       : null
+  const showImage = imageSrc !== null && failedSrc !== imageSrc
 
   return (
     <aside
@@ -20,7 +23,7 @@ function IdentitySpecCard({ owner, systemFlow }) {
         </span>
       </div>
 
-      {imageSrc ? (
+      {showImage ? (
         <div className="mt-4 overflow-hidden rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)]">
           <img
             src={imageSrc}
@@ -28,11 +31,12 @@ function IdentitySpecCard({ owner, systemFlow }) {
             width={320}
             height={380}
             fetchPriority="high"
+            onError={() => setFailedSrc(imageSrc)}
             className="h-64 w-full object-cover"
           />
         </div>
       ) : (
-        <div className="mt-4 flex items-center justify-between rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)] px-5 py-6">
+        <div className="mt-4 flex flex-col items-start gap-3 rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)] px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-mono-spec text-[11px] text-[var(--ink-muted)]">IDENTITY MONOGRAM</p>
             <p
@@ -42,7 +46,7 @@ function IdentitySpecCard({ owner, systemFlow }) {
               {owner.initials}
             </p>
           </div>
-          <div className="text-right">
+          <div className="sm:text-right">
             <p className="font-mono-spec text-[11px] text-[var(--ink-muted)]">ACADEMIC TRACK</p>
             <p className="mt-1 text-sm font-semibold text-[var(--ink-primary)]">
               Information Systems

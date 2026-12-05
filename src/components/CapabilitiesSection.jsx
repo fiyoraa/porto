@@ -2,10 +2,13 @@ import { Fragment, useState } from 'react'
 
 export function CapabilitiesSection({ systemFlow, pillars }) {
   const [activePillarId, setActivePillarId] = useState(null)
+  const [hoveredPillarId, setHoveredPillarId] = useState(null)
 
   function handleSelectPillar(pillarId) {
     setActivePillarId((prev) => (prev === pillarId ? null : pillarId))
   }
+
+  const effectivePillarId = activePillarId ?? hoveredPillarId
 
   return (
     <section
@@ -59,6 +62,10 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleSelectPillar(node.id)}
+                  onMouseEnter={() => setHoveredPillarId(node.id)}
+                  onMouseLeave={() =>
+                    setHoveredPillarId((prev) => (prev === node.id ? null : prev))
+                  }
                   className={`flex flex-1 cursor-pointer items-center justify-between gap-3 rounded-md border px-4 py-3 text-left transition-[border-color,background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] ${
                     isSelected
                       ? 'border-[var(--accent-primary)] bg-[var(--accent-tint)] text-[var(--accent-text)]'
@@ -90,9 +97,9 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {pillars.map((pillar) => {
             const highlightState =
-              activePillarId === null
+              effectivePillarId === null
                 ? 'neutral'
-                : activePillarId === pillar.id
+                : effectivePillarId === pillar.id
                   ? 'true'
                   : 'false'
 
