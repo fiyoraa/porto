@@ -20,11 +20,11 @@ export function Hero({ owner }) {
             <img
               src={imageSrc}
               alt={`Foto profil ${owner.fullName}`}
-              width={96}
-              height={96}
+              width={120}
+              height={160}
               fetchPriority="high"
               onError={() => setFailedSrc(imageSrc)}
-              className="h-24 w-24 shrink-0 rounded-sm border border-[var(--border-strong)] object-cover"
+              className="h-40 w-[7.5rem] shrink-0 rounded-sm border border-[var(--border-strong)] object-cover object-[50%_35%]"
             />
           ) : (
             <span

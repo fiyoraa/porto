@@ -11,7 +11,7 @@ describe('portfolioData', () => {
     expect(portfolioData.owner.roleSubtitle).toBe(
       'Information Systems Student · Universitas Multi Data Palembang'
     )
-    expect(portfolioData.owner.profileImage).toBeNull()
+    expect(portfolioData.owner.profileImage).toBe('./profile.jpg')
     expect(portfolioData.about.showGpa).toBe(false)
     expect(portfolioData.about.gpa).toBe('3.63 / 4.00')
   })

@@ -19,7 +19,7 @@ export const portfolioData = {
     roleSubtitle: 'Information Systems Student · Universitas Multi Data Palembang',
     heroIntro:
       'Mahasiswa Sistem Informasi yang senang mempelajari bagaimana proses bisnis, perancangan basis data, dan aplikasi web saling terhubung menjadi solusi digital yang rapi dan berguna. Saat ini aktif mengeksplorasi proyek pengembangan sistem serta terbuka untuk kesempatan magang (internship) di bidang IT maupun Sistem Informasi.',
-    profileImage: null,
+    profileImage: './profile.jpg',
   },
 
   about: {
