@@ -1,11 +1,12 @@
 import { portfolioData } from './data/portfolioData.js'
 import { useTheme } from './hooks/useTheme.js'
-import { Navbar } from './components/Navbar.jsx'
+import { EditionBar } from './components/EditionBar.jsx'
 import { Hero } from './components/Hero.jsx'
-import { AboutSection } from './components/AboutSection.jsx'
+import { ProfileSection } from './components/ProfileSection.jsx'
 import { CapabilitiesSection } from './components/CapabilitiesSection.jsx'
 import { ProjectsSection } from './components/ProjectsSection.jsx'
 import { ContactSection, SiteFooter } from './components/ContactSection.jsx'
+import { FloatingDock } from './components/FloatingDock.jsx'
 
 export function App() {
   const { theme, toggleTheme } = useTheme()
@@ -19,15 +20,11 @@ export function App() {
         Lewati ke konten utama
       </a>
 
-      <Navbar
-        brand={portfolioData.owner.shortBrand}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+      <EditionBar owner={portfolioData.owner} />
 
       <main id="main-content">
-        <Hero owner={portfolioData.owner} systemFlow={portfolioData.systemFlow} />
-        <AboutSection about={portfolioData.about} />
+        <Hero owner={portfolioData.owner} />
+        <ProfileSection about={portfolioData.about} />
         <CapabilitiesSection
           systemFlow={portfolioData.systemFlow}
           pillars={portfolioData.pillars}
@@ -37,6 +34,8 @@ export function App() {
       </main>
 
       <SiteFooter ownerName={portfolioData.owner.fullName} />
+
+      <FloatingDock theme={theme} onToggleTheme={toggleTheme} />
     </div>
   )
 }

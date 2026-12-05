@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  ArrowUpRightIcon,
-  CheckIcon,
-  CopyIcon,
-  InstagramIcon,
-  MailIcon,
-  WhatsAppIcon,
-} from './Icons.jsx'
+import { CheckIcon, CopyIcon } from './Icons.jsx'
 
 const CURRENT_YEAR = new Intl.DateTimeFormat('id-ID', { year: 'numeric' }).format(new Date())
+
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]'
+
+const linkClass = `font-semibold text-[var(--accent-text)] underline decoration-[var(--accent-border)] underline-offset-4 transition-[color] duration-150 hover:text-[var(--accent-hover)] ${focusRing}`
 
 export function ContactSection({ contact }) {
   const [copyStatus, setCopyStatus] = useState('')
@@ -38,7 +36,6 @@ export function ContactSection({ contact }) {
       setCopied(false)
       setCopyStatus(`Salin manual alamat email: ${contact.email}`)
     }
-
     resetTimerRef.current = setTimeout(() => {
       setCopied(false)
       setCopyStatus('')
@@ -49,156 +46,102 @@ export function ContactSection({ contact }) {
   const linkedinUrl = typeof contact.linkedinUrl === 'string' ? contact.linkedinUrl.trim() : ''
 
   return (
-    <section id="kontak" className="scroll-mt-24 pt-16 pb-12 sm:pt-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="blueprint-panel rounded-lg p-6 sm:p-10">
-          <div className="flex items-baseline gap-3">
-            <span
-              translate="no"
-              className="font-mono-spec text-xs font-semibold text-[var(--accent-text)]"
-            >
-              04 //
-            </span>
-            <h2 className="font-editorial text-3xl font-semibold tracking-tight text-balance text-[var(--ink-primary)] sm:text-4xl">
-              {contact.heading}
-            </h2>
+    <section
+      id="kontak"
+      className="scroll-mt-8 border-t border-[var(--border-strong)] py-14 sm:py-16"
+    >
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <h2 className="font-editorial text-3xl font-semibold tracking-tight text-balance text-[var(--ink-primary)] sm:text-4xl">
+          {contact.heading}
+        </h2>
+        <p className="font-editorial mt-4 max-w-[58ch] text-lg leading-[1.75] text-[var(--ink-secondary)]">
+          {contact.description}
+        </p>
+
+        <dl className="mt-8 divide-y divide-dashed divide-[var(--border-line)] border-y border-[var(--border-line)]">
+          <div className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-6">
+            <dt className="font-mono-spec text-xs font-semibold text-[var(--ink-muted)]">Email</dt>
+            <dd className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span translate="no" className="break-all text-sm font-semibold text-[var(--ink-primary)]">
+                {contact.email}
+              </span>
+              <a href={`mailto:${contact.email}`} className={`text-sm ${linkClass}`}>
+                Kirim Email
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[var(--border-strong)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
+              >
+                {copied ? <CheckIcon className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
+                <span>{copied ? 'Email Tersalin' : 'Salin Email'}</span>
+              </button>
+            </dd>
           </div>
 
-          <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-            {contact.description}
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Email Card */}
-            <div className="flex flex-col justify-between rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] p-4">
-              <div>
-                <div className="flex items-center gap-2 text-[var(--accent-text)]">
-                  <MailIcon className="h-4 w-4" />
-                  <span translate="no" className="font-mono-spec text-xs font-semibold">
-                    EMAIL
-                  </span>
-                </div>
-                <p
-                  translate="no"
-                  className="mt-2 break-all text-sm font-semibold text-[var(--ink-primary)]"
-                >
-                  {contact.email}
-                </p>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-1.5 rounded bg-[var(--accent-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-                >
-                  Kirim Email
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-                >
-                  {copied ? <CheckIcon className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
-                  <span>{copied ? 'Email Tersalin' : 'Salin Email'}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* WhatsApp Card */}
-            <a
-              href={contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] p-4 transition-[border-color,background-color] duration-150 hover:border-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-            >
-              <div>
-                <div className="flex items-center justify-between text-[var(--accent-text)]">
-                  <span className="inline-flex items-center gap-2">
-                    <WhatsAppIcon className="h-4 w-4" />
-                    <span translate="no" className="font-mono-spec text-xs font-semibold">
-                      WHATSAPP
-                    </span>
-                  </span>
-                  <ArrowUpRightIcon className="h-4 w-4" />
-                </div>
-                <p
-                  translate="no"
-                  className="font-mono-spec mt-2 text-sm font-semibold text-[var(--ink-primary)]"
-                >
-                  {contact.whatsappDisplay}
-                </p>
-              </div>
-              <span className="mt-4 text-xs font-medium text-[var(--ink-secondary)] group-hover:text-[var(--accent-text)]">
-                Chat langsung via WhatsApp
+          <div className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-6">
+            <dt className="font-mono-spec text-xs font-semibold text-[var(--ink-muted)]">WhatsApp</dt>
+            <dd className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span translate="no" className="font-mono-spec text-sm font-semibold text-[var(--ink-primary)]">
+                {contact.whatsappDisplay}
               </span>
-            </a>
-
-            {/* Instagram Card */}
-            <a
-              href={contact.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] p-4 transition-[border-color,background-color] duration-150 hover:border-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-            >
-              <div>
-                <div className="flex items-center justify-between text-[var(--accent-text)]">
-                  <span className="inline-flex items-center gap-2">
-                    <InstagramIcon className="h-4 w-4" />
-                    <span translate="no" className="font-mono-spec text-xs font-semibold">
-                      INSTAGRAM
-                    </span>
-                  </span>
-                  <ArrowUpRightIcon className="h-4 w-4" />
-                </div>
-                <p
-                  translate="no"
-                  className="font-mono-spec mt-2 text-sm font-semibold text-[var(--ink-primary)]"
-                >
-                  {contact.instagramHandle}
-                </p>
-              </div>
-              <span className="mt-4 text-xs font-medium text-[var(--ink-secondary)] group-hover:text-[var(--accent-text)]">
-                Lihat profil Instagram
-              </span>
-            </a>
+              <a
+                href={contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-sm ${linkClass}`}
+              >
+                Chat via WhatsApp
+              </a>
+            </dd>
           </div>
 
-          {githubUrl || linkedinUrl ? (
-            <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-dashed border-[var(--border-line)] pt-4">
-              {githubUrl ? (
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-spec inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-                >
-                  <span translate="no">GitHub</span>
-                  <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                </a>
-              ) : null}
+          <div className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-6">
+            <dt className="font-mono-spec text-xs font-semibold text-[var(--ink-muted)]">Instagram</dt>
+            <dd className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span translate="no" className="font-mono-spec text-sm font-semibold text-[var(--ink-primary)]">
+                {contact.instagramHandle}
+              </span>
+              <a
+                href={contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-sm ${linkClass}`}
+              >
+                Buka Instagram
+              </a>
+            </dd>
+          </div>
 
-              {linkedinUrl ? (
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-spec inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-                >
-                  <span translate="no">LinkedIn</span>
-                  <ArrowUpRightIcon className="h-3.5 w-3.5" />
+          {githubUrl ? (
+            <div className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <dt className="font-mono-spec text-xs font-semibold text-[var(--ink-muted)]">GitHub</dt>
+              <dd>
+                <a href={githubUrl} target="_blank" rel="noopener noreferrer" className={`text-sm ${linkClass}`}>
+                  {githubUrl}
                 </a>
-              ) : null}
+              </dd>
             </div>
           ) : null}
 
-          <div
-            role="status"
-            aria-live="polite"
-            className="font-mono-spec mt-4 min-h-5 text-xs font-medium text-[var(--accent-text)]"
-          >
-            {copyStatus}
-          </div>
+          {linkedinUrl ? (
+            <div className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <dt className="font-mono-spec text-xs font-semibold text-[var(--ink-muted)]">LinkedIn</dt>
+              <dd>
+                <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className={`text-sm ${linkClass}`}>
+                  {linkedinUrl}
+                </a>
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+
+        <div
+          role="status"
+          aria-live="polite"
+          className="font-mono-spec mt-4 min-h-5 text-xs font-medium text-[var(--accent-text)]"
+        >
+          {copyStatus}
         </div>
       </div>
     </section>
@@ -207,16 +150,14 @@ export function ContactSection({ contact }) {
 
 export function SiteFooter({ ownerName }) {
   return (
-    <footer className="pb-12">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-2 border-t border-[var(--border-line)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center">
-          <p>
-            © {CURRENT_YEAR} <span translate="no">{ownerName}</span> · Palembang, ID
-          </p>
-          <p translate="no" className="font-mono-spec">
-            INFORMATION SYSTEMS · UNIV. MULTI DATA PALEMBANG
-          </p>
-        </div>
+    <footer className="border-t border-[var(--border-line)] pt-6 pb-28">
+      <div className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-2 px-5 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-8">
+        <p>
+          © {CURRENT_YEAR} <span translate="no">{ownerName}</span> · Palembang, ID
+        </p>
+        <p translate="no" className="font-mono-spec">
+          Information Systems · Univ. Multi Data Palembang
+        </p>
       </div>
     </footer>
   )

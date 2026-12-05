@@ -33,6 +33,23 @@ export function MoonIcon({ className = 'w-4 h-4' }) {
   )
 }
 
+export function ArrowUpIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  )
+}
+
 export function ArrowDownIcon({ className = 'w-4 h-4' }) {
   return (
     <svg

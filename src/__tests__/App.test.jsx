@@ -11,25 +11,27 @@ describe('App integration', () => {
     window.localStorage.clear()
   })
 
-  it('renders skip link, main landmark containing #kontak, Palembang footer, and toggles light/dark theme', () => {
+  it('renders the journal layout: skip link, main sections, bottom dock, no top navbar, theme toggle', () => {
     const { container } = render(<App />)
 
-    const skipLink = screen.getByRole('link', { name: /lewati ke konten utama/i })
-    expect(skipLink).toHaveAttribute('href', '#main-content')
+    expect(screen.getByRole('link', { name: /lewati ke konten utama/i })).toHaveAttribute(
+      'href',
+      '#main-content'
+    )
 
     const main = container.querySelector('main#main-content')
     expect(main).not.toBeNull()
-    expect(main?.querySelector('#tentang')).not.toBeNull()
-    expect(main?.querySelector('#capabilities')).not.toBeNull()
-    expect(main?.querySelector('#proyek')).not.toBeNull()
-    expect(main?.querySelector('#kontak')).not.toBeNull()
+    for (const id of ['profil', 'capabilities', 'proyek', 'kontak']) {
+      expect(main?.querySelector(`#${id}`)).not.toBeNull()
+    }
 
-    const footer = container.querySelector('footer')
-    expect(footer?.textContent).toMatch(/Palembang,\s*ID/i)
+    expect(container.querySelector('header')).toBeNull()
+    const dock = screen.getByRole('navigation', { name: /navigasi utama/i })
+    expect(dock.className).toMatch(/fixed/)
+    expect(container.querySelector('footer')?.textContent).toMatch(/Palembang,\s*ID/i)
 
     expect(document.documentElement.dataset.theme).toBe('light')
-    const themeToggle = screen.getByRole('button', { name: /ganti ke mode gelap/i })
-    fireEvent.click(themeToggle)
+    fireEvent.click(screen.getByRole('button', { name: /ganti ke mode gelap/i }))
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
