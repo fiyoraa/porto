@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #F4EFE6;
+  --bg-elevated: rgba(255, 255, 255, 0.76);
+  --bg-nav: rgba(250, 247, 242, 0.88);
+  --border-line: #D6D3D1;
+  --border-strong: #A8A29E;
+  --grid-line: rgba(28, 25, 23, 0.045);
+  --ink-primary: #1C1917;
+  --ink-secondary: #57534E;
+  --ink-muted: #78716C;
+  --accent-primary: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-text: #9A3412;
+  --accent-tint: #FFEDD5;
+  --accent-border: #FDBA74;
+  --accent-contrast: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #141210;
+  --bg-surface: #1E1B18;
+  --bg-elevated: rgba(30, 27, 24, 0.86);
+  --bg-nav: rgba(20, 18, 16, 0.88);
+  --border-line: #332E2A;
+  --border-strong: #57534E;
+  --grid-line: rgba(245, 240, 232, 0.045);
+  --ink-primary: #F5F0E8;
+  --ink-secondary: #A8A29E;
+  --ink-muted: #78716C;
+  --accent-primary: #EA580C;
+  --accent-hover: #F97316;
+  --accent-text: #FB923C;
+  --accent-tint: rgba(234, 88, 12, 0.16);
+  --accent-border: rgba(251, 146, 60, 0.42);
+  --accent-contrast: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: rgba(194, 65, 12, 0.14);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.font-editorial {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+.font-mono-spec {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural drafting corner registration ticks */
+.blueprint-panel {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-line);
+}
+
+.blueprint-panel::before,
+.blueprint-panel::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--accent-primary);
+}
+
+.blueprint-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent-primary);
+  border-left: 2px solid var(--accent-primary);
+}
+
+.blueprint-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent-primary);
+  border-right: 2px solid var(--accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
