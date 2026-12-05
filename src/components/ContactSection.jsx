@@ -50,7 +50,7 @@ export function ContactSection({ contact }) {
       id="kontak"
       className="scroll-mt-8 border-t border-[var(--border-strong)] py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <h2 className="font-editorial text-3xl font-semibold tracking-tight text-balance text-[var(--ink-primary)] sm:text-4xl">
           {contact.heading}
         </h2>
@@ -151,7 +151,7 @@ export function ContactSection({ contact }) {
 export function SiteFooter({ ownerName }) {
   return (
     <footer className="border-t border-[var(--border-line)] pt-6 pb-28">
-      <div className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-2 px-5 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-8">
+      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-5 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-8">
         <p>
           © {CURRENT_YEAR} <span translate="no">{ownerName}</span> · Palembang, ID
         </p>

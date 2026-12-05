@@ -39,8 +39,10 @@ describe('FloatingDock, Hero, and ProfileSection', () => {
     const img = container.querySelector('img')
     expect(img).toHaveAttribute('src', './profile.jpg')
     expect(img?.getAttribute('alt')?.length).toBeGreaterThan(5)
-    expect(Number(img?.getAttribute('width'))).toBeGreaterThan(0)
+    expect(Number(img?.getAttribute('width'))).toBeGreaterThanOrEqual(1000)
     expect(Number(img?.getAttribute('height'))).toBeGreaterThan(0)
+    expect(img?.parentElement?.className).toMatch(/aspect-/)
+    expect(screen.getByText(/Fig\. 01/)).toBeInTheDocument()
 
     fireEvent.error(img)
     expect(container.querySelector('img')).toBeNull()

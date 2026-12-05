@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'portoo-theme:v1'
-const LIGHT_META_COLOR = '#FAF7F2'
-const DARK_META_COLOR = '#141210'
+const LIGHT_META_COLOR = '#F3EFE6'
+const DARK_META_COLOR = '#0F1311'
 
 function readInitialTheme() {
   if (typeof window === 'undefined') {
-    return 'light'
+    return 'dark'
   }
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY)
@@ -17,7 +17,7 @@ function readInitialTheme() {
     // Ignore restricted localStorage access in private/sandboxed browsing
   }
   const domTheme = document.documentElement?.dataset?.theme
-  return domTheme === 'dark' ? 'dark' : 'light'
+  return domTheme === 'light' ? 'light' : 'dark'
 }
 
 function applyThemeToDom(theme) {

@@ -32,7 +32,7 @@ export function ProjectsSection({ projects }) {
       id="proyek"
       className="scroll-mt-8 border-t border-[var(--border-strong)] py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <h2 className="font-editorial text-3xl font-semibold tracking-tight text-balance text-[var(--ink-primary)] sm:text-4xl">
           Arsip Proyek
         </h2>

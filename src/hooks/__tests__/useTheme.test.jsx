@@ -13,7 +13,7 @@ function ThemeProbe() {
 
 describe('useTheme', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<meta name="theme-color" content="#FAF7F2" />'
+    document.head.innerHTML = '<meta name="theme-color" content="#0F1311" />'
     delete document.documentElement.dataset.theme
     document.documentElement.style.colorScheme = ''
     window.localStorage.clear()
@@ -23,22 +23,25 @@ describe('useTheme', () => {
     vi.restoreAllMocks()
   })
 
-  it('defaults to light theme and syncs dataset, colorScheme, storage, and meta theme-color on toggle', () => {
+  it('defaults to dark theme and syncs dataset, colorScheme, storage, and meta theme-color on toggle', () => {
     render(<ThemeProbe />)
 
     const btn = screen.getByRole('button')
-    expect(btn).toHaveTextContent('Theme: light')
-    expect(document.documentElement.dataset.theme).toBe('light')
-    expect(document.documentElement.style.colorScheme).toBe('light')
-
-    fireEvent.click(btn)
-
     expect(btn).toHaveTextContent('Theme: dark')
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(document.documentElement.style.colorScheme).toBe('dark')
-    expect(window.localStorage.getItem('portoo-theme:v1')).toBe('dark')
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
-      '#141210'
+      '#0F1311'
+    )
+
+    fireEvent.click(btn)
+
+    expect(btn).toHaveTextContent('Theme: light')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(document.documentElement.style.colorScheme).toBe('light')
+    expect(window.localStorage.getItem('portoo-theme:v1')).toBe('light')
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
+      '#F3EFE6'
     )
   })
 
@@ -52,10 +55,10 @@ describe('useTheme', () => {
 
     render(<ThemeProbe />)
     const btn = screen.getByRole('button')
-    expect(btn).toHaveTextContent('Theme: light')
+    expect(btn).toHaveTextContent('Theme: dark')
 
     fireEvent.click(btn)
-    expect(btn).toHaveTextContent('Theme: dark')
-    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(btn).toHaveTextContent('Theme: light')
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
 })

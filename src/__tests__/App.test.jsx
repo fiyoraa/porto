@@ -6,7 +6,7 @@ import App from '../App.jsx'
 
 describe('App integration', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<meta name="theme-color" content="#FAF7F2" />'
+    document.head.innerHTML = '<meta name="theme-color" content="#0F1311" />'
     delete document.documentElement.dataset.theme
     window.localStorage.clear()
   })
@@ -30,16 +30,17 @@ describe('App integration', () => {
     expect(dock.className).toMatch(/fixed/)
     expect(container.querySelector('footer')?.textContent).toMatch(/Palembang,\s*ID/i)
 
-    expect(document.documentElement.dataset.theme).toBe('light')
-    fireEvent.click(screen.getByRole('button', { name: /ganti ke mode gelap/i }))
     expect(document.documentElement.dataset.theme).toBe('dark')
+    fireEvent.click(screen.getByRole('button', { name: /ganti ke mode terang/i }))
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
 
   it('defines WCAG AA contrast tokens for light and dark themes in index.css', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8')
-    expect(css).toContain('--ink-muted: #655E58;')
+    expect(css).toContain('--ink-muted: #5E655F;')
     const darkBlock = css.split('[data-theme="dark"]')[1] ?? ''
-    expect(darkBlock).toContain('--ink-muted: #A8A29E;')
-    expect(darkBlock).toContain('--accent-contrast: #141210;')
+    expect(darkBlock).toContain('--ink-muted: #99978B;')
+    expect(darkBlock).toContain('--accent-contrast: #12130F;')
+    expect(css).not.toContain('#C2410C')
   })
 })
