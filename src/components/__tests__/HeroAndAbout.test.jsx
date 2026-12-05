@@ -21,7 +21,9 @@ describe('FloatingDock, Hero, and ProfileSection', () => {
   })
 
   it('renders Hero as a single-column masthead with MLH monogram fallback and image handling', () => {
-    const { container, rerender } = render(<Hero owner={portfolioData.owner} />)
+    const { container, rerender } = render(
+      <Hero owner={{ ...portfolioData.owner, profileImage: null }} />
+    )
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Muhammad Luthfi Hilmy' })
