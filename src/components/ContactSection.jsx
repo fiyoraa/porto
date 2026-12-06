@@ -51,7 +51,7 @@ export function ContactSection({ contact, cvUrl }) {
   return (
     <section
       id="kontak"
-      className="scroll-mt-24 border-t border-[var(--border-line)] pt-16 pb-16 sm:pt-20 sm:pb-20"
+      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16 lg:py-20"
     >
       <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
         <div>
@@ -64,11 +64,11 @@ export function ContactSection({ contact, cvUrl }) {
         </div>
 
         <div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href={`mailto:${contact.email}`}
               aria-label={`Kirim email ke ${contact.email}`}
-              className={`inline-flex items-center rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] ${focusRing}`}
+              className={`inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] ${focusRing}`}
             >
               Kirim Email
             </a>
@@ -76,7 +76,7 @@ export function ContactSection({ contact, cvUrl }) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
+              className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
             >
               {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
               <span>{copied ? 'Email Tersalin' : 'Salin Email'}</span>
@@ -87,7 +87,7 @@ export function ContactSection({ contact, cvUrl }) {
                 href={cleanCvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
+                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
               >
                 <FileTextIcon className="h-4 w-4" />
                 <span>Lihat CV (PDF)</span>
@@ -186,7 +186,7 @@ export function ContactSection({ contact, cvUrl }) {
 
 export function SiteFooter({ ownerName }) {
   return (
-    <footer className="border-t border-[var(--border-line)] py-8">
+    <footer className="border-t border-[var(--border-line)] pt-8 pb-24 md:pb-8">
       <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-5 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-8">
         <p>
           © {CURRENT_YEAR} <span translate="no">{ownerName}</span>

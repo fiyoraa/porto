@@ -48,7 +48,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
   return (
     <section
       id="proyek"
-      className="scroll-mt-24 border-t border-[var(--border-line)] pt-16 pb-16 sm:pt-20 sm:pb-20"
+      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16 lg:py-20"
     >
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-balance text-[var(--ink-primary)] sm:text-3xl">
@@ -59,7 +59,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+      <div className="mt-7 grid gap-4 md:grid-cols-2">
         {projects.map((project, index) => {
           const activeLinks = getActiveLinks(project.links)
           const isFeatured = index === 0
@@ -70,7 +70,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
           return (
             <article
               key={project.id}
-              className={`surface-card flex flex-col p-6 sm:p-8 ${isFeatured ? 'lg:col-span-2' : ''}`}
+              className={`surface-card flex flex-col p-5 sm:p-7 lg:p-8 ${isFeatured ? 'md:col-span-2' : ''}`}
             >
               {hasImage ? (
                 <ProjectPreviewImage src={project.image.trim()} title={project.title} />
@@ -126,7 +126,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                               onOpenDemo(project.internalDemo.trim())
                             }
                           }}
-                          className={`inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] sm:text-sm ${focusRing}`}
+                          className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] sm:w-auto ${focusRing}`}
                         >
                           <span>Lihat Simulasi</span>
                           <ArrowUpRightIcon className="h-4 w-4" />

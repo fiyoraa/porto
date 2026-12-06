@@ -32,6 +32,17 @@ describe('App integration', () => {
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 
+  it('renders dedicated mobile bottom thumb navigation alongside tablet/desktop top nav', () => {
+    render(<App />)
+
+    const mobileBottomNav = screen.getByRole('navigation', { name: /navigasi bawah seluler/i })
+    expect(mobileBottomNav.className).toContain('md:hidden')
+    expect(mobileBottomNav.className).toContain('fixed')
+
+    const desktopTopNav = screen.getByRole('navigation', { name: /navigasi utama/i })
+    expect(desktopTopNav.className).toContain('md:flex')
+  })
+
   it('uses Hanken Grotesk + IBM Plex Mono without AI-overused fonts or eyebrow kickers', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8')
     const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8')

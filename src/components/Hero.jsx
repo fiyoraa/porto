@@ -11,28 +11,29 @@ export function Hero({ owner }) {
       ? owner.profileImage.trim()
       : null
   const showImage = imageSrc !== null && failedSrc !== imageSrc
-  const cvUrl = typeof owner.cvUrl === 'string' && owner.cvUrl.trim().length > 0 ? owner.cvUrl.trim() : null
+  const cvUrl =
+    typeof owner.cvUrl === 'string' && owner.cvUrl.trim().length > 0 ? owner.cvUrl.trim() : null
 
   return (
-    <section aria-label="Perkenalan utama" className="pt-12 pb-16 sm:pt-16 sm:pb-20">
-      <div className="grid items-center gap-10 md:grid-cols-[1.35fr_0.85fr] lg:gap-14">
-        <div>
-          <h1 className="text-4xl font-bold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+    <section aria-label="Perkenalan utama" className="pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div className="grid items-center gap-7 md:grid-cols-[1.22fr_0.88fr] md:gap-9 lg:grid-cols-[1.35fr_0.85fr] lg:gap-14">
+        <div className="order-2 md:order-1">
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-4xl md:text-[2.65rem] lg:text-[3.5rem] lg:leading-[1.06]">
             {owner.fullName}
           </h1>
 
-          <p translate="no" className="mt-3 text-base font-medium text-[var(--accent-text)] sm:text-lg">
+          <p translate="no" className="mt-2.5 text-sm font-medium text-[var(--accent-text)] sm:text-base lg:text-lg">
             {owner.roleSubtitle}
           </p>
 
-          <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-[var(--ink-secondary)] sm:text-[1.0625rem]">
+          <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base lg:text-[1.0625rem]">
             {owner.heroIntro}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
             <a
               href="#proyek"
-              className={`inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] ${focusRing}`}
+              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] ${focusRing}`}
             >
               <span>Lihat Proyek</span>
               <ArrowDownIcon className="h-4 w-4" />
@@ -43,7 +44,7 @@ export function Hero({ owner }) {
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
+                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
               >
                 <FileTextIcon className="h-4 w-4" />
                 <span>Lihat CV (PDF)</span>
@@ -52,16 +53,17 @@ export function Hero({ owner }) {
 
             <a
               href="#kontak"
-              className={`px-1 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-[color,text-decoration-color] duration-150 hover:text-[var(--ink-primary)] hover:decoration-[var(--accent-primary)] ${focusRing}`}
+              className={`inline-flex min-h-11 items-center justify-center px-2 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-[color,text-decoration-color] duration-150 hover:text-[var(--ink-primary)] hover:decoration-[var(--accent-primary)] ${focusRing}`}
             >
               Hubungi Saya
             </a>
           </div>
         </div>
 
-        <div className="md:justify-self-end">
+        {/* Mobile: wide compact frame on top; Tablet: medium portrait right; Desktop: full studio portrait */}
+        <div className="order-1 md:order-2 md:justify-self-end">
           {showImage ? (
-            <div className="photo-shadow aspect-[4/5] w-full max-w-[20rem] overflow-hidden rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)]">
+            <div className="photo-shadow aspect-[16/10] max-h-60 w-full overflow-hidden rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)] sm:max-h-72 md:aspect-[4/5] md:max-h-none md:max-w-[16.5rem] lg:max-w-[20rem]">
               <img
                 src={imageSrc}
                 alt={`Foto profil ${owner.fullName}`}
@@ -73,7 +75,7 @@ export function Hero({ owner }) {
               />
             </div>
           ) : (
-            <div className="flex aspect-[4/5] w-full max-w-[20rem] flex-col items-center justify-center rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)] p-8 text-center">
+            <div className="flex aspect-[16/10] max-h-52 w-full flex-col items-center justify-center rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)] p-6 text-center md:aspect-[4/5] md:max-h-none md:max-w-[16.5rem] lg:max-w-[20rem]">
               <span
                 translate="no"
                 className="text-4xl font-bold tracking-tight text-[var(--ink-primary)]"

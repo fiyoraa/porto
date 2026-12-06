@@ -62,7 +62,7 @@ export function CampusRoomLab({ theme, onToggleTheme, onBack }) {
                 onBack()
               }
             }}
-            className={`inline-flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
           >
             <ArrowLeftIcon className="h-4 w-4" />
             <span>Kembali ke Portofolio</span>
@@ -76,7 +76,7 @@ export function CampusRoomLab({ theme, onToggleTheme, onBack }) {
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] transition-[color,border-color] duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] ${focusRing}`}
+              className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] transition-[color,border-color] duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-9 md:w-9 ${focusRing}`}
             >
               {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
             </button>
@@ -200,7 +200,7 @@ export function CampusRoomLab({ theme, onToggleTheme, onBack }) {
                   value={eventTitle}
                   onChange={(e) => setEventTitle(e.target.value)}
                   placeholder="Contoh: Rapat Panitia Kampus…"
-                  className={`mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] ${focusRing}`}
+                  className={`mt-1.5 min-h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] sm:text-sm ${focusRing}`}
                 />
               </div>
             </div>
@@ -250,7 +250,7 @@ export function CampusRoomLab({ theme, onToggleTheme, onBack }) {
                       <button
                         type="button"
                         onClick={() => handleBookSlot(slot)}
-                        className={`mt-4 w-full cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold transition-[background-color,border-color,color] duration-150 ${focusRing} ${
+                        className={`mt-4 min-h-11 w-full cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold transition-[background-color,border-color,color] duration-150 ${focusRing} ${
                           occupied
                             ? 'border border-[var(--border-line)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                             : 'bg-[var(--accent-primary)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]'

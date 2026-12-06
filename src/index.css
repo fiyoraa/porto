@@ -96,6 +96,17 @@ body {
   box-shadow: var(--shadow-photo);
 }
 
+.mobile-safe-bottom {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media print {
+  header,
+  nav[aria-label="Navigasi bawah seluler"] {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

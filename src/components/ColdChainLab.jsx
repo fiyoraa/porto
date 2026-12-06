@@ -181,7 +181,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
                 onBack()
               }
             }}
-            className={`inline-flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
           >
             <ArrowLeftIcon className="h-4 w-4" />
             <span>Kembali ke Portofolio</span>
@@ -195,7 +195,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] transition-[color,border-color] duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] ${focusRing}`}
+              className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] transition-[color,border-color] duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-9 md:w-9 ${focusRing}`}
             >
               {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
             </button>
@@ -219,7 +219,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
         <div
           role="group"
           aria-label="Pilih batch pengiriman farmasi"
-          className="mt-8 grid gap-3 md:grid-cols-3"
+          className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3"
         >
           {COLDCHAIN_SHIPMENTS.map((item) => {
             const active = item.id === shipmentId
@@ -285,7 +285,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setSqlTab(tab.key)}
-                    className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
+                    className={`min-h-10 cursor-pointer rounded-md px-3 py-2 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
                       selected
                         ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
                         : 'bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -362,7 +362,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setMongoTab(tab.key)}
-                    className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
+                    className={`min-h-10 cursor-pointer rounded-md px-3 py-2 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
                       selected
                         ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
                         : 'bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
