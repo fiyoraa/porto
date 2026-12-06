@@ -8,13 +8,18 @@ import { CapabilitiesSection } from './components/CapabilitiesSection.jsx'
 import { ProjectsSection } from './components/ProjectsSection.jsx'
 import { ContactSection, SiteFooter } from './components/ContactSection.jsx'
 import { ColdChainLab } from './components/ColdChainLab.jsx'
+import { SmartQueueLab } from './components/SmartQueueLab.jsx'
+import { CampusRoomLab } from './components/CampusRoomLab.jsx'
+
+const VALID_DEMOS = new Set(['coldchain', 'queue', 'campus-room'])
 
 function readActiveDemoFromUrl() {
   if (typeof window === 'undefined') {
     return null
   }
   const params = new URLSearchParams(window.location.search)
-  return params.get('demo') === 'coldchain' ? 'coldchain' : null
+  const demo = params.get('demo')
+  return VALID_DEMOS.has(demo) ? demo : null
 }
 
 export function App() {
@@ -46,13 +51,15 @@ export function App() {
   }, [])
 
   if (activeDemo === 'coldchain') {
-    return (
-      <ColdChainLab
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onBack={closeDemo}
-      />
-    )
+    return <ColdChainLab theme={theme} onToggleTheme={toggleTheme} onBack={closeDemo} />
+  }
+
+  if (activeDemo === 'queue') {
+    return <SmartQueueLab theme={theme} onToggleTheme={toggleTheme} onBack={closeDemo} />
+  }
+
+  if (activeDemo === 'campus-room') {
+    return <CampusRoomLab theme={theme} onToggleTheme={toggleTheme} onBack={closeDemo} />
   }
 
   return (

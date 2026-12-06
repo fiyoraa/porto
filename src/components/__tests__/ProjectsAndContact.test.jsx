@@ -5,7 +5,7 @@ import { ProjectsSection } from '../ProjectsSection.jsx'
 import { ContactSection } from '../ContactSection.jsx'
 
 describe('ProjectsSection (Asymmetric Bento)', () => {
-  it('renders ColdChain Rx featured card with demo trigger, screenshot img, and omits empty external links', () => {
+  it('renders all 3 interactive project cards with preview images, demo triggers, and zero em-dashes', () => {
     const onOpenDemo = vi.fn()
     const { container } = render(
       <ProjectsSection projects={portfolioData.projects} onOpenDemo={onOpenDemo} />
@@ -13,16 +13,16 @@ describe('ProjectsSection (Asymmetric Bento)', () => {
 
     expect(screen.getByRole('heading', { level: 2, name: /^proyek$/i })).toBeInTheDocument()
     expect(screen.getByText(/ColdChain Rx/i)).toBeInTheDocument()
-    expect(screen.getByText('Modular Web Application & OOP Project')).toBeInTheDocument()
-    expect(screen.getByText('Business Process & System Specification')).toBeInTheDocument()
+    expect(screen.getByText(/AntrePintar/i)).toBeInTheDocument()
+    expect(screen.getByText(/PinjamRuang/i)).toBeInTheDocument()
+    expect(container.textContent).not.toContain('—')
 
-    const demoLink = screen.getByRole('link', { name: /buka demo interaktif/i })
-    expect(demoLink).toHaveAttribute('href', '?demo=coldchain')
-    fireEvent.click(demoLink)
-    expect(onOpenDemo).toHaveBeenCalledWith('coldchain')
+    const demoLinks = screen.getAllByRole('link', { name: /buka demo interaktif/i })
+    expect(demoLinks).toHaveLength(3)
+    fireEvent.click(demoLinks[1])
+    expect(onOpenDemo).toHaveBeenCalledWith('queue')
 
-    const previewImg = container.querySelector('img[src="./projects/coldchain-rx.png"]')
-    expect(previewImg).not.toBeNull()
+    expect(container.querySelectorAll('img')).toHaveLength(3)
   })
 })
 

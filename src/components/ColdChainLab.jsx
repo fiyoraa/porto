@@ -8,14 +8,14 @@ import {
 import { ArrowLeftIcon, MoonIcon, SunIcon } from './Icons.jsx'
 
 const SQL_TABS = [
-  { key: 'custody_lag', label: 'Audit LAG() Serah-Terima' },
-  { key: 'sla_exposure', label: 'Eksposur Klaim SLA' },
-  { key: 'schema_ddl', label: 'DDL Kunci Relasional' },
+  { key: 'custody_lag', label: 'Lama Jalan Antar Pos' },
+  { key: 'sla_exposure', label: 'Hitung Denda Obat' },
+  { key: 'schema_ddl', label: 'Aturan Pengunci Tabel' },
 ]
 
 const MONGO_TABS = [
-  { key: 'excursion_pipeline', label: 'Pipeline Agregasi Suhu' },
-  { key: 'polymorphic_payload', label: 'Dokumen Polimorfik' },
+  { key: 'excursion_pipeline', label: 'Rekap Suhu Sensor' },
+  { key: 'polymorphic_payload', label: 'Bentuk Data Alat' },
 ]
 
 const focusRing =
@@ -58,7 +58,7 @@ function TemperatureChart({ shipment }) {
     <div className="surface-card p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-base font-semibold text-[var(--ink-primary)]">
-          Kurva Sensor Suhu Kontainer ({shipment.unitId} · Firmware {shipment.sensorFirmware})
+          Grafik Suhu Boks Pendingin ({shipment.unitId} · Alat {shipment.sensorFirmware})
         </h2>
         <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
           Rentang aman: {shipment.minTempC}°C s/d {shipment.maxTempC}°C
@@ -206,13 +206,13 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
         <div className="max-w-3xl">
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-4xl">
-            ColdChain Rx — Audit Distribusi Farmasi &amp; Telemetry IoT
+            ColdChain Rx: Pemantau Suhu Pengiriman Obat
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-            Simulasi arsitektur <em>Polyglot Persistence</em> pada pengiriman vaksin dan reagen
-            medis: kontrak pengiriman serta rantai serah-terima disimpan di <strong>SQL</strong>{' '}
-            untuk menjamin kepatuhan audit ACID, sementara arus sensor suhu kontainer lintas versi
-            firmware diolah menggunakan <strong>MongoDB</strong>.
+            Vaksin dan obat suntik bisa rusak kalau kepanasan di jalan. Simulasi ini membagi tugas
+            ke dua database: <strong>SQL</strong> dipakai mencatat serah-terima gudang dan hitungan
+            denda yang tidak boleh salah angka, sedangkan <strong>MongoDB</strong> menampung kiriman
+            suhu otomatis dari alat sensor di dalam truk.
           </p>
         </div>
 
@@ -269,11 +269,11 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
           {/* SQL Relational Panel */}
           <section aria-label="Panel audit SQL relasional" className="surface-card p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 translate="no" className="text-lg font-semibold text-[var(--ink-primary)]">
-                Relational SQL Store
+              <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
+                Bagian SQL (Data Resmi &amp; Hitungan Denda)
               </h2>
               <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
-                ACID · Foreign Keys · Window LAG()
+                SQL · JOIN · LAG()
               </span>
             </div>
 
@@ -346,11 +346,11 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
           {/* MongoDB Document & Aggregation Panel */}
           <section aria-label="Panel dokumen dan agregasi MongoDB" className="surface-card p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 translate="no" className="text-lg font-semibold text-[var(--ink-primary)]">
-                MongoDB Telemetry Store
+              <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
+                Bagian MongoDB (Catatan Sensor Suhu Truk)
               </h2>
               <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
-                Polymorphic JSON · Aggregation Pipeline
+                MongoDB · JSON · Aggregate
               </span>
             </div>
 

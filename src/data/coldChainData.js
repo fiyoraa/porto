@@ -7,10 +7,10 @@ function formatIdr(amount) {
 export const COLDCHAIN_SHIPMENTS = [
   {
     id: 'SHP-2041',
-    productName: 'Vaksin Hepatitis B Rekombinan',
+    productName: 'Vaksin Hepatitis B',
     batchCode: 'BIO-HB-2611A',
-    route: 'Palembang → Bakauheni → Jakarta',
-    unitId: 'CRU-09',
+    route: 'Palembang ke Bakauheni ke Jakarta',
+    unitId: 'Box-09',
     sensorFirmware: 'v2.4',
     minTempC: 2.0,
     maxTempC: 8.0,
@@ -18,14 +18,14 @@ export const COLDCHAIN_SHIPMENTS = [
     contractValueIdr: 485000000,
     penaltyRatePct: 15,
     samplingIntervalMin: 5,
-    statusBadge: 'SLA Breach',
+    statusBadge: 'Sempat Kepanasan',
     statusTone: 'breach',
     summaryNote:
-      'Suhu naik ke 9,6°C selama 35 menit saat antre muat kapal di Pelabuhan Bakauheni akibat segel pintu terbuka dan tekanan kompresor turun.',
+      'Suhu boks sempat naik ke 9,6°C selama 35 menit waktu antre naik kapal di Pelabuhan Bakauheni karena pintu boks terbuka dan mesin pendingin melemah.',
     handovers: [
       {
         seq: 1,
-        facility: 'Gudang Distribusi Palembang',
+        facility: 'Gudang Obat Palembang',
         recordedAt: '2026-11-18T06:00:00Z',
         displayTime: '06:00 WIB',
         officer: 'R. Pratama',
@@ -41,7 +41,7 @@ export const COLDCHAIN_SHIPMENTS = [
       },
       {
         seq: 3,
-        facility: 'Dermaga Eksekutif Bakauheni',
+        facility: 'Dermaga Bakauheni',
         recordedAt: '2026-11-18T13:05:00Z',
         displayTime: '13:05 WIB',
         officer: 'A. Hidayat',
@@ -49,7 +49,7 @@ export const COLDCHAIN_SHIPMENTS = [
       },
       {
         seq: 4,
-        facility: 'Instalasi Farmasi Jakarta Timur',
+        facility: 'Gudang Farmasi Jakarta',
         recordedAt: '2026-11-18T17:40:00Z',
         displayTime: '17:40 WIB',
         officer: 'N. Kusuma',
@@ -88,10 +88,10 @@ export const COLDCHAIN_SHIPMENTS = [
   },
   {
     id: 'SHP-2044',
-    productName: 'Insulin Glargine Injeksi',
+    productName: 'Insulin Suntik',
     batchCode: 'INS-GL-2611C',
-    route: 'Palembang → RS Rujukan Jambi',
-    unitId: 'CRU-04',
+    route: 'Palembang ke RS Jambi',
+    unitId: 'Box-04',
     sensorFirmware: 'v1.2',
     minTempC: 2.0,
     maxTempC: 8.0,
@@ -99,14 +99,14 @@ export const COLDCHAIN_SHIPMENTS = [
     contractValueIdr: 310000000,
     penaltyRatePct: 12,
     samplingIntervalMin: 5,
-    statusBadge: 'Compliant',
+    statusBadge: 'Suhu Aman',
     statusTone: 'ok',
     summaryNote:
-      'Seluruh titik pembacaan sensor generasi lama (v1.2) stabil di rentang 4,1°C–5,6°C sepanjang jalur darat Lintas Timur.',
+      'Dari berangkat sampai tiba di Jambi, suhu di dalam boks terjaga dingin di kisaran 4,1°C sampai 5,6°C tanpa kendala.',
     handovers: [
       {
         seq: 1,
-        facility: 'Gudang Distribusi Palembang',
+        facility: 'Gudang Obat Palembang',
         recordedAt: '2026-11-20T07:00:00Z',
         displayTime: '07:00 WIB',
         officer: 'R. Pratama',
@@ -114,7 +114,7 @@ export const COLDCHAIN_SHIPMENTS = [
       },
       {
         seq: 2,
-        facility: 'Pos Pemeriksaan Sungai Lilin',
+        facility: 'Pos Cek Sungai Lilin',
         recordedAt: '2026-11-20T09:50:00Z',
         displayTime: '09:50 WIB',
         officer: 'M. Fadli',
@@ -141,10 +141,10 @@ export const COLDCHAIN_SHIPMENTS = [
   },
   {
     id: 'SHP-2048',
-    productName: 'Reagen Diagnostik Molekuler PCR',
+    productName: 'Cairan Uji Lab PCR',
     batchCode: 'RGN-PCR-2611F',
-    route: 'Palembang → Lab Kesehatan Lampung',
-    unitId: 'CRU-12',
+    route: 'Palembang ke Lab Lampung',
+    unitId: 'Box-12',
     sensorFirmware: 'v2.4',
     minTempC: -25.0,
     maxTempC: -15.0,
@@ -152,14 +152,14 @@ export const COLDCHAIN_SHIPMENTS = [
     contractValueIdr: 620000000,
     penaltyRatePct: 20,
     samplingIntervalMin: 5,
-    statusBadge: 'Telemetry Warning',
+    statusBadge: 'Mesin Bergetar, Suhu Aman',
     statusTone: 'warn',
     summaryNote:
-      'Sensor v2.4 mencatat peringatan getaran relay kompresor cadangan di -16,4°C, namun suhu tidak pernah melewati batas atas -15,0°C sehingga klaim SLA tetap Rp 0.',
+      'Alat sensor mencatat getaran pada mesin cadangan saat suhu menyentuh -16,4°C, tapi masih aman di bawah batas maksimal -15,0°C jadi obat tetap bagus.',
     handovers: [
       {
         seq: 1,
-        facility: 'Fasilitas Cryo Palembang',
+        facility: 'Gudang Beku Palembang',
         recordedAt: '2026-11-22T05:30:00Z',
         displayTime: '05:30 WIB',
         officer: 'H. Wijaya',
@@ -175,7 +175,7 @@ export const COLDCHAIN_SHIPMENTS = [
       },
       {
         seq: 3,
-        facility: 'Lab Diagnostik Bandar Lampung',
+        facility: 'Lab Kesehatan Lampung',
         recordedAt: '2026-11-22T11:25:00Z',
         displayTime: '11:25 WIB',
         officer: 'L. Maharani',
@@ -220,22 +220,22 @@ export function runSqlScenario(shipmentId, scenarioKey) {
       : 0
 
     return {
-      title: 'Kalkulasi Eksposur Klaim SLA (JOIN 3 Tabel ACID)',
+      title: 'Hitung Otomatis Denda Ganti Rugi',
       rationale:
-        'Nilai kontrak, batas toleransi durasi, dan nominal penalti wajib berada di database relasional bertransaksi ACID agar perhitungan klaim audit tidak pernah selisih.',
+        'Kenapa bagian ini pakai SQL? Karena urusan uang kontrak dan hitungan denda tidak boleh meleset satu rupiah pun. Tabel SQL menjaga angkanya tetap konsisten.',
       sql: `SELECT s.shipment_id,
        s.batch_code,
        c.max_excursion_min,
        b.observed_breach_min,
        CASE
-         WHEN b.observed_breach_min > c.max_excursion_min THEN 'BREACH'
-         ELSE 'COMPLIANT'
-       END AS sla_status,
+         WHEN b.observed_breach_min > c.max_excursion_min THEN 'KENA DENDA'
+         ELSE 'AMAN'
+       END AS status_klaim,
        CASE
          WHEN b.observed_breach_min > c.max_excursion_min
          THEN ROUND(s.contract_value_idr * (c.penalty_rate_pct / 100.0))
          ELSE 0
-       END AS claim_idr
+       END AS denda_idr
 FROM shipments s
 JOIN sla_contracts c ON c.shipment_id = s.shipment_id
 LEFT JOIN breach_summaries b ON b.shipment_id = s.shipment_id
@@ -243,19 +243,19 @@ WHERE s.shipment_id = '${shipment.id}';`,
       columns: [
         'shipment_id',
         'batch_code',
-        'allowed_min',
-        'observed_min',
-        'sla_status',
-        'claim_idr',
+        'batas_aman',
+        'durasi_panas',
+        'status_klaim',
+        'denda_idr',
       ],
       rows: [
         {
           shipment_id: shipment.id,
           batch_code: shipment.batchCode,
-          allowed_min: `${shipment.maxExcursionMin}m`,
-          observed_min: `${shipment.actualBreachMinutes}m`,
-          sla_status: isBreach ? 'BREACH' : 'COMPLIANT',
-          claim_idr: formatIdr(claimAmount),
+          batas_aman: `${shipment.maxExcursionMin} menit`,
+          durasi_panas: `${shipment.actualBreachMinutes} menit`,
+          status_klaim: isBreach ? 'KENA DENDA' : 'AMAN',
+          denda_idr: formatIdr(claimAmount),
         },
       ],
     }
@@ -263,13 +263,12 @@ WHERE s.shipment_id = '${shipment.id}';`,
 
   if (scenarioKey === 'schema_ddl') {
     return {
-      title: 'Skema Relasional & Kunci Asing (Strict Referential Integrity)',
+      title: 'Aturan Pengunci Tabel Resmi',
       rationale:
-        'Setiap catatan serah-terima gudang dikunci dengan FOREIGN KEY ON DELETE RESTRICT dan CHECK constraint suhu agar tidak ada rekam audit yatim.',
+        'Tabel SQL mengunci data supaya catatan pos pemeriksaan tidak bisa dihapus sembarangan kalau nomor pengirimannya sudah terdaftar.',
       sql: `CREATE TABLE shipments (
   shipment_id        VARCHAR(12) PRIMARY KEY,
   batch_code         VARCHAR(24) NOT NULL UNIQUE,
-  unit_id            VARCHAR(10) NOT NULL,
   min_temp_c         DECIMAL(4,1) NOT NULL,
   max_temp_c         DECIMAL(4,1) NOT NULL,
   contract_value_idr BIGINT NOT NULL,
@@ -277,84 +276,76 @@ WHERE s.shipment_id = '${shipment.id}';`,
 );
 
 CREATE TABLE custody_handovers (
-  handover_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  shipment_id   VARCHAR(12) NOT NULL
-                REFERENCES shipments(shipment_id) ON DELETE RESTRICT,
+  handover_id    BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  shipment_id    VARCHAR(12) NOT NULL
+                 REFERENCES shipments(shipment_id) ON DELETE RESTRICT,
   checkpoint_seq SMALLINT NOT NULL,
   facility_name  VARCHAR(80) NOT NULL,
   recorded_at    TIMESTAMPTZ NOT NULL,
-  seal_verified  BOOLEAN NOT NULL,
-  UNIQUE (shipment_id, checkpoint_seq)
+  seal_verified  BOOLEAN NOT NULL
 );`,
-      columns: ['table_name', 'primary_key', 'constraint_rule', 'purpose'],
+      columns: ['nama_tabel', 'kunci_utama', 'aturan_pengaman', 'fungsi'],
       rows: [
         {
-          table_name: 'shipments',
-          primary_key: 'shipment_id',
-          constraint_rule: 'CHECK (min_temp_c < max_temp_c)',
-          purpose: 'Kontrak pengiriman & rentang suhu legal',
+          nama_tabel: 'shipments',
+          kunci_utama: 'shipment_id',
+          aturan_pengaman: 'Batas suhu bawah < batas atas',
+          fungsi: 'Menyimpan data kiriman obat dan nilai barang',
         },
         {
-          table_name: 'custody_handovers',
-          primary_key: 'handover_id',
-          constraint_rule: 'FK shipment_id ON DELETE RESTRICT',
-          purpose: 'Rantai serah-terima pos pemeriksaan',
-        },
-        {
-          table_name: 'sla_contracts',
-          primary_key: 'contract_id',
-          constraint_rule: 'UNIQUE (shipment_id)',
-          purpose: 'Aturan penalti & batas menit eksposur',
+          nama_tabel: 'custody_handovers',
+          kunci_utama: 'handover_id',
+          aturan_pengaman: 'Dilarang hapus kiriman aktif',
+          fungsi: 'Mencatat siapa petugas yang terima di tiap pos',
         },
       ],
     }
   }
 
-  // Default: custody_lag (Window Function LAG)
   const rows = shipment.handovers.map((h, idx) => {
     if (idx === 0) {
       return {
-        seq: h.seq,
-        facility: h.facility,
-        time: h.displayTime,
-        officer: h.officer,
-        leg_minutes: '— (Origin)',
-        seal: h.sealVerified ? 'VERIFIED' : 'BROKEN',
+        pos: h.seq,
+        lokasi: h.facility,
+        jam: h.displayTime,
+        petugas: h.officer,
+        menit_perjalanan: 'Titik Awal',
+        segel: h.sealVerified ? 'Utuh' : 'Terbuka',
       }
     }
     const prevMs = Date.parse(shipment.handovers[idx - 1].recordedAt)
     const currMs = Date.parse(h.recordedAt)
     const diffMin = Math.round((currMs - prevMs) / 60000)
     return {
-      seq: h.seq,
-      facility: h.facility,
-      time: h.displayTime,
-      officer: h.officer,
-      leg_minutes: String(diffMin),
-      seal: h.sealVerified ? 'VERIFIED' : 'BROKEN',
+      pos: h.seq,
+      lokasi: h.facility,
+      jam: h.displayTime,
+      petugas: h.officer,
+      menit_perjalanan: `${diffMin} menit`,
+      segel: h.sealVerified ? 'Utuh' : 'Terbuka',
     }
   })
 
   return {
-    title: 'Audit Rantai Serah-Terima Pos (Window Function LAG)',
+    title: 'Lacak Lama Perjalanan Antar Pos',
     rationale:
-      'Window function LAG() menghitung selisih menit antar pos pemeriksaan secara berurutan tanpa self-join yang mahal, sekaligus menandai pos tempat segel rusak.',
-    sql: `SELECT checkpoint_seq AS seq,
-       facility_name AS facility,
-       recorded_at,
-       officer_name AS officer,
+      'Lewat fungsi LAG() di SQL, kita bisa langsung menghitung berapa menit truk berjalan dari satu pos ke pos berikutnya dan melihat di pos mana segel boks terbuka.',
+    sql: `SELECT checkpoint_seq AS pos,
+       facility_name AS lokasi,
+       recorded_at AS jam,
+       officer_name AS petugas,
        TIMESTAMPDIFF(
          MINUTE,
          LAG(recorded_at) OVER (
            PARTITION BY shipment_id ORDER BY checkpoint_seq
          ),
          recorded_at
-       ) AS leg_minutes,
-       seal_verified
+       ) AS menit_perjalanan,
+       seal_verified AS segel
 FROM custody_handovers
 WHERE shipment_id = '${shipment.id}'
 ORDER BY checkpoint_seq;`,
-    columns: ['seq', 'facility', 'time', 'officer', 'leg_minutes', 'seal'],
+    columns: ['pos', 'lokasi', 'jam', 'petugas', 'menit_perjalanan', 'segel'],
     rows,
   }
 }
@@ -397,10 +388,10 @@ export function runMongoScenario(shipmentId, scenarioKey) {
         }
 
     return {
-      title: `Dokumen Sensor Polimorfik (Firmware ${shipment.sensorFirmware})`,
+      title: `Contoh Data Mentah dari Alat Sensor (${shipment.sensorFirmware})`,
       rationale:
-        'Armada lama (v1.2) hanya mengirim suhu & kelembapan datar, sedangkan unit baru (v2.4) mengirim objek bersarang probe ganda dan array kode fault. Di MongoDB keduanya masuk ke koleksi yang sama tanpa kolom NULL atau migrasi skema.',
-      pipelineCode: `// Query fleksibel lintas versi firmware v1.2 & v2.4
+        'Kenapa bagian ini pakai MongoDB? Karena boks lama (v1.2) cuma kirim angka suhu biasa, sedangkan boks baru (v2.4) kirim data pintu dan kode error mesin. MongoDB bisa langsung menyimpan dua bentuk data yang berbeda ini tanpa bikin tabel berantakan.',
+      pipelineCode: `// Mencari catatan sensor yang suhunya lewat batas atau ada error mesin
 db.sensor_telemetry.find({
   shipment_id: "${shipment.id}",
   $or: [
@@ -413,7 +404,6 @@ db.sensor_telemetry.find({
     }
   }
 
-  // Default: excursion_pipeline
   const temps = shipment.telemetry.map((t) => t.tempC)
   const breachPoints = shipment.telemetry.filter(
     (t) => t.tempC > shipment.maxTempC || t.tempC < shipment.minTempC
@@ -425,14 +415,13 @@ db.sensor_telemetry.find({
     Math.round((temps.reduce((sum, v) => sum + v, 0) / temps.length) * 10) / 10
 
   return {
-    title: 'Agregasi Deteksi Pelanggaran Suhu ($match → $group)',
+    title: 'Rekap Cepat Titik Suhu Paling Panas',
     rationale:
-      'Ribuan pembacaan sensor IoT dipadatkan langsung di sisi MongoDB menggunakan pipeline agregasi untuk menghitung suhu puncak, jumlah titik pelanggaran, dan daftar kode gangguan mesin.',
+      'Alat sensor mengirim data berkali-kali sepanjang jalan. MongoDB merangkum semuanya dalam sekali jalan supaya kita langsung tahu suhu tertinggi dan berapa kali suhunya lewat batas.',
     pipelineCode: `db.sensor_telemetry.aggregate([
   { $match: { shipment_id: "${shipment.id}" } },
   { $project: {
       temp_c: { $ifNull: ["$metrics.probe_air_c", "$temp_c"] },
-      faults: { $ifNull: ["$diagnostics.fault_codes", []] },
       is_breach: {
         $or: [
           { $gt: [{ $ifNull: ["$metrics.probe_air_c", "$temp_c"] }, ${shipment.maxTempC}] },
@@ -442,23 +431,23 @@ db.sensor_telemetry.find({
   }},
   { $group: {
       _id: "$shipment_id",
-      min_temp_c: { $min: "$temp_c" },
-      peak_temp_c: { $max: "$temp_c" },
-      avg_temp_c: { $ round: [{ $avg: "$temp_c" }, 1] },
-      breach_samples: { $sum: { $cond: ["$is_breach", 1, 0] } }
+      suhu_terendah_c: { $min: "$temp_c" },
+      suhu_tertinggi_c: { $max: "$temp_c" },
+      rata_rata_c: { $round: [{ $avg: "$temp_c" }, 1] },
+      titik_lewat_batas: { $sum: { $cond: ["$is_breach", 1, 0] } }
   }}
 ]);`,
     result: {
       _id: shipment.id,
-      unit_id: shipment.unitId,
-      firmware: shipment.sensorFirmware,
-      safe_band_c: [shipment.minTempC, shipment.maxTempC],
-      min_temp_c: Math.min(...temps),
-      peak_temp_c: Math.max(...temps),
-      avg_temp_c: avgTemp,
-      breach_samples: breachPoints.length,
-      estimated_breach_min: shipment.actualBreachMinutes,
-      distinct_fault_codes: allFaults,
+      boks_pendingin: shipment.unitId,
+      versi_alat: shipment.sensorFirmware,
+      batas_aman_c: [shipment.minTempC, shipment.maxTempC],
+      suhu_terendah_c: Math.min(...temps),
+      suhu_tertinggi_c: Math.max(...temps),
+      rata_rata_c: avgTemp,
+      titik_lewat_batas: breachPoints.length,
+      total_menit_kepanasan: shipment.actualBreachMinutes,
+      kode_gangguan_alat: allFaults,
     },
   }
 }

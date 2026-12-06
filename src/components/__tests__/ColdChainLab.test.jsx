@@ -3,23 +3,24 @@ import { describe, expect, it, vi } from 'vitest'
 import { ColdChainLab } from '../ColdChainLab.jsx'
 
 describe('ColdChainLab interactive case study', () => {
-  it('switches pharmaceutical shipments, updates SQL scenarios, and toggles MongoDB views', () => {
+  it('switches pharmaceutical shipments, updates SQL scenarios, and toggles MongoDB views without em-dashes', () => {
     const onBack = vi.fn()
-    render(<ColdChainLab theme="dark" onToggleTheme={vi.fn()} onBack={onBack} />)
+    const { container } = render(
+      <ColdChainLab theme="dark" onToggleTheme={vi.fn()} onBack={onBack} />
+    )
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: /ColdChain Rx/i })
-    ).toBeInTheDocument()
-    expect(screen.getByText(/Dermaga Eksekutif Bakauheni/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /ColdChain Rx/i })).toBeInTheDocument()
+    expect(screen.getByText(/Dermaga Bakauheni/i)).toBeInTheDocument()
+    expect(container.textContent).not.toContain('—')
 
-    fireEvent.click(screen.getByRole('button', { name: /Eksposur Klaim SLA/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Hitung Denda Obat/i }))
     expect(screen.getByText(/72\.750\.000/)).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /SHP-2044/i }))
-    expect(screen.getByText(/Insulin Glargine/i)).toBeInTheDocument()
-    expect(screen.getByText('COMPLIANT')).toBeInTheDocument()
+    expect(screen.getByText(/Insulin Suntik/i)).toBeInTheDocument()
+    expect(screen.getByText('AMAN')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: /Dokumen Polimorfik/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Bentuk Data Alat/i }))
     expect(screen.getByText(/"firmware": "v1\.2"/)).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('link', { name: /kembali ke portofolio/i }))

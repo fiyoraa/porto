@@ -1,6 +1,6 @@
 /**
- * PUSAT DATA PORTOFOLIO — MUHAMMAD LUTHFI HILMY
- * ---------------------------------------------
+ * PUSAT DATA PORTOFOLIO MUHAMMAD LUTHFI HILMY
+ * -------------------------------------------
  * Panduan singkat mengubah isi website tanpa perlu mengutak-atik kode tampilan:
  * 1. Ganti Foto Profil: Timpa file `public/profile.jpg` (atau ubah `profileImage`).
  * 2. Ganti File CV PDF: Timpa file `public/cv-muhammad-luthfi-hilmy.pdf` dengan CV aslimu.
@@ -98,17 +98,17 @@ export const portfolioData = {
     {
       id: 'coldchain-rx-polyglot-audit',
       code: '01 //',
-      title: 'ColdChain Rx — Distribusi Farmasi Rantai Dingin',
-      category: 'Polyglot Persistence · SQL & MongoDB',
+      title: 'ColdChain Rx: Pemantau Suhu Pengiriman Obat',
+      category: 'SQL & MongoDB',
       description:
-        'Simulasi sistem audit logistik vaksin dan reagen medis yang memadukan SQL untuk kontrak serta rantai serah-terima gudang (ACID & Window Function LAG) dengan MongoDB untuk menampung arus sensor suhu IoT lintas versi firmware.',
-      tags: ['SQL', 'MongoDB', 'Polyglot Persistence', 'Window Functions'],
+        'Vaksin dan obat suntik bisa rusak kalau kepanasan di jalan. Di proyek ini aku membagi pencatatan ke dua tempat: jadwal serah-terima gudang dan hitungan denda disimpan di tabel SQL supaya angkanya akurat, sedangkan kiriman suhu dari alat sensor di truk ditampung di MongoDB supaya langsung ketahuan kalau kulkasnya sempat kepanasan.',
+      tags: ['SQL', 'MongoDB', 'Database Modeling'],
       image: './projects/coldchain-rx.png',
       internalDemo: 'coldchain',
       highlights: [
-        'Menghitung durasi transit antar pos pemeriksaan dan eksposur klaim penalti SLA lewat SQL JOIN serta fungsi LAG()',
-        'Menangani perbedaan struktur payload JSON sensor v1.2 dan v2.4 tanpa kolom NULL menggunakan dokumen polimorfik MongoDB',
-        'Mendeteksi durasi pelanggaran batas suhu 2°C–8°C lewat pipeline agregasi $match dan $group',
+        'Melacak berapa menit truk berjalan dari satu pos ke pos lain dan di mana segel boks terbuka',
+        'Menghitung otomatis denda ganti rugi kalau obat kepanasan lewat batas waktu aman',
+        'Menampung kiriman data sensor suhu dari tipe boks pendingin lama maupun baru sekaligus',
       ],
       links: {
         repo: '',
@@ -117,19 +117,19 @@ export const portfolioData = {
       },
     },
     {
-      id: 'web-application-oop-project',
+      id: 'smart-queue-oop-project',
       code: '02 //',
-      title: 'Modular Web Application & OOP Project',
-      category: 'Web & OOP Coursework',
+      title: 'AntrePintar: Hitung Otomatis Jam Giliran Layanan',
+      category: 'Web Development & OOP',
       description:
-        'Proyek mata kuliah Pengembangan Aplikasi Web dan Pemrograman Berorientasi Objek dengan fokus memisahkan struktur class/data dari tampilan antarmuka.',
-      tags: ['Web Development', 'Object-Oriented Programming (OOP)', 'UI/UX Design'],
-      image: null,
-      internalDemo: null,
+        'Orang sering kesal menunggu antrean karena urusan sebentar ikut tertahan di belakang urusan lama. Aplikasi ini membedakan durasi tiap keperluan lalu mengarahkan pendaftar baru ke loket yang paling cepat kosong lengkap dengan perkiraan jam dilayani.',
+      tags: ['Web Development', 'Object-Oriented Programming (OOP)'],
+      image: './projects/smart-queue.png',
+      internalDemo: 'queue',
       highlights: [
-        'Memecah logika program ke dalam class dan modul terpisah agar mudah dirawat',
-        'Merancang halaman antarmuka yang tetap rapi dibuka di layar laptop maupun ponsel',
-        'Menghubungkan alur input pengguna dengan pengolahan data secara terstruktur',
+        'Memisahkan perkiraan waktu layanan cepat (10 menit), konsultasi (20 menit), dan pemeriksaan lengkap (35 menit)',
+        'Mengarahkan pendaftar berikutnya secara otomatis ke loket dengan sisa menit paling sedikit',
+        'Menampilkan jam mulai dan selesai tiap orang supaya pengunjung tidak menumpuk di ruang tunggu',
       ],
       links: {
         repo: '',
@@ -138,19 +138,19 @@ export const portfolioData = {
       },
     },
     {
-      id: 'business-process-system-spec',
+      id: 'campus-room-booking-spec',
       code: '03 //',
-      title: 'Business Process & System Specification',
-      category: 'System Analysis Coursework',
+      title: 'PinjamRuang: Pesan Ruangan Kampus Tanpa Bentrok',
+      category: 'System Analysis & UI/UX',
       description:
-        'Studi kasus mata kuliah Analisis Sistem Informasi dan Manajemen Proses Bisnis untuk membedah alur operasional yang masih manual lalu merancang spesifikasi sistem barunya.',
+        'Pinjam ruangan kampus pakai formulir kertas sering makan waktu berhari-hari buat cari tanda tangan dan tetap rawan tabrakan jadwal. Proyek ini mengubah alur lama tersebut menjadi tampilan jadwal layar yang langsung mengunci jam kosong.',
       tags: ['System Analysis & Design', 'Business Process Management', 'UI/UX Design'],
-      image: null,
-      internalDemo: null,
+      image: './projects/campus-room.png',
+      internalDemo: 'campus-room',
       highlights: [
-        'Memetakan alur kerja berjalan dan titik hambatan sebelum sistem dirancang',
-        'Menyusun diagram alur sistem dan daftar kebutuhan fungsional pengguna',
-        'Membuat wireframe antarmuka awal sebagai acuan implementasi',
+        'Memangkas alur peminjaman ruangan dari 5 tahap surat kertas menjadi 3 langkah langsung di layar',
+        'Menampilkan sisa jam kosong tiap ruangan kampus secara jelas sebelum mengajukan pinjaman',
+        'Menolak otomatis pemesanan di jam yang sudah terisi dan menyarankan jam kosong terdekat',
       ],
       links: {
         repo: '',
