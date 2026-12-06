@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1163 >>
+stream
+BT
+/F1 18 Tf 54 756 Td (MUHAMMAD LUTHFI HILMY) Tj
+/F2 10 Tf 0 -18 Td (Information Systems Student - Universitas Multi Data Palembang \(Semester 5\)) Tj
+0 -14 Td (Palembang, Indonesia  |  fihilmy@hotmail.com  |  +62 851-2102-2122  |  github.com/fiyoraa) Tj
+/F1 11 Tf 0 -28 Td (DOKUMEN CONTOH / TES CV \(1 HALAMAN\)) Tj
+/F2 10 Tf 0 -16 Td (File PDF ini adalah placeholder tes CV sementara pada website portofolio.) Tj
+0 -14 Td (Ganti file public/cv-muhammad-luthfi-hilmy.pdf kapan saja dengan CV final Anda.) Tj
+/F1 12 Tf 0 -28 Td (PENDIDIKAN) Tj
+/F2 10 Tf 0 -16 Td (Universitas Multi Data Palembang \(MDP\) - S1 Sistem Informasi \(Semester 5\)) Tj
+/F1 12 Tf 0 -26 Td (FOKUS KEMAMPUAN) Tj
+/F2 10 Tf 0 -16 Td (- Database & Data: SQL, MongoDB, Database Modeling, Data Warehousing \(learning\)) Tj
+0 -14 Td (- System & Design: System Analysis & Design, Business Process Management, UI/UX Design) Tj
+0 -14 Td (- App Development: Web Development, Object-Oriented Programming \(OOP\), Mobile Dev \(learning\)) Tj
+/F1 12 Tf 0 -26 Td (STUDI KASUS UNGGULAN) Tj
+/F2 10 Tf 0 -16 Td (ColdChain Rx - Polyglot Persistence \(SQL + MongoDB\) Distribusi Farmasi Rantai Dingin) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1611
+%%EOF

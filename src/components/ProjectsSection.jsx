@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowUpRightIcon } from './Icons.jsx'
 
 const LINK_LABELS = [
@@ -23,7 +24,27 @@ function getActiveLinks(links) {
   return items
 }
 
-export function ProjectsSection({ projects }) {
+function ProjectPreviewImage({ src, title }) {
+  const [failed, setFailed] = useState(false)
+  if (!src || failed) {
+    return null
+  }
+  return (
+    <div className="mb-6 overflow-hidden rounded-lg border border-[var(--border-line)] bg-[var(--bg-canvas)]">
+      <img
+        src={src}
+        alt={`Tangkapan layar proyek ${title}`}
+        width={1200}
+        height={675}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="aspect-[16/9] w-full object-cover object-top"
+      />
+    </div>
+  )
+}
+
+export function ProjectsSection({ projects, onOpenDemo }) {
   return (
     <section
       id="proyek"
@@ -34,21 +55,27 @@ export function ProjectsSection({ projects }) {
           Proyek
         </h2>
         <p className="text-sm text-[var(--ink-muted)]">
-          Studi kasus dan proyek perkuliahan Sistem Informasi
+          Studi kasus arsitektur data dan proyek perkuliahan Sistem Informasi
         </p>
       </div>
 
-      {/* Asymmetric Bento: First project spans full width, remaining pair sit side-by-side */}
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         {projects.map((project, index) => {
           const activeLinks = getActiveLinks(project.links)
           const isFeatured = index === 0
+          const hasInternalDemo =
+            typeof project.internalDemo === 'string' && project.internalDemo.trim().length > 0
+          const hasImage = typeof project.image === 'string' && project.image.trim().length > 0
 
           return (
             <article
               key={project.id}
               className={`surface-card p-6 sm:p-8 ${isFeatured ? 'lg:col-span-2' : ''}`}
             >
+              {hasImage ? (
+                <ProjectPreviewImage src={project.image.trim()} title={project.title} />
+              ) : null}
+
               <div
                 className={
                   isFeatured
@@ -84,8 +111,31 @@ export function ProjectsSection({ projects }) {
                     ))}
                   </ul>
 
-                  {activeLinks.length > 0 ? (
-                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                  {hasInternalDemo || activeLinks.length > 0 ? (
+                    <div className="mt-6 flex flex-wrap items-center gap-3.5">
+                      {hasInternalDemo ? (
+                        <a
+                          href={`?demo=${project.internalDemo.trim()}`}
+                          onClick={(e) => {
+                            if (
+                              e.button === 0 &&
+                              !e.metaKey &&
+                              !e.ctrlKey &&
+                              !e.shiftKey &&
+                              !e.altKey &&
+                              onOpenDemo
+                            ) {
+                              e.preventDefault()
+                              onOpenDemo(project.internalDemo.trim())
+                            }
+                          }}
+                          className={`inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] sm:text-sm ${focusRing}`}
+                        >
+                          <span>Buka Demo Interaktif</span>
+                          <ArrowUpRightIcon className="h-4 w-4" />
+                        </a>
+                      ) : null}
+
                       {activeLinks.map((item) => (
                         <a
                           key={item.key}

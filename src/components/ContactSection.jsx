@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRightIcon, CheckIcon, CopyIcon } from './Icons.jsx'
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, FileTextIcon } from './Icons.jsx'
 
 const CURRENT_YEAR = new Intl.DateTimeFormat('id-ID', { year: 'numeric' }).format(new Date())
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]'
 
-export function ContactSection({ contact }) {
+export function ContactSection({ contact, cvUrl }) {
   const [copyStatus, setCopyStatus] = useState('')
   const [copied, setCopied] = useState(false)
   const resetTimerRef = useRef(null)
@@ -41,7 +41,12 @@ export function ContactSection({ contact }) {
   }
 
   const githubUrl = typeof contact.githubUrl === 'string' ? contact.githubUrl.trim() : ''
+  const githubDisplay =
+    typeof contact.githubHandle === 'string' && contact.githubHandle.trim().length > 0
+      ? contact.githubHandle.trim()
+      : 'GitHub'
   const linkedinUrl = typeof contact.linkedinUrl === 'string' ? contact.linkedinUrl.trim() : ''
+  const cleanCvUrl = typeof cvUrl === 'string' && cvUrl.trim().length > 0 ? cvUrl.trim() : ''
 
   return (
     <section
@@ -76,6 +81,18 @@ export function ContactSection({ contact }) {
               {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
               <span>{copied ? 'Email Tersalin' : 'Salin Email'}</span>
             </button>
+
+            {cleanCvUrl ? (
+              <a
+                href={cleanCvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
+              >
+                <FileTextIcon className="h-4 w-4" />
+                <span>Lihat CV (PDF)</span>
+              </a>
+            ) : null}
           </div>
 
           <dl className="mt-6 divide-y divide-[var(--border-line)] border-y border-[var(--border-line)] text-sm">
@@ -85,6 +102,24 @@ export function ContactSection({ contact }) {
                 {contact.email}
               </dd>
             </div>
+
+            {githubUrl ? (
+              <div className="flex items-center justify-between gap-4 py-3">
+                <dt className="text-[var(--ink-muted)]">GitHub</dt>
+                <dd>
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`GitHub ${githubDisplay}`}
+                    className={`font-mono-spec inline-flex items-center gap-1.5 text-[var(--ink-primary)] underline decoration-[var(--border-strong)] transition-[color] duration-150 hover:text-[var(--accent-text)] ${focusRing}`}
+                  >
+                    <span translate="no">{githubDisplay}</span>
+                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                  </a>
+                </dd>
+              </div>
+            ) : null}
 
             <div className="flex items-center justify-between gap-4 py-3">
               <dt className="text-[var(--ink-muted)]">WhatsApp</dt>
@@ -117,23 +152,6 @@ export function ContactSection({ contact }) {
                 </a>
               </dd>
             </div>
-
-            {githubUrl ? (
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-[var(--ink-muted)]">GitHub</dt>
-                <dd>
-                  <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 text-[var(--ink-primary)] underline decoration-[var(--border-strong)] hover:text-[var(--accent-text)] ${focusRing}`}
-                  >
-                    <span translate="no">GitHub</span>
-                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                  </a>
-                </dd>
-              </div>
-            ) : null}
 
             {linkedinUrl ? (
               <div className="flex items-center justify-between gap-4 py-3">

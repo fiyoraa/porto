@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDownIcon } from './Icons.jsx'
+import { ArrowDownIcon, FileTextIcon } from './Icons.jsx'
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]'
@@ -11,6 +11,7 @@ export function Hero({ owner }) {
       ? owner.profileImage.trim()
       : null
   const showImage = imageSrc !== null && failedSrc !== imageSrc
+  const cvUrl = typeof owner.cvUrl === 'string' && owner.cvUrl.trim().length > 0 ? owner.cvUrl.trim() : null
 
   return (
     <section aria-label="Perkenalan utama" className="pt-12 pb-16 sm:pt-16 sm:pb-20">
@@ -28,7 +29,7 @@ export function Hero({ owner }) {
             {owner.heroIntro}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href="#proyek"
               className={`inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] ${focusRing}`}
@@ -37,9 +38,21 @@ export function Hero({ owner }) {
               <ArrowDownIcon className="h-4 w-4" />
             </a>
 
+            {cvUrl ? (
+              <a
+                href={cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`}
+              >
+                <FileTextIcon className="h-4 w-4" />
+                <span>Lihat CV (PDF)</span>
+              </a>
+            ) : null}
+
             <a
               href="#kontak"
-              className={`text-sm font-medium text-[var(--ink-primary)] underline decoration-[var(--border-strong)] transition-[color,text-decoration-color] duration-150 hover:text-[var(--accent-text)] hover:decoration-[var(--accent-primary)] ${focusRing}`}
+              className={`px-1 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-[color,text-decoration-color] duration-150 hover:text-[var(--ink-primary)] hover:decoration-[var(--accent-primary)] ${focusRing}`}
             >
               Hubungi Saya
             </a>

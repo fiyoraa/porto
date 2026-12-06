@@ -46,14 +46,17 @@ describe('portfolioData', () => {
     expect(serialized).not.toMatch(/Gudang Data|Pengembangan Aplikasi Bergerak/i)
   })
 
-  it('includes real contact details and 3 structured starter project slots', () => {
+  it('includes real contact details, GitHub fiyoraa, CV PDF path, and 3 project slots', () => {
+    expect(portfolioData.owner.cvUrl).toBe('./cv-muhammad-luthfi-hilmy.pdf')
     expect(portfolioData.contact.email).toBe('fihilmy@hotmail.com')
     expect(portfolioData.contact.whatsappUrl).toBe('https://wa.me/6285121022122')
     expect(portfolioData.contact.instagramUrl).toBe('https://instagram.com/fhlmy_')
+    expect(portfolioData.contact.githubUrl).toBe('https://github.com/fiyoraa')
     expect(portfolioData.projects).toHaveLength(3)
+    expect(portfolioData.projects[0].internalDemo).toBe('coldchain')
+    expect(portfolioData.projects[0].image).toBe('./projects/coldchain-rx.png')
     for (const project of portfolioData.projects) {
       expect(project.highlights).toHaveLength(3)
-      expect(project.links).toEqual({ repo: '', demo: '', doc: '' })
     }
   })
 })

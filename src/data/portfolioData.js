@@ -3,9 +3,9 @@
  * ---------------------------------------------
  * Panduan singkat mengubah isi website tanpa perlu mengutak-atik kode tampilan:
  * 1. Ganti Foto Profil: Timpa file `public/profile.jpg` (atau ubah `profileImage`).
- * 2. Tampilkan IPK: Ubah `showGpa: false` menjadi `showGpa: true` di bagian `about`.
- * 3. Tambah / Edit Proyek: Ubah objek di dalam daftar `projects`. Jika `repo`, `demo`,
- *    atau `doc` dikosongkan (`""`), tombolnya otomatis disembunyikan.
+ * 2. Ganti File CV PDF: Timpa file `public/cv-muhammad-luthfi-hilmy.pdf` dengan CV aslimu.
+ * 3. Tampilkan IPK: Ubah `showGpa: false` menjadi `showGpa: true` di bagian `about`.
+ * 4. Tambah / Edit Proyek: Ubah objek di dalam daftar `projects`.
  */
 
 export const portfolioData = {
@@ -19,6 +19,7 @@ export const portfolioData = {
     heroIntro:
       'Mahasiswa semester 5 Sistem Informasi di Universitas Multi Data Palembang. Sehari-hari banyak berkutat di perancangan database (SQL & MongoDB), analisis alur sistem, dan pembuatan aplikasi web, sambil menyiapkan diri untuk magang di bidang IT.',
     profileImage: './profile.jpg',
+    cvUrl: './cv-muhammad-luthfi-hilmy.pdf',
   },
 
   about: {
@@ -95,17 +96,19 @@ export const portfolioData = {
 
   projects: [
     {
-      id: 'database-architecture-exploration',
+      id: 'coldchain-rx-polyglot-audit',
       code: '01 //',
-      title: 'Relational & Document Database Exploration',
-      category: 'Database Coursework',
+      title: 'ColdChain Rx — Distribusi Farmasi Rantai Dingin',
+      category: 'Polyglot Persistence · SQL & MongoDB',
       description:
-        'Tugas proyek mata kuliah Sistem Basis Data dan Basis Data Terapan untuk memodelkan skema transaksi di SQL sekaligus membandingkan fleksibilitas penyimpanannya di MongoDB.',
-      tags: ['SQL', 'MongoDB', 'Database Modeling'],
+        'Simulasi sistem audit logistik vaksin dan reagen medis yang memadukan SQL untuk kontrak serta rantai serah-terima gudang (ACID & Window Function LAG) dengan MongoDB untuk menampung arus sensor suhu IoT lintas versi firmware.',
+      tags: ['SQL', 'MongoDB', 'Polyglot Persistence', 'Window Functions'],
+      image: './projects/coldchain-rx.png',
+      internalDemo: 'coldchain',
       highlights: [
-        'Menyusun relasi antar tabel dan normalisasi skema agar tidak terjadi duplikasi data transaksi',
-        'Menulis query agregasi serta menguji struktur koleksi dokumen pada MongoDB',
-        'Merapikan aturan validasi dan kunci relasi supaya siap dipakai oleh aplikasi web',
+        'Menghitung durasi transit antar pos pemeriksaan dan eksposur klaim penalti SLA lewat SQL JOIN serta fungsi LAG()',
+        'Menangani perbedaan struktur payload JSON sensor v1.2 dan v2.4 tanpa kolom NULL menggunakan dokumen polimorfik MongoDB',
+        'Mendeteksi durasi pelanggaran batas suhu 2°C–8°C lewat pipeline agregasi $match dan $group',
       ],
       links: {
         repo: '',
@@ -121,6 +124,8 @@ export const portfolioData = {
       description:
         'Proyek mata kuliah Pengembangan Aplikasi Web dan Pemrograman Berorientasi Objek dengan fokus memisahkan struktur class/data dari tampilan antarmuka.',
       tags: ['Web Development', 'Object-Oriented Programming (OOP)', 'UI/UX Design'],
+      image: null,
+      internalDemo: null,
       highlights: [
         'Memecah logika program ke dalam class dan modul terpisah agar mudah dirawat',
         'Merancang halaman antarmuka yang tetap rapi dibuka di layar laptop maupun ponsel',
@@ -140,6 +145,8 @@ export const portfolioData = {
       description:
         'Studi kasus mata kuliah Analisis Sistem Informasi dan Manajemen Proses Bisnis untuk membedah alur operasional yang masih manual lalu merancang spesifikasi sistem barunya.',
       tags: ['System Analysis & Design', 'Business Process Management', 'UI/UX Design'],
+      image: null,
+      internalDemo: null,
       highlights: [
         'Memetakan alur kerja berjalan dan titik hambatan sebelum sistem dirancang',
         'Menyusun diagram alur sistem dan daftar kebutuhan fungsional pengguna',
@@ -156,13 +163,14 @@ export const portfolioData = {
   contact: {
     heading: 'Kontak',
     description:
-      'Bisa dihubungi lewat email, WhatsApp, atau Instagram untuk keperluan magang (internship) IT / Sistem Informasi maupun kolaborasi proyek.',
+      'Bisa dihubungi lewat email, WhatsApp, GitHub, atau Instagram untuk keperluan magang (internship) IT / Sistem Informasi maupun kolaborasi proyek.',
     email: 'fihilmy@hotmail.com',
     whatsappDisplay: '0851-2102-2122',
     whatsappUrl: 'https://wa.me/6285121022122',
     instagramHandle: '@fhlmy_',
     instagramUrl: 'https://instagram.com/fhlmy_',
-    githubUrl: '',
+    githubHandle: 'github.com/fiyoraa',
+    githubUrl: 'https://github.com/fiyoraa',
     linkedinUrl: '',
   },
 }

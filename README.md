@@ -33,11 +33,14 @@ Beberapa hal yang paling sering diubah:
    - Taruh file fotomu di dalam folder `public/` (buat folder `public` jika belum ada, misal `public/profile.jpg`).
    - Di `src/data/portfolioData.js`, ubah `profileImage: null` menjadi `profileImage: './profile.jpg'`.
 
-3. **Menampilkan atau Menyembunyikan IPK**
-   - Di `src/data/portfolioData.js` bagian `about`, ubah `showGpa: false` menjadi `showGpa: true` jika ingin menampilkan nilai IPK pada kartu *Education*.
+3. **Mengganti File CV (PDF)**
+   - Timpa file `public/cv-muhammad-luthfi-hilmy.pdf` dengan file PDF CV aslimu (atau sesuaikan `cvUrl` di `src/data/portfolioData.js`).
 
-4. **Menambahkan GitHub / LinkedIn**
-   - Isi `githubUrl` atau `linkedinUrl` pada objek `contact` di `src/data/portfolioData.js`.
+4. **Menampilkan atau Menyembunyikan IPK**
+   - Di `src/data/portfolioData.js` bagian `about`, ubah `showGpa: false` menjadi `showGpa: true` jika ingin menampilkan nilai IPK.
+
+5. **Menambahkan LinkedIn**
+   - Isi `linkedinUrl` pada objek `contact` di `src/data/portfolioData.js` (link GitHub `github.com/fiyoraa` sudah aktif).
 
 ## Cara Online-kan Gratis (Deploy)
 

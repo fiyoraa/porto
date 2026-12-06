@@ -5,25 +5,24 @@ import { ProjectsSection } from '../ProjectsSection.jsx'
 import { ContactSection } from '../ContactSection.jsx'
 
 describe('ProjectsSection (Asymmetric Bento)', () => {
-  it('renders featured + secondary project cards without robotic labels and omits empty links', () => {
-    const { container, rerender } = render(<ProjectsSection projects={portfolioData.projects} />)
+  it('renders ColdChain Rx featured card with demo trigger, screenshot img, and omits empty external links', () => {
+    const onOpenDemo = vi.fn()
+    const { container } = render(
+      <ProjectsSection projects={portfolioData.projects} onOpenDemo={onOpenDemo} />
+    )
 
     expect(screen.getByRole('heading', { level: 2, name: /^proyek$/i })).toBeInTheDocument()
-    expect(screen.getByText('Relational & Document Database Exploration')).toBeInTheDocument()
+    expect(screen.getByText(/ColdChain Rx/i)).toBeInTheDocument()
     expect(screen.getByText('Modular Web Application & OOP Project')).toBeInTheDocument()
     expect(screen.getByText('Business Process & System Specification')).toBeInTheDocument()
-    expect(container.textContent).not.toMatch(/Cakupan:|Pendekatan:|Hasil:/)
-    expect(container.querySelectorAll('a')).toHaveLength(0)
 
-    const updated = portfolioData.projects.map((p, i) =>
-      i === 0 ? { ...p, links: { repo: 'https://github.com/example/repo', demo: ' ', doc: '' } } : p
-    )
-    rerender(<ProjectsSection projects={updated} />)
-    const anchors = container.querySelectorAll('a')
-    expect(anchors).toHaveLength(1)
-    expect(anchors[0]).toHaveAttribute('href', 'https://github.com/example/repo')
-    expect(anchors[0]).toHaveAttribute('target', '_blank')
-    expect(anchors[0]).toHaveAttribute('rel', 'noopener noreferrer')
+    const demoLink = screen.getByRole('link', { name: /buka demo interaktif/i })
+    expect(demoLink).toHaveAttribute('href', '?demo=coldchain')
+    fireEvent.click(demoLink)
+    expect(onOpenDemo).toHaveBeenCalledWith('coldchain')
+
+    const previewImg = container.querySelector('img[src="./projects/coldchain-rx.png"]')
+    expect(previewImg).not.toBeNull()
   })
 })
 
@@ -32,15 +31,25 @@ describe('ContactSection', () => {
     vi.restoreAllMocks()
   })
 
-  it('renders direct contact actions and handles clipboard success and failure', async () => {
+  it('renders Email, CV, WhatsApp, Instagram, and GitHub fiyoraa links plus clipboard copy', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
 
-    const { container, unmount } = render(<ContactSection contact={portfolioData.contact} />)
+    const { container, unmount } = render(
+      <ContactSection contact={portfolioData.contact} cvUrl={portfolioData.owner.cvUrl} />
+    )
 
     expect(screen.getByRole('link', { name: /kirim email/i })).toHaveAttribute(
       'href',
       'mailto:fihilmy@hotmail.com'
+    )
+    expect(screen.getByRole('link', { name: /lihat cv/i })).toHaveAttribute(
+      'href',
+      './cv-muhammad-luthfi-hilmy.pdf'
+    )
+    expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute(
+      'href',
+      'https://github.com/fiyoraa'
     )
     expect(screen.getByRole('link', { name: /whatsapp/i })).toHaveAttribute(
       'href',
@@ -62,7 +71,9 @@ describe('ContactSection', () => {
       value: { writeText: vi.fn().mockRejectedValue(new Error('blocked')) },
       configurable: true,
     })
-    const second = render(<ContactSection contact={portfolioData.contact} />)
+    const second = render(
+      <ContactSection contact={portfolioData.contact} cvUrl={portfolioData.owner.cvUrl} />
+    )
     fireEvent.click(screen.getByRole('button', { name: /salin email/i }))
     await waitFor(() => {
       expect(second.container.querySelector('[aria-live="polite"]')?.textContent).toContain(

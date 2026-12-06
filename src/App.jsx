@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react'
 import { portfolioData } from './data/portfolioData.js'
 import { useTheme } from './hooks/useTheme.js'
 import { BentoHeader } from './components/BentoHeader.jsx'
@@ -6,9 +7,53 @@ import { OverviewSection } from './components/OverviewSection.jsx'
 import { CapabilitiesSection } from './components/CapabilitiesSection.jsx'
 import { ProjectsSection } from './components/ProjectsSection.jsx'
 import { ContactSection, SiteFooter } from './components/ContactSection.jsx'
+import { ColdChainLab } from './components/ColdChainLab.jsx'
+
+function readActiveDemoFromUrl() {
+  if (typeof window === 'undefined') {
+    return null
+  }
+  const params = new URLSearchParams(window.location.search)
+  return params.get('demo') === 'coldchain' ? 'coldchain' : null
+}
 
 export function App() {
   const { theme, toggleTheme } = useTheme()
+  const [activeDemo, setActiveDemo] = useState(readActiveDemoFromUrl)
+
+  useEffect(() => {
+    function handlePopState() {
+      setActiveDemo(readActiveDemoFromUrl())
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  const openDemo = useCallback((demoKey) => {
+    if (typeof window !== 'undefined') {
+      const nextUrl = `${window.location.pathname}?demo=${encodeURIComponent(demoKey)}`
+      window.history.pushState({ demo: demoKey }, '', nextUrl)
+      window.scrollTo(0, 0)
+    }
+    setActiveDemo(demoKey)
+  }, [])
+
+  const closeDemo = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', window.location.pathname)
+    }
+    setActiveDemo(null)
+  }, [])
+
+  if (activeDemo === 'coldchain') {
+    return (
+      <ColdChainLab
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onBack={closeDemo}
+      />
+    )
+  }
 
   return (
     <div className="min-h-screen">
@@ -32,8 +77,14 @@ export function App() {
           systemFlow={portfolioData.systemFlow}
           pillars={portfolioData.pillars}
         />
-        <ProjectsSection projects={portfolioData.projects} />
-        <ContactSection contact={portfolioData.contact} />
+        <ProjectsSection
+          projects={portfolioData.projects}
+          onOpenDemo={openDemo}
+        />
+        <ContactSection
+          contact={portfolioData.contact}
+          cvUrl={portfolioData.owner.cvUrl}
+        />
       </main>
 
       <SiteFooter ownerName={portfolioData.owner.fullName} />
