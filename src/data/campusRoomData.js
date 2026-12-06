@@ -11,12 +11,12 @@ export const WORKFLOW_COMPARISON = {
     ],
   },
   digital: {
-    title: 'Cara Baru (PinjamRuang di Layar)',
-    duration: 'Selesai dalam 2 menit',
+    title: 'Alur Baru (Lewat Jadwal Layar)',
+    duration: 'Selesai dalam beberapa menit',
     steps: [
-      'Buka layar ruangan untuk melihat jam mana yang kosong dan yang sudah terpakai',
-      'Pilih jam kosong lalu isi nama kegiatan langsung dari HP atau laptop',
-      'Jadwal otomatis terkunci sehingga organisasi lain tidak bisa menimpa jam yang sama',
+      'Cek langsung daftar slot jam kosong di ruangan yang mau dipakai',
+      'Pilih jam yang masih kosong lalu tulis nama kegiatannya',
+      'Slot jam tersebut langsung terkunci supaya tidak dipakai dua kegiatan sekaligus',
     ],
   },
 }

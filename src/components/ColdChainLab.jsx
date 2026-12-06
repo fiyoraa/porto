@@ -206,13 +206,12 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
         <div className="max-w-3xl">
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-4xl">
-            ColdChain Rx: Pemantau Suhu Pengiriman Obat
+            Pemantauan Suhu Pengiriman Vaksin
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-            Vaksin dan obat suntik bisa rusak kalau kepanasan di jalan. Simulasi ini membagi tugas
-            ke dua database: <strong>SQL</strong> dipakai mencatat serah-terima gudang dan hitungan
-            denda yang tidak boleh salah angka, sedangkan <strong>MongoDB</strong> menampung kiriman
-            suhu otomatis dari alat sensor di dalam truk.
+            Studi kasus pemakaian <strong>SQL</strong> dan <strong>MongoDB</strong> secara
+            bersamaan pada pengiriman obat dingin. Catatan resmi serah-terima pos dan hitungan denda
+            disimpan di SQL, sedangkan angka suhu dari sensor boks pendingin disimpan di MongoDB.
           </p>
         </div>
 

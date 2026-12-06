@@ -60,8 +60,8 @@ describe('portfolioData', () => {
     ])
     expect(portfolioData.projects.map((p) => p.image)).toEqual([
       './projects/coldchain-rx.png',
-      './projects/smart-queue.png',
-      './projects/campus-room.png',
+      null,
+      null,
     ])
     expect(JSON.stringify(portfolioData)).not.toContain('—')
     for (const project of portfolioData.projects) {

@@ -33,7 +33,7 @@ function ProjectPreviewImage({ src, title }) {
     <div className="mb-6 overflow-hidden rounded-lg border border-[var(--border-line)] bg-[var(--bg-canvas)]">
       <img
         src={src}
-        alt={`Tangkapan layar proyek ${title}`}
+        alt={`Tangkapan layar ${title}`}
         width={1200}
         height={675}
         loading="lazy"
@@ -55,7 +55,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
           Proyek
         </h2>
         <p className="text-sm text-[var(--ink-muted)]">
-          Studi kasus arsitektur data dan proyek perkuliahan Sistem Informasi
+          Beberapa latihan dan studi kasus dari materi kuliah Sistem Informasi
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
           return (
             <article
               key={project.id}
-              className={`surface-card p-6 sm:p-8 ${isFeatured ? 'lg:col-span-2' : ''}`}
+              className={`surface-card flex flex-col p-6 sm:p-8 ${isFeatured ? 'lg:col-span-2' : ''}`}
             >
               {hasImage ? (
                 <ProjectPreviewImage src={project.image.trim()} title={project.title} />
@@ -80,7 +80,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                 className={
                   isFeatured
                     ? 'grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start'
-                    : 'flex h-full flex-col justify-between gap-6'
+                    : 'flex flex-1 flex-col justify-between gap-6'
                 }
               >
                 <div>
@@ -88,10 +88,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                     {project.category}
                   </p>
 
-                  <h3
-                    translate="no"
-                    className="mt-1.5 text-xl font-semibold tracking-[-0.015em] text-balance text-[var(--ink-primary)]"
-                  >
+                  <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.015em] text-balance text-[var(--ink-primary)]">
                     {project.title}
                   </h3>
 
@@ -131,7 +128,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                           }}
                           className={`inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] sm:text-sm ${focusRing}`}
                         >
-                          <span>Buka Demo Interaktif</span>
+                          <span>Lihat Simulasi</span>
                           <ArrowUpRightIcon className="h-4 w-4" />
                         </a>
                       ) : null}

@@ -17,15 +17,15 @@ export const portfolioData = {
     location: 'PALEMBANG, ID',
     roleSubtitle: 'Information Systems Student · Universitas Multi Data Palembang',
     heroIntro:
-      'Mahasiswa semester 5 Sistem Informasi di Universitas Multi Data Palembang. Sehari-hari banyak berkutat di perancangan database (SQL & MongoDB), analisis alur sistem, dan pembuatan aplikasi web, sambil menyiapkan diri untuk magang di bidang IT.',
+      'Mahasiswa semester 5 Sistem Informasi di Universitas Multi Data Palembang. Sehari-hari banyak belajar soal perancangan database (SQL & MongoDB), analisis alur sistem, dan pembuatan web, sambil menyiapkan diri buat magang di bidang IT.',
     profileImage: './profile.jpg',
     cvUrl: './cv-muhammad-luthfi-hilmy.pdf',
   },
 
   about: {
     paragraphs: [
-      'Saya kuliah S1 Sistem Informasi di Universitas Multi Data Palembang (MDP). Di jurusan ini saya terbiasa melihat sistem dari dua sisi sekaligus: bagaimana alur kerja di lapangan berjalan, lalu bagaimana data dan aplikasinya disusun supaya mudah dipakai.',
-      'Sampai semester 5 ini, mata kuliah yang paling sering saya dalami ada di pemodelan basis data relasional maupun dokumen, pemrograman berorientasi objek, serta pengembangan aplikasi web. Semester ini saya juga sedang mengambil pengembangan aplikasi mobile dan data warehousing.',
+      'Saya kuliah S1 Sistem Informasi di Universitas Multi Data Palembang (MDP). Di jurusan ini saya belajar melihat masalah dari dua sisi: alur kerja di lapangannya seperti apa, lalu struktur data dan aplikasinya perlu dibuat bagaimana supaya gampang dipakai.',
+      'Sampai semester 5 ini saya paling sering mengerjakan tugas di seputar basis data relasional maupun dokumen, pemrograman berorientasi objek, dan pengembangan web. Semester ini saya juga sedang mengambil mata kuliah aplikasi mobile dan data warehousing.',
     ],
     showGpa: false,
     gpa: '3.63 / 4.00',
@@ -60,7 +60,7 @@ export const portfolioData = {
       id: 'design',
       code: '01 //',
       title: 'System & Product Design',
-      summary: 'Memetakan proses bisnis, kebutuhan sistem, dan rancangan layar sebelum masuk ke tahap koding.',
+      summary: 'Memetakan alur kerja, kebutuhan pengguna, dan sketsa tampilan layar sebelum mulai ngoding.',
       items: [
         { name: 'System Analysis & Design', status: 'core' },
         { name: 'Business Process Management', status: 'core' },
@@ -72,7 +72,7 @@ export const portfolioData = {
       id: 'app',
       code: '02 //',
       title: 'Application Development',
-      summary: 'Menulis logika program berbasis objek dan membangun antarmuka web yang rapi.',
+      summary: 'Menulis logika program berbasis objek dan menyusun halaman web yang responsif.',
       items: [
         { name: 'Web Development', status: 'core' },
         { name: 'Object-Oriented Programming (OOP)', status: 'core' },
@@ -84,7 +84,7 @@ export const portfolioData = {
       id: 'data',
       code: '03 //',
       title: 'Database & Data',
-      summary: 'Menyusun skema tabel relasional maupun koleksi dokumen NoSQL untuk kebutuhan aplikasi.',
+      summary: 'Merancang tabel SQL maupun koleksi dokumen MongoDB sesuai bentuk data yang disimpan.',
       items: [
         { name: 'SQL', status: 'core' },
         { name: 'MongoDB', status: 'core' },
@@ -96,19 +96,19 @@ export const portfolioData = {
 
   projects: [
     {
-      id: 'coldchain-rx-polyglot-audit',
+      id: 'vaccine-shipment-temperature-audit',
       code: '01 //',
-      title: 'ColdChain Rx: Pemantau Suhu Pengiriman Obat',
+      title: 'Pemantauan Suhu Pengiriman Vaksin',
       category: 'SQL & MongoDB',
       description:
-        'Vaksin dan obat suntik bisa rusak kalau kepanasan di jalan. Di proyek ini aku membagi pencatatan ke dua tempat: jadwal serah-terima gudang dan hitungan denda disimpan di tabel SQL supaya angkanya akurat, sedangkan kiriman suhu dari alat sensor di truk ditampung di MongoDB supaya langsung ketahuan kalau kulkasnya sempat kepanasan.',
+        'Studi kasus menggabungkan SQL dan MongoDB untuk pengiriman obat yang wajib dingin di perjalanan. Data serah-terima gudang dan hitungan denda ditaruh di SQL karena angkanya tidak boleh meleset, sedangkan kiriman angka suhu dari sensor boks disimpan di MongoDB.',
       tags: ['SQL', 'MongoDB', 'Database Modeling'],
       image: './projects/coldchain-rx.png',
       internalDemo: 'coldchain',
       highlights: [
-        'Melacak berapa menit truk berjalan dari satu pos ke pos lain dan di mana segel boks terbuka',
-        'Menghitung otomatis denda ganti rugi kalau obat kepanasan lewat batas waktu aman',
-        'Menampung kiriman data sensor suhu dari tipe boks pendingin lama maupun baru sekaligus',
+        'Rute simulasi Palembang ke Jakarta dengan batas suhu aman 2°C sampai 8°C',
+        'Waktu tempuh antar pos dihitung pakai fungsi LAG() di SQL',
+        'Format kiriman sensor boks versi lama dan versi baru ditampung di satu koleksi MongoDB',
       ],
       links: {
         repo: '',
@@ -117,19 +117,19 @@ export const portfolioData = {
       },
     },
     {
-      id: 'smart-queue-oop-project',
+      id: 'two-counter-queue-simulation',
       code: '02 //',
-      title: 'AntrePintar: Hitung Otomatis Jam Giliran Layanan',
+      title: 'Simulasi Antrean Dua Loket',
       category: 'Web Development & OOP',
       description:
-        'Orang sering kesal menunggu antrean karena urusan sebentar ikut tertahan di belakang urusan lama. Aplikasi ini membedakan durasi tiap keperluan lalu mengarahkan pendaftar baru ke loket yang paling cepat kosong lengkap dengan perkiraan jam dilayani.',
+        'Latihan menerapkan Object-Oriented Programming (OOP) di web untuk membagi antrean ke dua loket. Tiap jenis keperluan punya durasi sendiri, jadi ketika ada orang baru mendaftar, sistem langsung memilihkan loket yang paling cepat kosong.',
       tags: ['Web Development', 'Object-Oriented Programming (OOP)'],
-      image: './projects/smart-queue.png',
+      image: null,
       internalDemo: 'queue',
       highlights: [
-        'Memisahkan perkiraan waktu layanan cepat (10 menit), konsultasi (20 menit), dan pemeriksaan lengkap (35 menit)',
-        'Mengarahkan pendaftar berikutnya secara otomatis ke loket dengan sisa menit paling sedikit',
-        'Menampilkan jam mulai dan selesai tiap orang supaya pengunjung tidak menumpuk di ruang tunggu',
+        'Tiga durasi layanan berbeda: ambil berkas 10 menit, konsultasi 20 menit, pemeriksaan 35 menit',
+        'Sisa beban menit di Loket 1 dan Loket 2 dihitung ulang setiap ada antrean masuk atau selesai',
+        'Ada hitungan selisih rata-rata waktu tunggu dibanding kalau semua orang antre di satu jalur',
       ],
       links: {
         repo: '',
@@ -138,19 +138,19 @@ export const portfolioData = {
       },
     },
     {
-      id: 'campus-room-booking-spec',
+      id: 'campus-room-schedule-prototype',
       code: '03 //',
-      title: 'PinjamRuang: Pesan Ruangan Kampus Tanpa Bentrok',
+      title: 'Jadwal Peminjaman Ruangan Kampus',
       category: 'System Analysis & UI/UX',
       description:
-        'Pinjam ruangan kampus pakai formulir kertas sering makan waktu berhari-hari buat cari tanda tangan dan tetap rawan tabrakan jadwal. Proyek ini mengubah alur lama tersebut menjadi tampilan jadwal layar yang langsung mengunci jam kosong.',
+        'Berangkat dari kasus peminjaman ruangan di kampus yang masih pakai surat kertas dan buku catatan penjaga gedung. Di prototipe ini mahasiswa bisa cek jam kosong Lab Komputer, Aula, atau Ruang Diskusi lalu memesan slotnya langsung di layar.',
       tags: ['System Analysis & Design', 'Business Process Management', 'UI/UX Design'],
-      image: './projects/campus-room.png',
+      image: null,
       internalDemo: 'campus-room',
       highlights: [
-        'Memangkas alur peminjaman ruangan dari 5 tahap surat kertas menjadi 3 langkah langsung di layar',
-        'Menampilkan sisa jam kosong tiap ruangan kampus secara jelas sebelum mengajukan pinjaman',
-        'Menolak otomatis pemesanan di jam yang sudah terisi dan menyarankan jam kosong terdekat',
+        'Perbandingan alur lama 5 tahap lewat surat kertas dengan alur baru 3 langkah di layar',
+        'Jadwal tiap ruangan dibagi per slot dua jam dari pukul 08:00 sampai 17:00',
+        'Slot yang sudah terisi kegiatan lain otomatis terkunci dan memberi saran jam kosong yang tersisa',
       ],
       links: {
         repo: '',
@@ -163,7 +163,7 @@ export const portfolioData = {
   contact: {
     heading: 'Kontak',
     description:
-      'Bisa dihubungi lewat email, WhatsApp, GitHub, atau Instagram untuk keperluan magang (internship) IT / Sistem Informasi maupun kolaborasi proyek.',
+      'Bisa dihubungi lewat email, WhatsApp, GitHub, atau Instagram untuk keperluan magang IT / Sistem Informasi maupun kolaborasi tugas dan proyek.',
     email: 'fihilmy@hotmail.com',
     whatsappDisplay: '0851-2102-2122',
     whatsappUrl: 'https://wa.me/6285121022122',

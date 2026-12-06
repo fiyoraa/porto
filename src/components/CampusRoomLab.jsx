@@ -87,12 +87,12 @@ export function CampusRoomLab({ theme, onToggleTheme, onBack }) {
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
         <div className="max-w-3xl">
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-4xl">
-            PinjamRuang: Cek &amp; Pesan Ruangan Kampus Tanpa Bentrok
+            Jadwal Peminjaman Ruangan Kampus
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-            Pinjam ruangan kampus pakai surat kertas sering makan waktu berhari-hari dan rawan
-            tabrakan jadwal antar organisasi. Di rancangan sistem ini, mahasiswa langsung melihat
-            jam kosong di layar dan mengunci jadwal tanpa takut bentrok.
+            Prototipe dari tugas analisis sistem peminjaman ruangan kuliah dan kegiatan mahasiswa.
+            Jadwal tiap ruangan dibuka transparan per slot dua jam supaya peminjam langsung tahu jam
+            mana yang masih kosong.
           </p>
         </div>
 

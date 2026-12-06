@@ -92,13 +92,12 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
         <div className="max-w-3xl">
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-4xl">
-            AntrePintar: Hitung Otomatis Jam Giliran Layanan
+            Simulasi Antrean Dua Loket
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-            Kalau orang yang cuma mau ambil berkas 10 menit disuruh antre di belakang tiga orang
-            pemeriksaan lengkap, ruang tunggu bakal penuh sesak. Aplikasi ini membagi pendaftar ke
-            loket yang paling cepat kosong dan menghitung jam mulai tiap orang sesuai jenis
-            keperluannya.
+            Latihan logika pembagian antrean ke dua loket berdasarkan durasi tiap jenis keperluan.
+            Setiap ada pendaftar baru, program menghitung sisa menit di Loket 1 dan Loket 2 lalu
+            menaruhnya di loket yang paling cepat kosong.
           </p>
         </div>
 
@@ -111,15 +110,15 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
             </p>
           </div>
           <div className="surface-card p-5">
-            <p className="text-xs text-[var(--ink-muted)]">Rata-rata tunggu di AntrePintar</p>
+            <p className="text-xs text-[var(--ink-muted)]">Rata-rata tunggu di 2 loket</p>
             <p className="font-mono-spec mt-1.5 text-2xl font-semibold text-[var(--accent-text)]">
               {schedule.avgSmartWait} menit
             </p>
           </div>
           <div className="surface-card p-5">
-            <p className="text-xs text-[var(--ink-muted)]">Waktu tunggu yang dihemat per orang</p>
+            <p className="text-xs text-[var(--ink-muted)]">Selisih waktu tunggu</p>
             <p className="font-mono-spec mt-1.5 text-2xl font-semibold text-[var(--ink-primary)]">
-              Hemat {schedule.savedMinutesPerPerson} menit
+              Lebih cepat {schedule.savedMinutesPerPerson} menit
             </p>
           </div>
         </div>

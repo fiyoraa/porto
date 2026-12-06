@@ -9,7 +9,9 @@ describe('SmartQueueLab interactive demo', () => {
       <SmartQueueLab theme="dark" onToggleTheme={vi.fn()} onBack={onBack} />
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: /AntrePintar/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Simulasi Antrean Dua Loket/i })
+    ).toBeInTheDocument()
     expect(container.textContent).not.toContain('—')
 
     const input = screen.getByLabelText(/nama pengunjung/i)

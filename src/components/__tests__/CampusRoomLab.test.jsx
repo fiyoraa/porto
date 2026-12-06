@@ -9,7 +9,9 @@ describe('CampusRoomLab interactive demo', () => {
       <CampusRoomLab theme="dark" onToggleTheme={vi.fn()} onBack={onBack} />
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: /PinjamRuang/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Jadwal Peminjaman Ruangan Kampus/i })
+    ).toBeInTheDocument()
     expect(container.textContent).not.toContain('—')
 
     const eventInput = screen.getByLabelText(/nama kegiatan/i)

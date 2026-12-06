@@ -9,7 +9,9 @@ describe('ColdChainLab interactive case study', () => {
       <ColdChainLab theme="dark" onToggleTheme={vi.fn()} onBack={onBack} />
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: /ColdChain Rx/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Pemantauan Suhu Pengiriman Vaksin/i })
+    ).toBeInTheDocument()
     expect(screen.getByText(/Dermaga Bakauheni/i)).toBeInTheDocument()
     expect(container.textContent).not.toContain('—')
 
