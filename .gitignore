@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.vite/
 .superpowers/
 .impeccable/
 .agents/
@@ -7,4 +8,3 @@ docs/superpowers/
 skills-lock.json
 *.local
 .DS_Store
-.vercel/
