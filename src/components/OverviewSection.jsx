@@ -1,83 +1,50 @@
+const SPEC_LABELS_ID = {
+  Education: 'Pendidikan',
+  'Core Focus': 'Fokus Utama',
+  'Currently Exploring': 'Semester Ini',
+  'Open For': 'Terbuka Untuk',
+}
+
 export function OverviewSection({ about }) {
-  const educationSpec = about.specs.find((s) => s.label === 'Education')
-  const exploringSpec = about.specs.find((s) => s.label === 'Currently Exploring')
-  const openForSpec = about.specs.find((s) => s.label === 'Open For')
-
-  const exploringItems = exploringSpec
-    ? exploringSpec.value.split(',').map((item) => item.trim())
-    : []
-
   return (
-    <section id="overview" className="scroll-mt-24 pt-4">
-      <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
-        {/* Left Bento: Profile Overview */}
-        <article className="bento-card p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2
-              translate="no"
-              className="font-mono-spec text-xs font-semibold tracking-wider text-[var(--accent-text)] uppercase"
-            >
-              Profile Overview
-            </h2>
-            {educationSpec ? (
-              <span className="font-mono-spec text-xs text-[var(--ink-muted)]">
-                {educationSpec.value}
-                {about.showGpa ? ` · GPA ${about.gpa}` : ''}
-              </span>
-            ) : null}
-          </div>
+    <section
+      id="overview"
+      className="scroll-mt-24 border-t border-[var(--border-line)] pt-16 pb-16 sm:pt-20 sm:pb-20"
+    >
+      <h2 className="text-2xl font-semibold tracking-[-0.02em] text-balance text-[var(--ink-primary)] sm:text-3xl">
+        Tentang
+      </h2>
 
-          <div className="mt-4 space-y-3.5">
-            {about.paragraphs.map((paragraph, idx) => (
-              <p
-                key={idx}
-                className="max-w-[65ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </article>
-
-        {/* Right Bento: Active Semester 5 Focus & Availability */}
-        <aside className="bento-card flex flex-col justify-between gap-6 p-6 sm:p-8">
-          <div>
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+        <div className="space-y-4">
+          {about.paragraphs.map((paragraph, idx) => (
             <p
-              translate="no"
-              className="font-mono-spec text-xs font-semibold tracking-wider text-[var(--accent-text)] uppercase"
+              key={idx}
+              className="max-w-[65ch] text-base leading-relaxed text-[var(--ink-secondary)]"
             >
-              Currently Exploring · Sem. 05
+              {paragraph}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-              Mata kuliah dan area pengembangan sistem yang sedang aktif didalami semester ini:
-            </p>
-            <ul className="mt-3.5 flex flex-wrap gap-2">
-              {exploringItems.map((item) => (
-                <li
-                  key={item}
-                  translate="no"
-                  className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          ))}
+        </div>
 
-          {openForSpec ? (
-            <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-elevated)] p-4">
-              <p
-                translate="no"
-                className="font-mono-spec text-[11px] font-semibold text-[var(--ink-muted)] uppercase"
+        <dl className="divide-y divide-[var(--border-line)] border-y border-[var(--border-line)]">
+          {about.specs.map((spec) => {
+            const showEducationGpa = spec.label === 'Education' && Boolean(about.showGpa)
+            const displayLabel = SPEC_LABELS_ID[spec.label] ?? spec.label
+            return (
+              <div
+                key={spec.label}
+                className="grid gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr] sm:gap-4"
               >
-                Availability
-              </p>
-              <p translate="no" className="mt-1 text-sm font-semibold text-[var(--ink-primary)]">
-                {openForSpec.value}
-              </p>
-            </div>
-          ) : null}
-        </aside>
+                <dt className="text-xs font-medium text-[var(--ink-muted)]">{displayLabel}</dt>
+                <dd translate="no" className="text-sm text-[var(--ink-primary)]">
+                  {spec.value}
+                  {showEducationGpa ? ` · IPK ${about.gpa}` : ''}
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
       </div>
     </section>
   )

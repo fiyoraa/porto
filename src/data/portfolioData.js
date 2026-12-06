@@ -2,11 +2,10 @@
  * PUSAT DATA PORTOFOLIO — MUHAMMAD LUTHFI HILMY
  * ---------------------------------------------
  * Panduan singkat mengubah isi website tanpa perlu mengutak-atik kode tampilan:
- * 1. Pasang Foto Profil: Simpan foto di folder `public/profile.jpg`, lalu ubah
- *    `profileImage: null` menjadi `profileImage: './profile.jpg'`.
+ * 1. Ganti Foto Profil: Timpa file `public/profile.jpg` (atau ubah `profileImage`).
  * 2. Tampilkan IPK: Ubah `showGpa: false` menjadi `showGpa: true` di bagian `about`.
  * 3. Tambah / Edit Proyek: Ubah objek di dalam daftar `projects`. Jika `repo`, `demo`,
- *    atau `doc` dikosongkan (`""`), tombolnya otomatis disembunyikan agar tidak mati.
+ *    atau `doc` dikosongkan (`""`), tombolnya otomatis disembunyikan.
  */
 
 export const portfolioData = {
@@ -18,14 +17,14 @@ export const portfolioData = {
     location: 'PALEMBANG, ID',
     roleSubtitle: 'Information Systems Student · Universitas Multi Data Palembang',
     heroIntro:
-      'Mahasiswa Sistem Informasi yang senang mempelajari bagaimana proses bisnis, perancangan basis data, dan aplikasi web saling terhubung menjadi solusi digital yang rapi dan berguna. Saat ini aktif mengeksplorasi proyek pengembangan sistem serta terbuka untuk kesempatan magang (internship) di bidang IT maupun Sistem Informasi.',
+      'Mahasiswa semester 5 Sistem Informasi di Universitas Multi Data Palembang. Sehari-hari banyak berkutat di perancangan database (SQL & MongoDB), analisis alur sistem, dan pembuatan aplikasi web, sambil menyiapkan diri untuk magang di bidang IT.',
     profileImage: './profile.jpg',
   },
 
   about: {
     paragraphs: [
-      'Saya menempuh studi S1 Sistem Informasi di Universitas Multi Data Palembang (MDP). Hal yang paling menarik bagi saya di bidang Sistem Informasi adalah melihat gambaran utuhnya—mulai dari memahami alur masalah pengguna, memodelkan datanya secara terstruktur, hingga menerjemahkannya ke antarmuka aplikasi yang nyaman dipakai.',
-      'Selama perkuliahan hingga semester 5 ini, saya membangun fondasi di perancangan basis data relasional maupun dokumen (SQL & MongoDB), pemrograman berorientasi objek, analisis sistem, serta pengembangan aplikasi web dan mobile. Saya terus belajar lewat proyek perkuliahan dan siap berkontribusi dalam tim melalui program magang maupun kolaborasi proyek.',
+      'Saya kuliah S1 Sistem Informasi di Universitas Multi Data Palembang (MDP). Di jurusan ini saya terbiasa melihat sistem dari dua sisi sekaligus: bagaimana alur kerja di lapangan berjalan, lalu bagaimana data dan aplikasinya disusun supaya mudah dipakai.',
+      'Sampai semester 5 ini, mata kuliah yang paling sering saya dalami ada di pemodelan basis data relasional maupun dokumen, pemrograman berorientasi objek, serta pengembangan aplikasi web. Semester ini saya juga sedang mengambil pengembangan aplikasi mobile dan data warehousing.',
     ],
     showGpa: false,
     gpa: '3.63 / 4.00',
@@ -60,8 +59,7 @@ export const portfolioData = {
       id: 'design',
       code: '01 //',
       title: 'System & Product Design',
-      summary:
-        'Memetakan alur proses bisnis, kebutuhan pengguna, dan rancangan antarmuka sebelum kode ditulis.',
+      summary: 'Memetakan proses bisnis, kebutuhan sistem, dan rancangan layar sebelum masuk ke tahap koding.',
       items: [
         { name: 'System Analysis & Design', status: 'core' },
         { name: 'Business Process Management', status: 'core' },
@@ -73,8 +71,7 @@ export const portfolioData = {
       id: 'app',
       code: '02 //',
       title: 'Application Development',
-      summary:
-        'Membangun logika program yang terstruktur dan antarmuka aplikasi web yang responsif.',
+      summary: 'Menulis logika program berbasis objek dan membangun antarmuka web yang rapi.',
       items: [
         { name: 'Web Development', status: 'core' },
         { name: 'Object-Oriented Programming (OOP)', status: 'core' },
@@ -86,8 +83,7 @@ export const portfolioData = {
       id: 'data',
       code: '03 //',
       title: 'Database & Data',
-      summary:
-        'Merancang skema relasional maupun NoSQL agar data tersimpan konsisten dan siap diolah.',
+      summary: 'Menyusun skema tabel relasional maupun koleksi dokumen NoSQL untuk kebutuhan aplikasi.',
       items: [
         { name: 'SQL', status: 'core' },
         { name: 'MongoDB', status: 'core' },
@@ -102,14 +98,14 @@ export const portfolioData = {
       id: 'database-architecture-exploration',
       code: '01 //',
       title: 'Relational & Document Database Exploration',
-      category: 'Database Architecture Coursework',
+      category: 'Database Coursework',
       description:
-        'Eksplorasi perancangan dan pengelolaan basis data pada mata kuliah Sistem Basis Data & Basis Data Terapan—membandingkan pemodelan tabel terstruktur menggunakan SQL dengan penyimpanan dokumen fleksibel berbasis MongoDB.',
+        'Tugas proyek mata kuliah Sistem Basis Data dan Basis Data Terapan untuk memodelkan skema transaksi di SQL sekaligus membandingkan fleksibilitas penyimpanannya di MongoDB.',
       tags: ['SQL', 'MongoDB', 'Database Modeling'],
       highlights: [
-        'Cakupan: Normalisasi skema relasional, relasi antar entitas, serta struktur koleksi dokumen NoSQL',
-        'Pendekatan: Penulisan query agregasi, indexing dasar, dan validasi integritas data transaksi',
-        'Hasil: Struktur basis data yang rapi dan siap diintegrasikan sebagai fondasi aplikasi operasional',
+        'Menyusun relasi antar tabel dan normalisasi skema agar tidak terjadi duplikasi data transaksi',
+        'Menulis query agregasi serta menguji struktur koleksi dokumen pada MongoDB',
+        'Merapikan aturan validasi dan kunci relasi supaya siap dipakai oleh aplikasi web',
       ],
       links: {
         repo: '',
@@ -121,14 +117,14 @@ export const portfolioData = {
       id: 'web-application-oop-project',
       code: '02 //',
       title: 'Modular Web Application & OOP Project',
-      category: 'Web Development & OOP Coursework',
+      category: 'Web & OOP Coursework',
       description:
-        'Pengembangan aplikasi berbasis web dan penerapan prinsip Object-Oriented Programming untuk mengelola data dan interaksi pengguna secara terstruktur, rapi, dan mudah dikembangkan.',
+        'Proyek mata kuliah Pengembangan Aplikasi Web dan Pemrograman Berorientasi Objek dengan fokus memisahkan struktur class/data dari tampilan antarmuka.',
       tags: ['Web Development', 'Object-Oriented Programming (OOP)', 'UI/UX Design'],
       highlights: [
-        'Cakupan: Perancangan struktur komponen antarmuka dan pemisahan logika pemrosesan data',
-        'Pendekatan: Penerapan enkapsulasi, modularisasi fungsi, serta tata letak responsif lintas layar',
-        'Hasil: Aplikasi web fungsional dengan alur navigasi yang jelas dan kode yang mudah dipelihara',
+        'Memecah logika program ke dalam class dan modul terpisah agar mudah dirawat',
+        'Merancang halaman antarmuka yang tetap rapi dibuka di layar laptop maupun ponsel',
+        'Menghubungkan alur input pengguna dengan pengolahan data secara terstruktur',
       ],
       links: {
         repo: '',
@@ -140,14 +136,14 @@ export const portfolioData = {
       id: 'business-process-system-spec',
       code: '03 //',
       title: 'Business Process & System Specification',
-      category: 'System Analysis & UI/UX Coursework',
+      category: 'System Analysis Coursework',
       description:
-        'Studi kasus analisis kebutuhan sistem informasi dan pemodelan proses bisnis untuk mengidentifikasi kendala operasional lalu menerjemahkannya ke rancangan alur sistem serta wireframe antarmuka.',
+        'Studi kasus mata kuliah Analisis Sistem Informasi dan Manajemen Proses Bisnis untuk membedah alur operasional yang masih manual lalu merancang spesifikasi sistem barunya.',
       tags: ['System Analysis & Design', 'Business Process Management', 'UI/UX Design'],
       highlights: [
-        'Cakupan: Evaluasi alur kerja berjalan (as-is) dan penyusunan alur sistem usulan (to-be)',
-        'Pendekatan: Pemodelan diagram alur sistem, spesifikasi kebutuhan fungsional, dan prototipe antarmuka',
-        'Hasil: Dokumen rancangan sistem yang menjembatani kebutuhan pengguna dengan tim pengembang',
+        'Memetakan alur kerja berjalan dan titik hambatan sebelum sistem dirancang',
+        'Menyusun diagram alur sistem dan daftar kebutuhan fungsional pengguna',
+        'Membuat wireframe antarmuka awal sebagai acuan implementasi',
       ],
       links: {
         repo: '',
@@ -158,9 +154,9 @@ export const portfolioData = {
   ],
 
   contact: {
-    heading: 'Mari Terhubung & Berdiskusi',
+    heading: 'Kontak',
     description:
-      'Terbuka untuk kesempatan magang (internship) bidang IT / Information Systems, kolaborasi proyek perkuliahan maupun mandiri, atau sekadar berdiskusi seputar pengembangan sistem dan basis data.',
+      'Bisa dihubungi lewat email, WhatsApp, atau Instagram untuk keperluan magang (internship) IT / Sistem Informasi maupun kolaborasi proyek.',
     email: 'fihilmy@hotmail.com',
     whatsappDisplay: '0851-2102-2122',
     whatsappUrl: 'https://wa.me/6285121022122',

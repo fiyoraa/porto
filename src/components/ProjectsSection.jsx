@@ -1,9 +1,9 @@
 import { ArrowUpRightIcon } from './Icons.jsx'
 
 const LINK_LABELS = [
-  { key: 'demo', label: 'Live Preview' },
-  { key: 'repo', label: 'Repository' },
-  { key: 'doc', label: 'Documentation' },
+  { key: 'demo', label: 'Lihat Hasil' },
+  { key: 'repo', label: 'Repositori' },
+  { key: 'doc', label: 'Dokumentasi' },
 ]
 
 const focusRing =
@@ -25,107 +25,100 @@ function getActiveLinks(links) {
 
 export function ProjectsSection({ projects }) {
   return (
-    <section id="proyek" className="scroll-mt-24 pt-10">
-      <div>
-        <p
-          translate="no"
-          className="font-mono-spec text-xs font-semibold tracking-wider text-[var(--accent-text)] uppercase"
-        >
-          Academic &amp; System Portfolio
-        </p>
-        <h2
-          translate="no"
-          className="mt-1 text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl"
-        >
-          Selected Projects
+    <section
+      id="proyek"
+      className="scroll-mt-24 border-t border-[var(--border-line)] pt-16 pb-16 sm:pt-20 sm:pb-20"
+    >
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+        <h2 className="text-2xl font-semibold tracking-[-0.02em] text-balance text-[var(--ink-primary)] sm:text-3xl">
+          Proyek
         </h2>
+        <p className="text-sm text-[var(--ink-muted)]">
+          Studi kasus dan proyek perkuliahan Sistem Informasi
+        </p>
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => {
+      {/* Asymmetric Bento: First project spans full width, remaining pair sit side-by-side */}
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        {projects.map((project, index) => {
           const activeLinks = getActiveLinks(project.links)
+          const isFeatured = index === 0
 
           return (
             <article
               key={project.id}
-              className="bento-card flex flex-col justify-between p-6 hover:border-[var(--border-strong)]"
+              className={`surface-card p-6 sm:p-8 ${isFeatured ? 'lg:col-span-2' : ''}`}
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    translate="no"
-                    className="font-mono-spec text-xs font-semibold text-[var(--accent-text)]"
-                  >
-                    {project.code}
-                  </span>
-                  <span
-                    translate="no"
-                    className="font-mono-spec truncate text-[11px] text-[var(--ink-muted)]"
-                  >
+              <div
+                className={
+                  isFeatured
+                    ? 'grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start'
+                    : 'flex h-full flex-col justify-between gap-6'
+                }
+              >
+                <div>
+                  <p translate="no" className="text-xs font-medium text-[var(--ink-muted)]">
                     {project.category}
-                  </span>
+                  </p>
+
+                  <h3
+                    translate="no"
+                    className="mt-1.5 text-xl font-semibold tracking-[-0.015em] text-balance text-[var(--ink-primary)]"
+                  >
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {project.description}
+                  </p>
+
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        translate="no"
+                        className="font-mono-spec rounded border border-[var(--border-line)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-xs text-[var(--ink-primary)]"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {activeLinks.length > 0 ? (
+                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                      {activeLinks.map((item) => (
+                        <a
+                          key={item.key}
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1 text-sm font-medium text-[var(--accent-text)] underline decoration-[var(--accent-border)] transition-[color] duration-150 hover:text-[var(--accent-hover)] ${focusRing}`}
+                        >
+                          <span>{item.label}</span>
+                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
 
-                <h3
-                  translate="no"
-                  className="mt-3 text-lg font-bold tracking-tight text-balance text-[var(--ink-primary)]"
+                <ul
+                  className={`space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] ${
+                    isFeatured
+                      ? 'border-t border-[var(--border-line)] pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8'
+                      : 'border-t border-[var(--border-line)] pt-5'
+                  }`}
                 >
-                  {project.title}
-                </h3>
-
-                <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-                  {project.description}
-                </p>
-
-                <ul className="mt-4 space-y-2 border-t border-[var(--border-line)] pt-4">
                   {project.highlights.map((point, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]"
-                    >
+                    <li key={idx} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-primary)]"
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--ink-muted)]"
                       />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="mt-5 border-t border-[var(--border-line)] pt-4">
-                <ul className="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      translate="no"
-                      className="font-mono-spec rounded-md border border-[var(--border-line)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-primary)]"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
-                {activeLinks.length > 0 ? (
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                    {activeLinks.map((item, idx) => (
-                      <a
-                        key={item.key}
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={
-                          idx === 0
-                            ? `inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] ${focusRing}`
-                            : `inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-[border-color,color] duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] ${focusRing}`
-                        }
-                      >
-                        <span translate="no">{item.label}</span>
-                        <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
               </div>
             </article>
           )

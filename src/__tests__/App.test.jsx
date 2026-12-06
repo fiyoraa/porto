@@ -4,14 +4,14 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from '../App.jsx'
 
-describe('App integration (Executive Bento Grid)', () => {
+describe('App integration', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<meta name="theme-color" content="#0C0E12" />'
+    document.head.innerHTML = '<meta name="theme-color" content="#111110" />'
     delete document.documentElement.dataset.theme
     window.localStorage.clear()
   })
 
-  it('renders skip link, pill header, all Bento sections inside main, footer, and toggles theme', () => {
+  it('renders skip link, header, all sections inside main, footer, and toggles theme', () => {
     const { container } = render(<App />)
 
     expect(screen.getByRole('link', { name: /lewati ke konten utama/i })).toHaveAttribute(
@@ -25,19 +25,19 @@ describe('App integration (Executive Bento Grid)', () => {
       expect(main?.querySelector(`#${id}`)).not.toBeNull()
     }
 
-    expect(container.querySelector('footer')?.textContent).toMatch(/Palembang,\s*ID/i)
+    expect(container.querySelector('footer')?.textContent).toMatch(/Palembang/i)
 
     expect(document.documentElement.dataset.theme).toBe('dark')
     fireEvent.click(screen.getByRole('button', { name: /ganti ke mode terang/i }))
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 
-  it('uses clean Sans-Serif + Mono typography with zero newspaper serif or grid lines', () => {
+  it('uses Hanken Grotesk + IBM Plex Mono without AI-overused fonts or eyebrow kickers', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8')
     const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8')
-    expect(css).not.toContain('Newsreader')
+    expect(css).toContain('Hanken Grotesk')
+    expect(css).not.toContain('Plus Jakarta Sans')
     expect(html).not.toContain('Newsreader')
-    expect(css).toContain('--bg-canvas: #0C0E12;')
-    expect(css).toContain('--accent-contrast: #111318;')
+    expect(css).toContain('::selection')
   })
 })

@@ -1,6 +1,6 @@
 # Portofolio Muhammad Luthfi Hilmy
 
-Website portofolio pribadi berbasis **React (Vite) + Tailwind CSS** dengan konsep **Executive Bento Grid** (tipografi *Sans-Serif* modern tegas, mode gelap *Obsidian Slate & Warm Gold* sebagai bawaan, serta dukungan mode terang bersih).
+Website portofolio pribadi berbasis **React (Vite) + Tailwind CSS** dengan tipografi **Hanken Grotesk & IBM Plex Mono**, tata letak bersih dengan *Asymmetric Bento Projects*, serta dukungan mode gelap & terang.
 
 ## Cara Menjalankan di Laptop
 

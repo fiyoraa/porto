@@ -11,17 +11,21 @@ export function App() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <div className="min-h-screen pt-4">
+    <div className="min-h-screen">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
       >
         Lewati ke konten utama
       </a>
 
-      <BentoHeader brand="M. Luthfi Hilmy" theme={theme} onToggleTheme={toggleTheme} />
+      <BentoHeader
+        brand={portfolioData.owner.fullName}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
-      <main id="main-content" className="mx-auto max-w-6xl px-4 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-5xl px-5 sm:px-8">
         <Hero owner={portfolioData.owner} />
         <OverviewSection about={portfolioData.about} />
         <CapabilitiesSection

@@ -10,16 +10,10 @@ function setup() {
 }
 
 describe('CapabilitiesSection', () => {
-  it('renders filter chips, 3 index rows in English, learning tags, and no percentage bars', () => {
+  it('renders Kemampuan heading, 3 open columns in English, learning tags, and no percentage bars', () => {
     const { container } = setup()
 
-    expect(screen.getByRole('heading', { level: 2, name: /capabilities & tools/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Semua' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: /03.*SQL & MongoDB/i })).toHaveAttribute(
-      'aria-pressed',
-      'false'
-    )
-
+    expect(screen.getByRole('heading', { level: 2, name: /kemampuan/i })).toBeInTheDocument()
     expect(screen.getByText('System & Product Design')).toBeInTheDocument()
     expect(screen.getByText('Application Development')).toBeInTheDocument()
     expect(screen.getByText('Database & Data')).toBeInTheDocument()
@@ -27,20 +21,18 @@ describe('CapabilitiesSection', () => {
     expect(container.textContent).not.toMatch(/\d+\s*%/)
   })
 
-  it('filters rows by pillar and resets with Semua', () => {
+  it('filters columns by domain and resets with Semua', () => {
     const { container } = setup()
-    const dataChip = screen.getByRole('button', { name: /03.*SQL & MongoDB/i })
-    const dataRow = container.querySelector('[data-pillar-id="data"]')
-    const designRow = container.querySelector('[data-pillar-id="design"]')
+    const dataChip = screen.getByRole('button', { name: /SQL & MongoDB/i })
+    const dataCol = container.querySelector('[data-pillar-id="data"]')
+    const designCol = container.querySelector('[data-pillar-id="design"]')
 
     fireEvent.click(dataChip)
     expect(dataChip).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Semua' })).toHaveAttribute('aria-pressed', 'false')
-    expect(dataRow).toHaveAttribute('data-highlighted', 'true')
-    expect(designRow).toHaveAttribute('data-highlighted', 'false')
+    expect(dataCol).toHaveAttribute('data-highlighted', 'true')
+    expect(designCol).toHaveAttribute('data-highlighted', 'false')
 
     fireEvent.click(screen.getByRole('button', { name: 'Semua' }))
-    expect(dataRow).toHaveAttribute('data-highlighted', 'neutral')
-    expect(designRow).toHaveAttribute('data-highlighted', 'neutral')
+    expect(dataCol).toHaveAttribute('data-highlighted', 'neutral')
   })
 })

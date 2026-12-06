@@ -4,16 +4,15 @@ import { portfolioData } from '../../data/portfolioData.js'
 import { ProjectsSection } from '../ProjectsSection.jsx'
 import { ContactSection } from '../ContactSection.jsx'
 
-describe('ProjectsSection (Bento Grid)', () => {
-  it('renders all 3 project bento cards visibly side-by-side with highlights and omits empty links', () => {
+describe('ProjectsSection (Asymmetric Bento)', () => {
+  it('renders featured + secondary project cards without robotic labels and omits empty links', () => {
     const { container, rerender } = render(<ProjectsSection projects={portfolioData.projects} />)
 
-    expect(screen.getByRole('heading', { level: 2, name: /selected projects/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /^proyek$/i })).toBeInTheDocument()
     expect(screen.getByText('Relational & Document Database Exploration')).toBeInTheDocument()
     expect(screen.getByText('Modular Web Application & OOP Project')).toBeInTheDocument()
     expect(screen.getByText('Business Process & System Specification')).toBeInTheDocument()
-    expect(screen.getByText(/Normalisasi skema relasional/)).toBeInTheDocument()
-    expect(screen.getByText(/Perancangan struktur komponen/)).toBeInTheDocument()
+    expect(container.textContent).not.toMatch(/Cakupan:|Pendekatan:|Hasil:/)
     expect(container.querySelectorAll('a')).toHaveLength(0)
 
     const updated = portfolioData.projects.map((p, i) =>
@@ -28,7 +27,7 @@ describe('ProjectsSection (Bento Grid)', () => {
   })
 })
 
-describe('ContactSection (Bento Strip)', () => {
+describe('ContactSection', () => {
   afterEach(() => {
     vi.restoreAllMocks()
   })
