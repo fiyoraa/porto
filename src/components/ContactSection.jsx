@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { getUiCopy } from '../data/portfolioData.js'
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, FileTextIcon } from './Icons.jsx'
 
 const CURRENT_YEAR = new Intl.DateTimeFormat('id-ID', { year: 'numeric' }).format(new Date())
@@ -6,10 +7,11 @@ const CURRENT_YEAR = new Intl.DateTimeFormat('id-ID', { year: 'numeric' }).forma
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
 
-export function ContactSection({ contact, cvUrl }) {
+export function ContactSection({ contact, cvUrl, lang = 'id' }) {
   const [copyStatus, setCopyStatus] = useState('')
   const [copied, setCopied] = useState(false)
   const resetTimerRef = useRef(null)
+  const copy = getUiCopy(lang)
 
   useEffect(() => {
     return () => {
@@ -29,10 +31,10 @@ export function ContactSection({ contact, cvUrl }) {
       }
       await navigator.clipboard.writeText(contact.email)
       setCopied(true)
-      setCopyStatus(`Email tersalin: ${contact.email}`)
+      setCopyStatus(`${copy.contact.copiedStatusPrefix} ${contact.email}`)
     } catch (_err) {
       setCopied(false)
-      setCopyStatus(`Salin manual alamat email: ${contact.email}`)
+      setCopyStatus(`${copy.contact.manualCopyPrefix} ${contact.email}`)
     }
     resetTimerRef.current = setTimeout(() => {
       setCopied(false)
@@ -65,10 +67,10 @@ export function ContactSection({ contact, cvUrl }) {
           <div className="mt-5 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
             <a
               href={`mailto:${contact.email}`}
-              aria-label={`Kirim email ke ${contact.email}`}
+              aria-label={`${copy.contact.sendEmailAriaPrefix} ${contact.email}`}
               className={`tactile-press inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] sm:min-h-9 sm:text-sm ${focusRing}`}
             >
-              Kirim Email
+              {copy.contact.sendEmail}
             </a>
 
             <button
@@ -76,8 +78,12 @@ export function ContactSection({ contact, cvUrl }) {
               onClick={handleCopyEmail}
               className={`tactile-press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] sm:min-h-9 sm:text-sm ${focusRing}`}
             >
-              {copied ? <CheckIcon className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />}
-              <span>{copied ? 'Email Tersalin' : 'Salin Email'}</span>
+              {copied ? (
+                <CheckIcon className="h-3.5 w-3.5" />
+              ) : (
+                <CopyIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
+              )}
+              <span>{copied ? copy.contact.emailCopied : copy.contact.copyEmail}</span>
             </button>
 
             {cleanCvUrl ? (
@@ -88,7 +94,7 @@ export function ContactSection({ contact, cvUrl }) {
                 className={`tactile-press inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] sm:min-h-9 sm:text-sm ${focusRing}`}
               >
                 <FileTextIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
-                <span>Lihat CV (PDF)</span>
+                <span>{copy.contact.viewCv}</span>
               </a>
             ) : null}
           </div>

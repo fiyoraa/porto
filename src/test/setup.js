@@ -1,5 +1,9 @@
 import '@testing-library/jest-dom/vitest'
 
+if (typeof window !== 'undefined') {
+  window.scrollTo = () => {}
+}
+
 if (typeof window !== 'undefined' && typeof window.localStorage?.clear !== 'function') {
   let store = new Map()
   const memoryStorage = {

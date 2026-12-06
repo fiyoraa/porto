@@ -6,18 +6,31 @@ import {
   assignNextCounter,
   computeCounterSchedule,
 } from '../data/smartQueueData.js'
+import { LanguageToggleButton } from './BentoHeader.jsx'
 import { ArrowLeftIcon, MoonIcon, SunIcon } from './Icons.jsx'
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
 
-export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
+function displayCounterName(counterKey, isEn) {
+  if (!isEn) return counterKey
+  return counterKey === 'Loket 1' ? 'Counter 1' : 'Counter 2'
+}
+
+export function SmartQueueLab({
+  theme,
+  onToggleTheme,
+  lang = 'id',
+  onToggleLang,
+  onBack,
+}) {
   const [tickets, setTickets] = useState(INITIAL_QUEUE_TICKETS)
   const [nextSeq, setNextSeq] = useState(106)
   const [visitorName, setVisitorName] = useState('')
   const [selectedServiceId, setSelectedServiceId] = useState('quick')
   const [statusNote, setStatusNote] = useState('')
 
+  const isEn = lang === 'en'
   const schedule = computeCounterSchedule(tickets)
   const nextCounterPreview = assignNextCounter(tickets)
   const isDark = theme === 'dark'
@@ -30,7 +43,8 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
 
   function handleAddTicket(event) {
     event.preventDefault()
-    const cleanName = visitorName.trim() || `Pengunjung #${nextSeq}`
+    const fallbackName = isEn ? `Visitor #${nextSeq}` : `Pengunjung #${nextSeq}`
+    const cleanName = visitorName.trim() || fallbackName
     const code = `A-${nextSeq}`
     const created = new QueueTicket({
       code,
@@ -42,7 +56,11 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
     setTickets((prev) => [...prev, created])
     setNextSeq((prev) => prev + 1)
     setVisitorName('')
-    setStatusNote(`${cleanName} (${code}) diarahkan ke ${targetCounter}.`)
+    setStatusNote(
+      isEn
+        ? `${cleanName} (${code}) routed to ${displayCounterName(targetCounter, true)}.`
+        : `${cleanName} (${code}) diarahkan ke ${targetCounter}.`
+    )
   }
 
   function handleCompleteFront(counterName) {
@@ -51,7 +69,11 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
       return
     }
     setTickets((prev) => prev.filter((item) => item.code !== frontTicket.code))
-    setStatusNote(`Giliran ${frontTicket.visitorName} di ${counterName} selesai.`)
+    setStatusNote(
+      isEn
+        ? `Completed ${frontTicket.visitorName} at ${displayCounterName(counterName, true)}.`
+        : `Giliran ${frontTicket.visitorName} di ${counterName} selesai.`
+    )
   }
 
   return (
@@ -76,18 +98,27 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
             className={`inline-flex min-h-10 items-center gap-2 text-[13px] font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
-            <span>Kembali ke Portofolio</span>
+            <span>{isEn ? 'Back to Portfolio' : 'Kembali ke Portofolio'}</span>
           </a>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <span translate="no" className="font-mono-spec hidden text-xs text-[var(--ink-muted)] sm:inline">
               OOP Queue Scheduler
             </span>
+            <LanguageToggleButton lang={lang} onToggleLang={onToggleLang} />
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-              className={`tactile-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-8 md:w-8 ${focusRing}`}
+              aria-label={
+                isDark
+                  ? isEn
+                    ? 'Switch to light mode'
+                    : 'Ganti ke mode terang'
+                  : isEn
+                    ? 'Switch to dark mode'
+                    : 'Ganti ke mode gelap'
+              }
+              className={`tactile-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-8 md:w-8 ${focusRing}`}
             >
               {isDark ? <SunIcon className="h-3.5 w-3.5" /> : <MoonIcon className="h-3.5 w-3.5" />}
             </button>
@@ -98,48 +129,57 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
       <main id="main-content" className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="max-w-2xl">
           <h1 className="text-2xl font-semibold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-3xl">
-            Simulasi Antrean Dua Loket
+            {isEn ? 'Two-Counter Queue Simulation' : 'Simulasi Antrean Dua Loket'}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Setiap pendaftar baru dihitung durasi keperluannya lalu diarahkan otomatis ke loket
-            dengan sisa menit tunggu paling pendek.
+            {isEn
+              ? 'Each new arrival carries a service duration and is routed automatically to whichever counter clears its current workload earliest.'
+              : 'Setiap pendaftar baru dihitung durasi keperluannya lalu diarahkan otomatis ke loket dengan sisa menit tunggu paling pendek.'}
           </p>
         </div>
 
-        {/* Inline Typographic Metric Strip */}
         <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 border-y border-[var(--border-line)] py-3 text-xs">
           <div className="flex items-baseline gap-2">
-            <span className="text-[var(--ink-muted)]">Rata-rata 2 loket:</span>
+            <span className="text-[var(--ink-muted)]">
+              {isEn ? '2-counter avg wait:' : 'Rata-rata 2 loket:'}
+            </span>
             <span translate="no" className="font-mono-spec text-sm font-semibold text-[var(--ink-primary)]">
-              {schedule.avgSmartWait} menit
+              {schedule.avgSmartWait} {isEn ? 'min' : 'menit'}
             </span>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-[var(--ink-muted)]">Jika 1 jalur biasa:</span>
+            <span className="text-[var(--ink-muted)]">
+              {isEn ? 'Single-line baseline:' : 'Jika 1 jalur biasa:'}
+            </span>
             <span translate="no" className="font-mono-spec text-sm text-[var(--ink-secondary)]">
-              {schedule.avgSingleLineWait} menit
+              {schedule.avgSingleLineWait} {isEn ? 'min' : 'menit'}
             </span>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-[var(--ink-muted)]">Selisih waktu:</span>
+            <span className="text-[var(--ink-muted)]">
+              {isEn ? 'Difference:' : 'Selisih waktu:'}
+            </span>
             <span translate="no" className="font-mono-spec font-medium text-[var(--status-ok)]">
-              hemat {schedule.savedMinutesPerPerson} menit/orang
+              {isEn
+                ? `saves ${schedule.savedMinutesPerPerson} min/person`
+                : `hemat ${schedule.savedMinutesPerPerson} menit/orang`}
             </span>
           </div>
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[310px_1fr] lg:items-start lg:gap-10">
-          {/* Left Column: Clean Reception Check-In Desk */}
           <section
-            aria-label="Form ambil nomor antrean"
+            aria-label={isEn ? 'Issue queue ticket form' : 'Form ambil nomor antrean'}
             className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)] p-5"
           >
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-                Ambil Nomor Baru
+                {isEn ? 'New Check-In' : 'Ambil Nomor Baru'}
               </h2>
               <span className="font-mono-spec text-[11px] text-[var(--status-ok)]">
-                Ke {nextCounterPreview}
+                {isEn
+                  ? `Next: ${displayCounterName(nextCounterPreview, true)}`
+                  : `Ke ${nextCounterPreview}`}
               </span>
             </div>
 
@@ -149,7 +189,7 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                   htmlFor="visitor-name-input"
                   className="block text-xs font-medium text-[var(--ink-secondary)]"
                 >
-                  Nama pengunjung
+                  {isEn ? 'Visitor name' : 'Nama pengunjung'}
                 </label>
                 <input
                   id="visitor-name-input"
@@ -158,14 +198,14 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                   autoComplete="off"
                   value={visitorName}
                   onChange={(e) => setVisitorName(e.target.value)}
-                  placeholder="Contoh: Rina Sari"
+                  placeholder={isEn ? 'e.g. Rina Sari' : 'Contoh: Rina Sari'}
                   className={`mt-1.5 min-h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] sm:text-sm ${focusRing}`}
                 />
               </div>
 
               <fieldset>
                 <legend className="text-xs font-medium text-[var(--ink-secondary)]">
-                  Jenis keperluan
+                  {isEn ? 'Service category' : 'Jenis keperluan'}
                 </legend>
                 <div className="mt-1.5 divide-y divide-[var(--border-line)] overflow-hidden rounded-lg border border-[var(--border-line)] bg-[var(--bg-canvas)]">
                   {SERVICE_TYPES.map((service) => {
@@ -188,10 +228,10 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                           />
                           <span>
                             <span className="block text-xs font-medium text-[var(--ink-primary)]">
-                              {service.label}
+                              {isEn ? service.labelEn : service.label}
                             </span>
                             <span className="block text-[11px] text-[var(--ink-muted)]">
-                              {service.note}
+                              {isEn ? service.noteEn : service.note}
                             </span>
                           </span>
                         </span>
@@ -208,7 +248,7 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                 type="submit"
                 className={`tactile-press min-h-10 w-full cursor-pointer rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] ${focusRing}`}
               >
-                Ambil Nomor Antrean
+                {isEn ? 'Take Queue Ticket' : 'Ambil Nomor Antrean'}
               </button>
             </form>
 
@@ -221,7 +261,6 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
             </div>
           </section>
 
-          {/* Right Column: Open Dual-Lane Timeline Tracks */}
           <div className="space-y-8">
             {['Loket 1', 'Loket 2'].map((counterName) => {
               const bucket = schedule.counters[counterName]
@@ -230,20 +269,26 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                 100
               )
               const isNextTarget = nextCounterPreview === counterName
+              const counterLabel = displayCounterName(counterName, isEn)
 
               return (
-                <section key={counterName} aria-label={`Daftar antrean ${counterName}`}>
+                <section
+                  key={counterName}
+                  aria-label={isEn ? `${counterLabel} queue list` : `Daftar antrean ${counterName}`}
+                >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <h2 className="text-base font-semibold text-[var(--ink-primary)]">
-                        {counterName}
+                        {counterLabel}
                       </h2>
                       <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
-                        {bucket.totalMinutes} menit antrean
+                        {isEn
+                          ? `${bucket.totalMinutes} min queued`
+                          : `${bucket.totalMinutes} menit antrean`}
                       </span>
                       {isNextTarget ? (
                         <span className="rounded bg-[var(--status-ok-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--status-ok)]">
-                          Paling cepat kosong
+                          {isEn ? 'Fastest lane' : 'Paling cepat kosong'}
                         </span>
                       ) : null}
                     </div>
@@ -254,12 +299,13 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                         onClick={() => handleCompleteFront(counterName)}
                         className={`tactile-press min-h-9 cursor-pointer rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--ink-muted)] ${focusRing}`}
                       >
-                        Selesaikan Giliran Terdepan ({counterName})
+                        {isEn
+                          ? `Complete Front Ticket (${counterLabel})`
+                          : `Selesaikan Giliran Terdepan (${counterName})`}
                       </button>
                     ) : null}
                   </div>
 
-                  {/* Proportional Timeline Load Bar */}
                   <div
                     aria-hidden="true"
                     className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]"
@@ -302,7 +348,8 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                                 {ticket.visitorName}
                               </span>
                               <span className="ml-2 text-xs text-[var(--ink-secondary)]">
-                                · {ticket.serviceLabel} ({ticket.minutes}m)
+                                · {isEn ? ticket.serviceLabelEn : ticket.serviceLabel} (
+                                {ticket.minutes}m)
                               </span>
                             </div>
 
@@ -314,7 +361,13 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                                     : 'text-[var(--ink-muted)]'
                                 }`}
                               >
-                                {isServing ? 'Sedang Dilayani' : `Tunggu ${ticket.waitMinutes}m`}
+                                {isServing
+                                  ? isEn
+                                    ? 'Now Serving'
+                                    : 'Sedang Dilayani'
+                                  : isEn
+                                    ? `Wait ${ticket.waitMinutes}m`
+                                    : `Tunggu ${ticket.waitMinutes}m`}
                               </span>
                             </div>
                           </li>
@@ -323,7 +376,9 @@ export function SmartQueueLab({ theme, onToggleTheme, onBack }) {
                     </ol>
                   ) : (
                     <p className="mt-3 border-y border-[var(--border-line)] py-5 text-sm text-[var(--ink-muted)]">
-                      Loket kosong, pengunjung baru langsung dilayani tanpa antre.
+                      {isEn
+                        ? 'Counter is empty. Next visitor will be served immediately.'
+                        : 'Loket kosong, pengunjung baru langsung dilayani tanpa antre.'}
                     </p>
                   )}
                 </section>

@@ -5,18 +5,32 @@ import {
   runMongoScenario,
   runSqlScenario,
 } from '../data/coldChainData.js'
+import { LanguageToggleButton } from './BentoHeader.jsx'
 import { ArrowLeftIcon, MoonIcon, SunIcon } from './Icons.jsx'
 
-const SQL_TABS = [
-  { key: 'custody_lag', label: 'Lama Jalan Antar Pos' },
-  { key: 'sla_exposure', label: 'Hitung Denda Obat' },
-  { key: 'schema_ddl', label: 'Aturan Pengunci Tabel' },
-]
+const SQL_TABS = {
+  id: [
+    { key: 'custody_lag', label: 'Lama Jalan Antar Pos' },
+    { key: 'sla_exposure', label: 'Hitung Denda Obat' },
+    { key: 'schema_ddl', label: 'Aturan Pengunci Tabel' },
+  ],
+  en: [
+    { key: 'custody_lag', label: 'Checkpoint Transit Time' },
+    { key: 'sla_exposure', label: 'SLA Penalty Check' },
+    { key: 'schema_ddl', label: 'Schema Guardrails' },
+  ],
+}
 
-const MONGO_TABS = [
-  { key: 'excursion_pipeline', label: 'Rekap Suhu Sensor' },
-  { key: 'polymorphic_payload', label: 'Bentuk Data Alat' },
-]
+const MONGO_TABS = {
+  id: [
+    { key: 'excursion_pipeline', label: 'Rekap Suhu Sensor' },
+    { key: 'polymorphic_payload', label: 'Bentuk Data Alat' },
+  ],
+  en: [
+    { key: 'excursion_pipeline', label: 'Excursion Summary' },
+    { key: 'polymorphic_payload', label: 'Sensor Payload Shape' },
+  ],
+}
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
@@ -33,7 +47,7 @@ function getToneTextColor(tone) {
   return 'text-[var(--status-ok)]'
 }
 
-function TemperatureStrip({ shipment }) {
+function TemperatureStrip({ shipment, isEn }) {
   const points = shipment.telemetry
   const allValues = [
     ...points.map((p) => p.tempC),
@@ -70,22 +84,30 @@ function TemperatureStrip({ shipment }) {
     <div className="border-b border-[var(--border-line)] px-4 py-4 sm:px-6 sm:py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-          Grafik Suhu Boks Pendingin ({shipment.unitId} · Sensor {shipment.sensorFirmware})
+          {isEn
+            ? `Cooling Box Temperature Curve (${shipment.unitId} · Sensor ${shipment.sensorFirmware})`
+            : `Grafik Suhu Boks Pendingin (${shipment.unitId} · Sensor ${shipment.sensorFirmware})`}
         </h2>
         <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
-          Batas aman {shipment.minTempC}°C s/d {shipment.maxTempC}°C
+          {isEn
+            ? `Safe band ${shipment.minTempC}°C to ${shipment.maxTempC}°C`
+            : `Batas aman ${shipment.minTempC}°C s/d ${shipment.maxTempC}°C`}
         </span>
       </div>
 
       <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
-        {shipment.summaryNote}
+        {isEn ? shipment.summaryNoteEn : shipment.summaryNote}
       </p>
 
       <div className="mt-3 overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           role="img"
-          aria-label={`Grafik suhu pengiriman ${shipment.id}`}
+          aria-label={
+            isEn
+              ? `Shipment temperature chart ${shipment.id}`
+              : `Grafik suhu pengiriman ${shipment.id}`
+          }
           className="h-40 min-w-[540px] w-full"
         >
           <rect
@@ -112,7 +134,7 @@ function TemperatureStrip({ shipment }) {
             fill="var(--ink-muted)"
             fontFamily="IBM Plex Mono, monospace"
           >
-            Maks {shipment.maxTempC}°C
+            {isEn ? `Max ${shipment.maxTempC}°C` : `Maks ${shipment.maxTempC}°C`}
           </text>
 
           <polyline
@@ -166,15 +188,25 @@ function TemperatureStrip({ shipment }) {
   )
 }
 
-export function ColdChainLab({ theme, onToggleTheme, onBack }) {
+export function ColdChainLab({
+  theme,
+  onToggleTheme,
+  lang = 'id',
+  onToggleLang,
+  onBack,
+}) {
   const [shipmentId, setShipmentId] = useState(COLDCHAIN_SHIPMENTS[0].id)
   const [sqlTab, setSqlTab] = useState('custody_lag')
   const [mongoTab, setMongoTab] = useState('excursion_pipeline')
 
+  const isEn = lang === 'en'
   const shipment = getShipmentById(shipmentId)
-  const sqlOutput = runSqlScenario(shipmentId, sqlTab)
-  const mongoOutput = runMongoScenario(shipmentId, mongoTab)
+  const sqlOutput = runSqlScenario(shipmentId, sqlTab, lang)
+  const mongoOutput = runMongoScenario(shipmentId, mongoTab, lang)
   const isDark = theme === 'dark'
+
+  const sqlTabs = isEn ? SQL_TABS.en : SQL_TABS.id
+  const mongoTabs = isEn ? MONGO_TABS.en : MONGO_TABS.id
 
   return (
     <div className="min-h-screen">
@@ -198,18 +230,27 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
             className={`inline-flex min-h-10 items-center gap-2 text-[13px] font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
-            <span>Kembali ke Portofolio</span>
+            <span>{isEn ? 'Back to Portfolio' : 'Kembali ke Portofolio'}</span>
           </a>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <span translate="no" className="font-mono-spec hidden text-xs text-[var(--ink-muted)] sm:inline">
               SQL + MongoDB Workbench
             </span>
+            <LanguageToggleButton lang={lang} onToggleLang={onToggleLang} />
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-              className={`tactile-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-8 md:w-8 ${focusRing}`}
+              aria-label={
+                isDark
+                  ? isEn
+                    ? 'Switch to light mode'
+                    : 'Ganti ke mode terang'
+                  : isEn
+                    ? 'Switch to dark mode'
+                    : 'Ganti ke mode gelap'
+              }
+              className={`tactile-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-8 md:w-8 ${focusRing}`}
             >
               {isDark ? <SunIcon className="h-3.5 w-3.5" /> : <MoonIcon className="h-3.5 w-3.5" />}
             </button>
@@ -221,18 +262,32 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h1 className="text-2xl font-semibold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-3xl">
-              Pemantauan Suhu Pengiriman Vaksin
+              {isEn
+                ? 'Vaccine Cold-Chain Temperature Monitor'
+                : 'Pemantauan Suhu Pengiriman Vaksin'}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Catatan resmi serah-terima pos dan hitungan denda dikunci di <strong>SQL</strong>,
-              sementara kiriman angka sensor dari tiap boks pendingin ditampung di{' '}
-              <strong>MongoDB</strong>.
+              {isEn ? (
+                <>
+                  Official custody handovers and financial penalties stay strict inside{' '}
+                  <strong>SQL</strong>, while multi-shape cooling box telemetry is ingested in{' '}
+                  <strong>MongoDB</strong>.
+                </>
+              ) : (
+                <>
+                  Catatan resmi serah-terima pos dan hitungan denda dikunci di{' '}
+                  <strong>SQL</strong>, sementara kiriman angka sensor dari tiap boks pendingin
+                  ditampung di <strong>MongoDB</strong>.
+                </>
+              )}
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Pilih batch pengiriman farmasi"
+            aria-label={
+              isEn ? 'Select pharmaceutical shipment batch' : 'Pilih batch pengiriman farmasi'
+            }
             className="inline-flex flex-wrap gap-1 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] p-1"
           >
             {COLDCHAIN_SHIPMENTS.map((item) => {
@@ -263,54 +318,66 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
           </div>
         </div>
 
-        {/* Single Unified Inspector Frame */}
         <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)]">
-          {/* Batch Metadata Strip */}
           <div className="grid divide-y divide-[var(--border-line)] border-b border-[var(--border-line)] bg-[var(--bg-elevated)] text-xs sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             <div className="px-4 py-3 sm:px-5">
-              <span className="block text-[11px] text-[var(--ink-muted)]">Muatan &amp; Batch</span>
+              <span className="block text-[11px] text-[var(--ink-muted)]">
+                {isEn ? 'Payload & Batch' : 'Muatan & Batch'}
+              </span>
               <span className="mt-0.5 block font-medium text-[var(--ink-primary)]">
-                {shipment.productName}{' '}
+                {isEn ? shipment.productNameEn : shipment.productName}{' '}
                 <span translate="no" className="font-mono-spec text-[var(--ink-muted)]">
                   ({shipment.batchCode})
                 </span>
               </span>
             </div>
-            <div className="px-4 py-3 sm:px-5 sm:border-l sm:border-[var(--border-line)] lg:border-l-0">
-              <span className="block text-[11px] text-[var(--ink-muted)]">Rute Pengiriman</span>
+            <div className="px-4 py-3 sm:border-l sm:border-[var(--border-line)] sm:px-5 lg:border-l-0">
+              <span className="block text-[11px] text-[var(--ink-muted)]">
+                {isEn ? 'Transit Route' : 'Rute Pengiriman'}
+              </span>
               <span className="mt-0.5 block font-medium text-[var(--ink-primary)]">
-                {shipment.route}
+                {isEn ? shipment.routeEn : shipment.route}
               </span>
             </div>
-            <div className="px-4 py-3 sm:px-5 sm:border-t sm:border-[var(--border-line)] lg:border-t-0">
-              <span className="block text-[11px] text-[var(--ink-muted)]">Durasi Lewat Batas</span>
+            <div className="px-4 py-3 sm:border-t sm:border-[var(--border-line)] sm:px-5 lg:border-t-0">
+              <span className="block text-[11px] text-[var(--ink-muted)]">
+                {isEn ? 'Excursion Duration' : 'Durasi Lewat Batas'}
+              </span>
               <span translate="no" className="font-mono-spec mt-0.5 block font-medium text-[var(--ink-primary)]">
-                {shipment.actualBreachMinutes}m (maks {shipment.maxExcursionMin}m)
+                {isEn
+                  ? `${shipment.actualBreachMinutes}m (max ${shipment.maxExcursionMin}m)`
+                  : `${shipment.actualBreachMinutes}m (maks ${shipment.maxExcursionMin}m)`}
               </span>
             </div>
-            <div className="px-4 py-3 sm:px-5 sm:border-t sm:border-l sm:border-[var(--border-line)] lg:border-t-0 lg:border-l-0">
-              <span className="block text-[11px] text-[var(--ink-muted)]">Status Pengiriman</span>
-              <span className={`mt-0.5 inline-flex items-center gap-1.5 font-medium ${getToneTextColor(shipment.statusTone)}`}>
+            <div className="px-4 py-3 sm:border-t sm:border-l sm:border-[var(--border-line)] sm:px-5 lg:border-t-0 lg:border-l-0">
+              <span className="block text-[11px] text-[var(--ink-muted)]">
+                {isEn ? 'Shipment Status' : 'Status Pengiriman'}
+              </span>
+              <span
+                className={`mt-0.5 inline-flex items-center gap-1.5 font-medium ${getToneTextColor(
+                  shipment.statusTone
+                )}`}
+              >
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 rounded-full"
                   style={{ backgroundColor: getToneDotColor(shipment.statusTone) }}
                 />
-                <span>{shipment.statusBadge}</span>
+                <span>{isEn ? shipment.statusBadgeEn : shipment.statusBadge}</span>
               </span>
             </div>
           </div>
 
-          {/* Flush Telemetry Strip */}
-          <TemperatureStrip shipment={shipment} />
+          <TemperatureStrip shipment={shipment} isEn={isEn} />
 
-          {/* Split-Pane Database Inspector */}
           <div className="divide-y divide-[var(--border-line)] lg:grid lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-            {/* Left Pane: Relational SQL */}
-            <section aria-label="Panel audit SQL relasional" className="flex flex-col min-w-0">
+            <section
+              aria-label={isEn ? 'Relational SQL audit panel' : 'Panel audit SQL relasional'}
+              className="flex min-w-0 flex-col"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] px-4 py-3 sm:px-5">
                 <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-                  SQL · Data Resmi &amp; Denda
+                  {isEn ? 'SQL · Custody & Penalties' : 'SQL · Data Resmi & Denda'}
                 </h2>
                 <span translate="no" className="font-mono-spec text-[11px] text-[var(--ink-muted)]">
                   JOIN · LAG() · CHECK
@@ -318,7 +385,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
               </div>
 
               <div className="flex flex-wrap gap-1 border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-3 py-2 sm:px-4">
-                {SQL_TABS.map((tab) => {
+                {sqlTabs.map((tab) => {
                   const selected = sqlTab === tab.key
                   return (
                     <button
@@ -369,8 +436,16 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
                       <tr key={rIdx} className="hover:bg-[var(--bg-hover)]">
                         {sqlOutput.columns.map((col) => {
                           const cellValue = row[col]
-                          const isDanger = cellValue === 'KENA DENDA' || cellValue === 'Terbuka'
-                          const isOk = cellValue === 'AMAN' || cellValue === 'Utuh'
+                          const isDanger =
+                            cellValue === 'KENA DENDA' ||
+                            cellValue === 'Terbuka' ||
+                            cellValue === 'PENALTY_DUE' ||
+                            cellValue === 'Broken'
+                          const isOk =
+                            cellValue === 'AMAN' ||
+                            cellValue === 'Utuh' ||
+                            cellValue === 'CLEAR' ||
+                            cellValue === 'Intact'
                           return (
                             <td
                               key={col}
@@ -394,11 +469,17 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
               </div>
             </section>
 
-            {/* Right Pane: MongoDB Document & Aggregation */}
-            <section aria-label="Panel dokumen dan agregasi MongoDB" className="flex flex-col min-w-0">
+            <section
+              aria-label={
+                isEn
+                  ? 'MongoDB document and aggregation panel'
+                  : 'Panel dokumen dan agregasi MongoDB'
+              }
+              className="flex min-w-0 flex-col"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] px-4 py-3 sm:px-5">
                 <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-                  MongoDB · Sensor Suhu Boks
+                  {isEn ? 'MongoDB · Box Sensor Stream' : 'MongoDB · Sensor Suhu Boks'}
                 </h2>
                 <span translate="no" className="font-mono-spec text-[11px] text-[var(--ink-muted)]">
                   Document · Aggregate
@@ -406,7 +487,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
               </div>
 
               <div className="flex flex-wrap gap-1 border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-3 py-2 sm:px-4">
-                {MONGO_TABS.map((tab) => {
+                {mongoTabs.map((tab) => {
                   const selected = mongoTab === tab.key
                   return (
                     <button

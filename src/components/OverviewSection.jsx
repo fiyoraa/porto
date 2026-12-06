@@ -1,18 +1,15 @@
-const SPEC_LABELS_ID = {
-  Education: 'Pendidikan',
-  'Core Focus': 'Fokus Utama',
-  'Currently Exploring': 'Semester Ini',
-  'Open For': 'Keperluan',
-}
+import { getUiCopy } from '../data/portfolioData.js'
 
-export function OverviewSection({ about }) {
+export function OverviewSection({ about, lang = 'id' }) {
+  const copy = getUiCopy(lang)
+
   return (
     <section
       id="overview"
       className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16"
     >
       <h2 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
-        Tentang
+        {copy.overview.heading}
       </h2>
 
       <div className="mt-5 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
@@ -30,7 +27,7 @@ export function OverviewSection({ about }) {
         <dl className="divide-y divide-[var(--border-line)] border-y border-[var(--border-line)] md:grid md:grid-cols-2 md:gap-x-8 md:divide-y-0 lg:block lg:divide-y">
           {about.specs.map((spec) => {
             const showEducationGpa = spec.label === 'Education' && Boolean(about.showGpa)
-            const displayLabel = SPEC_LABELS_ID[spec.label] ?? spec.label
+            const displayLabel = copy.overview.specLabels[spec.label] ?? spec.label
             return (
               <div
                 key={spec.label}
@@ -39,7 +36,7 @@ export function OverviewSection({ about }) {
                 <dt className="text-xs text-[var(--ink-muted)]">{displayLabel}</dt>
                 <dd translate="no" className="text-[13.5px] leading-snug text-[var(--ink-primary)]">
                   {spec.value}
-                  {showEducationGpa ? ` · IPK ${about.gpa}` : ''}
+                  {showEducationGpa ? ` · ${copy.overview.gpaPrefix} ${about.gpa}` : ''}
                 </dd>
               </div>
             )

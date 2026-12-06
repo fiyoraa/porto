@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { portfolioData } from '../portfolioData.js'
+import { UI_COPY, getPortfolioData, portfolioData, portfolioDataEn } from '../portfolioData.js'
 
 describe('portfolioData', () => {
   it('contains Muhammad Luthfi Hilmy owner profile with safe defaults', () => {
@@ -67,5 +67,17 @@ describe('portfolioData', () => {
     for (const project of portfolioData.projects) {
       expect(project.highlights).toHaveLength(3)
     }
+  })
+
+  it('provides clean English localization without em-dashes or preview images on projects 2 and 3', () => {
+    expect(getPortfolioData('en')).toBe(portfolioDataEn)
+    expect(portfolioDataEn.projects).toHaveLength(3)
+    expect(portfolioDataEn.projects.map((p) => p.image)).toEqual([
+      './projects/coldchain-rx.png',
+      null,
+      null,
+    ])
+    expect(JSON.stringify(portfolioDataEn)).not.toContain('—')
+    expect(JSON.stringify(UI_COPY)).not.toContain('—')
   })
 })

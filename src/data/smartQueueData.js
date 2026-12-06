@@ -2,20 +2,26 @@ export const SERVICE_TYPES = [
   {
     id: 'quick',
     label: 'Ambil Berkas / Obat Cepat',
+    labelEn: 'Quick Pickup / Document',
     minutes: 10,
     note: 'Urusan singkat tanpa konsultasi panjang',
+    noteEn: 'Brief counter handoff without consultation',
   },
   {
     id: 'consult',
     label: 'Konsultasi Biasa',
+    labelEn: 'Standard Consultation',
     minutes: 20,
     note: 'Tanya jawab dan pengecekan standar',
+    noteEn: 'Regular Q&A and standard check',
   },
   {
     id: 'full',
     label: 'Pemeriksaan Lengkap',
+    labelEn: 'Comprehensive Check',
     minutes: 35,
     note: 'Butuh penanganan menyeluruh lebih lama',
+    noteEn: 'Full multi-step review and handling',
   },
 ]
 
@@ -26,6 +32,7 @@ export class QueueTicket {
     this.visitorName = visitorName
     this.serviceId = found.id
     this.serviceLabel = found.label
+    this.serviceLabelEn = found.labelEn
     this.minutes = found.minutes
   }
 }
@@ -72,6 +79,7 @@ export function computeCounterSchedule(tickets) {
       visitorName: ticket.visitorName,
       serviceId: ticket.serviceId,
       serviceLabel: ticket.serviceLabel,
+      serviceLabelEn: ticket.serviceLabelEn,
       minutes: ticket.minutes,
       waitMinutes: waitMin,
       startClock,

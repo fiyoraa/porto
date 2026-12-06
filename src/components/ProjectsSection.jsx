@@ -1,30 +1,27 @@
 import { useState } from 'react'
+import { getUiCopy } from '../data/portfolioData.js'
 import { ArrowUpRightIcon } from './Icons.jsx'
 
-const LINK_LABELS = [
-  { key: 'demo', label: 'Lihat Hasil' },
-  { key: 'repo', label: 'Repositori' },
-  { key: 'doc', label: 'Dokumentasi' },
-]
+const LINK_KEYS = ['demo', 'repo', 'doc']
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
 
-function getActiveLinks(links) {
+function getActiveLinks(links, linkLabels) {
   if (!links || typeof links !== 'object') {
     return []
   }
   const items = []
-  for (const entry of LINK_LABELS) {
-    const raw = links[entry.key]
+  for (const key of LINK_KEYS) {
+    const raw = links[key]
     if (typeof raw === 'string' && raw.trim().length > 0) {
-      items.push({ key: entry.key, label: entry.label, url: raw.trim() })
+      items.push({ key, label: linkLabels[key], url: raw.trim() })
     }
   }
   return items
 }
 
-function ProjectPreviewWindow({ src, title }) {
+function ProjectPreviewWindow({ src, title, altPrefix }) {
   const [failed, setFailed] = useState(false)
   if (!src || failed) {
     return null
@@ -43,7 +40,7 @@ function ProjectPreviewWindow({ src, title }) {
       </div>
       <img
         src={src}
-        alt={`Tangkapan layar ${title}`}
+        alt={`${altPrefix} ${title}`}
         width={1200}
         height={675}
         loading="lazy"
@@ -54,7 +51,9 @@ function ProjectPreviewWindow({ src, title }) {
   )
 }
 
-export function ProjectsSection({ projects, onOpenDemo }) {
+export function ProjectsSection({ projects, onOpenDemo, lang = 'id' }) {
+  const copy = getUiCopy(lang)
+
   return (
     <section
       id="proyek"
@@ -62,16 +61,14 @@ export function ProjectsSection({ projects, onOpenDemo }) {
     >
       <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
         <h2 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
-          Proyek
+          {copy.projects.heading}
         </h2>
-        <p className="text-xs text-[var(--ink-muted)]">
-          Studi kasus interaktif dari materi kuliah Sistem Informasi
-        </p>
+        <p className="text-xs text-[var(--ink-muted)]">{copy.projects.subtitle}</p>
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {projects.map((project, index) => {
-          const activeLinks = getActiveLinks(project.links)
+          const activeLinks = getActiveLinks(project.links, copy.projects.links)
           const isFeatured = index === 0
           const hasInternalDemo =
             typeof project.internalDemo === 'string' && project.internalDemo.trim().length > 0
@@ -85,7 +82,11 @@ export function ProjectsSection({ projects, onOpenDemo }) {
               }`}
             >
               {hasImage ? (
-                <ProjectPreviewWindow src={project.image.trim()} title={project.title} />
+                <ProjectPreviewWindow
+                  src={project.image.trim()}
+                  title={project.title}
+                  altPrefix={copy.projects.screenshotAltPrefix}
+                />
               ) : null}
 
               <div
@@ -142,7 +143,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                           }}
                           className={`tactile-press inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--ink-muted)] sm:min-h-8 sm:w-auto ${focusRing}`}
                         >
-                          <span>Lihat Simulasi</span>
+                          <span>{copy.projects.openSim}</span>
                           <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                         </a>
                       ) : null}

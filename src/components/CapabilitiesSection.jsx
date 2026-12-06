@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { getUiCopy } from '../data/portfolioData.js'
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
 
-export function CapabilitiesSection({ systemFlow, pillars }) {
+export function CapabilitiesSection({ systemFlow, pillars, lang = 'id' }) {
   const [filterId, setFilterId] = useState(null)
+  const copy = getUiCopy(lang)
 
   return (
     <section
@@ -13,12 +15,12 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
     >
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <h2 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
-          Kemampuan
+          {copy.capabilities.heading}
         </h2>
 
         <div
           role="group"
-          aria-label="Filter bidang kemampuan"
+          aria-label={copy.capabilities.filterAria}
           className="inline-flex self-start overflow-x-auto rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] p-0.5"
         >
           <button
@@ -31,7 +33,7 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            Semua
+            {copy.capabilities.all}
           </button>
 
           {systemFlow.map((node) => {
@@ -90,7 +92,7 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
                           translate="no"
                           className="font-mono-spec text-[11px] text-[var(--ink-muted)]"
                         >
-                          learning
+                          {copy.capabilities.learningBadge}
                         </span>
                       ) : null}
                     </li>

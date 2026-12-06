@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { getUiCopy } from '../data/portfolioData.js'
 import { ArrowUpRightIcon, CloseIcon, SearchIcon } from './Icons.jsx'
 
 export function CommandMenu({
@@ -6,7 +7,9 @@ export function CommandMenu({
   onClose,
   onOpenDemo,
   onToggleTheme,
+  onToggleLang,
   theme,
+  lang = 'id',
   email,
   cvUrl,
   githubUrl,
@@ -14,34 +17,35 @@ export function CommandMenu({
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const inputRef = useRef(null)
+  const copy = getUiCopy(lang)
 
   const actions = useMemo(
     () => [
       {
         id: 'sim-coldchain',
-        group: 'Simulasi Interaktif',
-        label: 'Buka Pemantauan Suhu Pengiriman Vaksin',
+        group: copy.command.groups.sims,
+        label: copy.command.items.simColdchain,
         hint: 'SQL + MongoDB',
         run: () => onOpenDemo('coldchain'),
       },
       {
         id: 'sim-queue',
-        group: 'Simulasi Interaktif',
-        label: 'Buka Simulasi Antrean Dua Loket',
-        hint: 'Web & OOP',
+        group: copy.command.groups.sims,
+        label: copy.command.items.simQueue,
+        hint: copy.command.hints.webOop,
         run: () => onOpenDemo('queue'),
       },
       {
         id: 'sim-room',
-        group: 'Simulasi Interaktif',
-        label: 'Buka Jadwal Peminjaman Ruangan Kampus',
-        hint: 'Analisis Sistem',
+        group: copy.command.groups.sims,
+        label: copy.command.items.simRoom,
+        hint: copy.command.hints.sysAnalysis,
         run: () => onOpenDemo('campus-room'),
       },
       {
         id: 'nav-overview',
-        group: 'Navigasi Halaman',
-        label: 'Lompat ke Tentang',
+        group: copy.command.groups.nav,
+        label: copy.command.items.jumpOverview,
         hint: '#overview',
         run: () => {
           window.location.hash = '#overview'
@@ -49,8 +53,8 @@ export function CommandMenu({
       },
       {
         id: 'nav-capabilities',
-        group: 'Navigasi Halaman',
-        label: 'Lompat ke Kemampuan',
+        group: copy.command.groups.nav,
+        label: copy.command.items.jumpCapabilities,
         hint: '#capabilities',
         run: () => {
           window.location.hash = '#capabilities'
@@ -58,8 +62,8 @@ export function CommandMenu({
       },
       {
         id: 'nav-projects',
-        group: 'Navigasi Halaman',
-        label: 'Lompat ke Proyek',
+        group: copy.command.groups.nav,
+        label: copy.command.items.jumpProjects,
         hint: '#proyek',
         run: () => {
           window.location.hash = '#proyek'
@@ -67,24 +71,34 @@ export function CommandMenu({
       },
       {
         id: 'nav-contact',
-        group: 'Navigasi Halaman',
-        label: 'Lompat ke Kontak',
+        group: copy.command.groups.nav,
+        label: copy.command.items.jumpContact,
         hint: '#kontak',
         run: () => {
           window.location.hash = '#kontak'
         },
       },
       {
+        id: 'act-lang',
+        group: copy.command.groups.actions,
+        label: copy.command.items.switchLang,
+        hint: copy.command.hints.lang,
+        run: () => {
+          if (onToggleLang) onToggleLang()
+        },
+      },
+      {
         id: 'act-theme',
-        group: 'Tindakan Cepat',
-        label: theme === 'dark' ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap',
-        hint: 'Tema',
+        group: copy.command.groups.actions,
+        label:
+          theme === 'dark' ? copy.command.items.switchLight : copy.command.items.switchDark,
+        hint: copy.command.hints.theme,
         run: () => onToggleTheme(),
       },
       {
         id: 'act-cv',
-        group: 'Tindakan Cepat',
-        label: 'Buka Dokumen CV (PDF)',
+        group: copy.command.groups.actions,
+        label: copy.command.items.openCv,
         hint: 'PDF',
         run: () => {
           if (cvUrl) window.open(cvUrl, '_blank', 'noopener,noreferrer')
@@ -92,17 +106,17 @@ export function CommandMenu({
       },
       {
         id: 'act-github',
-        group: 'Tindakan Cepat',
-        label: 'Buka Profil GitHub (fiyoraa)',
-        hint: 'Eksternal',
+        group: copy.command.groups.actions,
+        label: copy.command.items.openGithub,
+        hint: copy.command.hints.external,
         run: () => {
           if (githubUrl) window.open(githubUrl, '_blank', 'noopener,noreferrer')
         },
       },
       {
         id: 'act-email',
-        group: 'Tindakan Cepat',
-        label: `Salin Alamat Email (${email})`,
+        group: copy.command.groups.actions,
+        label: `${copy.command.items.copyEmailPrefix} (${email})`,
         hint: 'Clipboard',
         run: () => {
           if (navigator?.clipboard?.writeText) {
@@ -111,7 +125,7 @@ export function CommandMenu({
         },
       },
     ],
-    [cvUrl, email, githubUrl, onOpenDemo, onToggleTheme, theme]
+    [copy, cvUrl, email, githubUrl, onOpenDemo, onToggleLang, onToggleTheme, theme]
   )
 
   const filtered = useMemo(() => {
@@ -129,7 +143,7 @@ export function CommandMenu({
     if (!open) {
       setQuery('')
       setActiveIndex(0)
-      return
+      return undefined
     }
     const timer = setTimeout(() => {
       inputRef.current?.focus()
@@ -189,7 +203,7 @@ export function CommandMenu({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Menu perintah cepat"
+      aria-label={copy.command.dialogAria}
       onKeyDown={handleKeyDown}
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-xs"
       onClick={(e) => {
@@ -205,16 +219,16 @@ export function CommandMenu({
             name="commandQuery"
             autoComplete="off"
             spellCheck={false}
-            aria-label="Cari seksi, simulasi, atau tindakan"
+            aria-label={copy.command.inputAria}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Loncat ke simulasi, seksi, atau tindakan…"
+            placeholder={copy.command.placeholder}
             className="w-full bg-transparent text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none sm:text-sm"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup menu perintah"
+            aria-label={copy.command.closeAria}
             className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--ink-primary)]"
           >
             <CloseIcon className="h-4 w-4" />
@@ -248,7 +262,7 @@ export function CommandMenu({
             })
           ) : (
             <li className="px-3 py-6 text-center text-sm text-[var(--ink-muted)]">
-              Tidak ditemukan perintah untuk "{query}".
+              {copy.command.emptyPrefix} "{query}".
             </li>
           )}
         </ul>

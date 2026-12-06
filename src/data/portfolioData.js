@@ -1,11 +1,11 @@
 /**
- * PUSAT DATA PORTOFOLIO MUHAMMAD LUTHFI HILMY
- * -------------------------------------------
+ * PUSAT DATA PORTOFOLIO MUHAMMAD LUTHFI HILMY (ID & EN)
+ * -----------------------------------------------------
  * Panduan singkat mengubah isi website tanpa perlu mengutak-atik kode tampilan:
  * 1. Ganti Foto Profil: Timpa file `public/profile.jpg` (atau ubah `profileImage`).
  * 2. Ganti File CV PDF: Timpa file `public/cv-muhammad-luthfi-hilmy.pdf` dengan CV aslimu.
  * 3. Tampilkan IPK: Ubah `showGpa: false` menjadi `showGpa: true` di bagian `about`.
- * 4. Tambah / Edit Proyek: Ubah objek di dalam daftar `projects`.
+ * 4. Tambah / Edit Proyek: Ubah objek di dalam daftar `projects` (dan terjemahannya di `portfolioDataEn`).
  */
 
 export const portfolioData = {
@@ -60,7 +60,8 @@ export const portfolioData = {
       id: 'design',
       code: '01 //',
       title: 'System & Product Design',
-      summary: 'Memetakan alur kerja, kebutuhan pengguna, dan sketsa tampilan layar sebelum mulai ngoding.',
+      summary:
+        'Memetakan alur kerja, kebutuhan pengguna, dan sketsa tampilan layar sebelum mulai ngoding.',
       items: [
         { name: 'System Analysis & Design', status: 'core' },
         { name: 'Business Process Management', status: 'core' },
@@ -84,7 +85,8 @@ export const portfolioData = {
       id: 'data',
       code: '03 //',
       title: 'Database & Data',
-      summary: 'Merancang tabel SQL maupun koleksi dokumen MongoDB sesuai bentuk data yang disimpan.',
+      summary:
+        'Merancang tabel SQL maupun koleksi dokumen MongoDB sesuai bentuk data yang disimpan.',
       items: [
         { name: 'SQL', status: 'core' },
         { name: 'MongoDB', status: 'core' },
@@ -173,6 +175,275 @@ export const portfolioData = {
     githubUrl: 'https://github.com/fiyoraa',
     linkedinUrl: '',
   },
+}
+
+export const portfolioDataEn = {
+  ...portfolioData,
+  owner: {
+    ...portfolioData.owner,
+    heroIntro:
+      'Fifth-semester Information Systems student at Universitas Multi Data Palembang. Most of my coursework centers on database design (SQL & MongoDB), system workflow analysis, and web development, and I am currently preparing for an IT or Information Systems internship.',
+  },
+  about: {
+    ...portfolioData.about,
+    paragraphs: [
+      'I study Information Systems at Universitas Multi Data Palembang (MDP). What draws me to this field is looking at problems from both sides: how people actually run a process day to day, and how the data model and interface should be structured so the software stays straightforward to use.',
+      'Up through my fifth semester, most of my hands-on projects involve relational and document databases, object-oriented programming, and web development. This semester I am also taking courses in mobile app development and data warehousing.',
+    ],
+  },
+  pillars: [
+    {
+      ...portfolioData.pillars[0],
+      summary:
+        'Mapping operational workflows, user requirements, and screen wireframes before writing code.',
+    },
+    {
+      ...portfolioData.pillars[1],
+      summary:
+        'Structuring object-oriented application logic and building responsive web interfaces.',
+    },
+    {
+      ...portfolioData.pillars[2],
+      summary:
+        'Designing relational SQL schemas and MongoDB document collections around how data is queried.',
+    },
+  ],
+  projects: [
+    {
+      ...portfolioData.projects[0],
+      title: 'Vaccine Cold-Chain Temperature Monitor',
+      description:
+        'A polyglot persistence case study combining SQL and MongoDB for temperature-sensitive vaccine shipments. Custody handovers and penalty calculations live in SQL where numbers must stay strict, while variable sensor readings from cooling boxes are stored in MongoDB.',
+      highlights: [
+        'Simulated Palembang to Jakarta route with a 2°C to 8°C safe temperature band',
+        'Checkpoint transit durations calculated with SQL LAG() window functions',
+        'Legacy (v1.2) and newer (v2.4) box sensor payloads stored together in one MongoDB collection',
+      ],
+    },
+    {
+      ...portfolioData.projects[1],
+      title: 'Two-Counter Queue Simulation',
+      description:
+        'An Object-Oriented Programming (OOP) exercise on the web for routing visitors across two service counters. Each request type carries its own duration, so new arrivals are automatically assigned to whichever counter finishes earliest.',
+      highlights: [
+        'Three service durations: 10-minute pickup, 20-minute consultation, and 35-minute full check',
+        'Remaining workload at Counter 1 and Counter 2 updates live as tickets arrive or finish',
+        'Compares average wait time against a traditional single-line queue',
+      ],
+    },
+    {
+      ...portfolioData.projects[2],
+      title: 'Campus Room Booking Schedule',
+      description:
+        'Modeled on campus room borrowing that still relies on paper letters and a building guard logbook. This prototype lets students inspect open two-hour slots across the Computer Lab, Hall, or Discussion Room and lock a slot directly on screen.',
+      highlights: [
+        'Side-by-side comparison of the 5-step paper process versus a 3-step screen flow',
+        'Daily room schedules organized into transparent two-hour blocks from 08:00 to 17:00',
+        'Occupied slots reject double-bookings automatically and suggest the next open time',
+      ],
+    },
+  ],
+  contact: {
+    ...portfolioData.contact,
+    heading: 'Contact',
+    description:
+      'Reach out via email, WhatsApp, GitHub, or Instagram regarding IT / Information Systems internship opportunities or project collaboration.',
+  },
+}
+
+export const UI_COPY = {
+  id: {
+    skipToMain: 'Lewati ke konten utama',
+    nav: {
+      mainAria: 'Navigasi utama',
+      mobileAria: 'Navigasi bawah seluler',
+      overview: 'Tentang',
+      capabilities: 'Kemampuan',
+      projects: 'Proyek',
+      contact: 'Kontak',
+      openCommandAria: 'Buka menu cepat (Ctrl+K)',
+      lightModeAria: 'Ganti ke mode terang',
+      darkModeAria: 'Ganti ke mode gelap',
+      langToggleAria: 'Switch language to English (EN)',
+    },
+    hero: {
+      sectionAria: 'Perkenalan utama',
+      viewProjects: 'Lihat Proyek',
+      viewCv: 'Lihat CV (PDF)',
+      contactMe: 'Hubungi Saya',
+      photoAltPrefix: 'Foto profil',
+    },
+    overview: {
+      heading: 'Tentang',
+      gpaPrefix: 'IPK',
+      specLabels: {
+        Education: 'Pendidikan',
+        'Core Focus': 'Fokus Utama',
+        'Currently Exploring': 'Semester Ini',
+        'Open For': 'Keperluan',
+      },
+    },
+    capabilities: {
+      heading: 'Kemampuan',
+      filterAria: 'Filter bidang kemampuan',
+      all: 'Semua',
+      learningBadge: 'learning',
+    },
+    projects: {
+      heading: 'Proyek',
+      subtitle: 'Studi kasus interaktif dari materi kuliah Sistem Informasi',
+      openSim: 'Lihat Simulasi',
+      screenshotAltPrefix: 'Tangkapan layar',
+      links: {
+        demo: 'Lihat Hasil',
+        repo: 'Repositori',
+        doc: 'Dokumentasi',
+      },
+    },
+    contact: {
+      sendEmail: 'Kirim Email',
+      sendEmailAriaPrefix: 'Kirim email ke',
+      copyEmail: 'Salin Email',
+      emailCopied: 'Email Tersalin',
+      copiedStatusPrefix: 'Email tersalin:',
+      manualCopyPrefix: 'Salin manual alamat email:',
+      viewCv: 'Lihat CV (PDF)',
+    },
+    command: {
+      dialogAria: 'Menu perintah cepat',
+      inputAria: 'Cari seksi, simulasi, atau tindakan',
+      placeholder: 'Loncat ke simulasi, seksi, atau tindakan…',
+      closeAria: 'Tutup menu perintah',
+      emptyPrefix: 'Tidak ditemukan perintah untuk',
+      groups: {
+        sims: 'Simulasi Interaktif',
+        nav: 'Navigasi Halaman',
+        actions: 'Tindakan Cepat',
+      },
+      items: {
+        simColdchain: 'Buka Pemantauan Suhu Pengiriman Vaksin',
+        simQueue: 'Buka Simulasi Antrean Dua Loket',
+        simRoom: 'Buka Jadwal Peminjaman Ruangan Kampus',
+        jumpOverview: 'Lompat ke Tentang',
+        jumpCapabilities: 'Lompat ke Kemampuan',
+        jumpProjects: 'Lompat ke Proyek',
+        jumpContact: 'Lompat ke Kontak',
+        switchLight: 'Ganti ke Mode Terang',
+        switchDark: 'Ganti ke Mode Gelap',
+        switchLang: 'Ganti Bahasa ke Inggris (EN)',
+        openCv: 'Buka Dokumen CV (PDF)',
+        openGithub: 'Buka Profil GitHub (fiyoraa)',
+        copyEmailPrefix: 'Salin Alamat Email',
+      },
+      hints: {
+        webOop: 'Web & OOP',
+        sysAnalysis: 'Analisis Sistem',
+        theme: 'Tema',
+        lang: 'Bahasa',
+        external: 'Eksternal',
+      },
+    },
+  },
+  en: {
+    skipToMain: 'Skip to main content',
+    nav: {
+      mainAria: 'Primary navigation',
+      mobileAria: 'Mobile bottom navigation',
+      overview: 'About',
+      capabilities: 'Capabilities',
+      projects: 'Projects',
+      contact: 'Contact',
+      openCommandAria: 'Open command menu (Ctrl+K)',
+      lightModeAria: 'Switch to light mode',
+      darkModeAria: 'Switch to dark mode',
+      langToggleAria: 'Ganti bahasa ke Indonesia (ID)',
+    },
+    hero: {
+      sectionAria: 'Introduction',
+      viewProjects: 'View Projects',
+      viewCv: 'View CV (PDF)',
+      contactMe: 'Get in Touch',
+      photoAltPrefix: 'Profile photo of',
+    },
+    overview: {
+      heading: 'About',
+      gpaPrefix: 'GPA',
+      specLabels: {
+        Education: 'Education',
+        'Core Focus': 'Core Focus',
+        'Currently Exploring': 'This Semester',
+        'Open For': 'Open For',
+      },
+    },
+    capabilities: {
+      heading: 'Capabilities',
+      filterAria: 'Filter capability domain',
+      all: 'All',
+      learningBadge: 'learning',
+    },
+    projects: {
+      heading: 'Projects',
+      subtitle: 'Interactive case studies from Information Systems coursework',
+      openSim: 'Open Simulation',
+      screenshotAltPrefix: 'Screenshot of',
+      links: {
+        demo: 'Live Demo',
+        repo: 'Repository',
+        doc: 'Documentation',
+      },
+    },
+    contact: {
+      sendEmail: 'Send Email',
+      sendEmailAriaPrefix: 'Send email to',
+      copyEmail: 'Copy Email',
+      emailCopied: 'Email Copied',
+      copiedStatusPrefix: 'Email copied:',
+      manualCopyPrefix: 'Copy email manually:',
+      viewCv: 'View CV (PDF)',
+    },
+    command: {
+      dialogAria: 'Quick command menu',
+      inputAria: 'Search sections, simulations, or actions',
+      placeholder: 'Jump to simulation, section, or action…',
+      closeAria: 'Close command menu',
+      emptyPrefix: 'No matching command for',
+      groups: {
+        sims: 'Interactive Simulations',
+        nav: 'Page Navigation',
+        actions: 'Quick Actions',
+      },
+      items: {
+        simColdchain: 'Open Vaccine Cold-Chain Temperature Monitor',
+        simQueue: 'Open Two-Counter Queue Simulation',
+        simRoom: 'Open Campus Room Booking Schedule',
+        jumpOverview: 'Jump to About',
+        jumpCapabilities: 'Jump to Capabilities',
+        jumpProjects: 'Jump to Projects',
+        jumpContact: 'Jump to Contact',
+        switchLight: 'Switch to Light Mode',
+        switchDark: 'Switch to Dark Mode',
+        switchLang: 'Switch Language to Indonesian (ID)',
+        openCv: 'Open CV Document (PDF)',
+        openGithub: 'Open GitHub Profile (fiyoraa)',
+        copyEmailPrefix: 'Copy Email Address',
+      },
+      hints: {
+        webOop: 'Web & OOP',
+        sysAnalysis: 'System Analysis',
+        theme: 'Theme',
+        lang: 'Language',
+        external: 'External',
+      },
+    },
+  },
+}
+
+export function getPortfolioData(lang = 'id') {
+  return lang === 'en' ? portfolioDataEn : portfolioData
+}
+
+export function getUiCopy(lang = 'id') {
+  return lang === 'en' ? UI_COPY.en : UI_COPY.id
 }
 
 export default portfolioData

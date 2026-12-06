@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { portfolioData } from './data/portfolioData.js'
+import { getPortfolioData, getUiCopy } from './data/portfolioData.js'
 import { useTheme } from './hooks/useTheme.js'
+import { useLanguage } from './hooks/useLanguage.js'
 import { BentoHeader } from './components/BentoHeader.jsx'
 import { Hero } from './components/Hero.jsx'
 import { OverviewSection } from './components/OverviewSection.jsx'
@@ -25,8 +26,12 @@ function readActiveDemoFromUrl() {
 
 export function App() {
   const { theme, toggleTheme } = useTheme()
+  const { lang, toggleLang } = useLanguage()
   const [activeDemo, setActiveDemo] = useState(readActiveDemoFromUrl)
   const [commandOpen, setCommandOpen] = useState(false)
+
+  const currentData = getPortfolioData(lang)
+  const copy = getUiCopy(lang)
 
   useEffect(() => {
     function handlePopState() {
@@ -64,15 +69,39 @@ export function App() {
   }, [])
 
   if (activeDemo === 'coldchain') {
-    return <ColdChainLab theme={theme} onToggleTheme={toggleTheme} onBack={closeDemo} />
+    return (
+      <ColdChainLab
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        lang={lang}
+        onToggleLang={toggleLang}
+        onBack={closeDemo}
+      />
+    )
   }
 
   if (activeDemo === 'queue') {
-    return <SmartQueueLab theme={theme} onToggleTheme={toggleTheme} onBack={closeDemo} />
+    return (
+      <SmartQueueLab
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        lang={lang}
+        onToggleLang={toggleLang}
+        onBack={closeDemo}
+      />
+    )
   }
 
   if (activeDemo === 'campus-room') {
-    return <CampusRoomLab theme={theme} onToggleTheme={toggleTheme} onBack={closeDemo} />
+    return (
+      <CampusRoomLab
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        lang={lang}
+        onToggleLang={toggleLang}
+        onBack={closeDemo}
+      />
+    )
   }
 
   return (
@@ -81,44 +110,51 @@ export function App() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
       >
-        Lewati ke konten utama
+        {copy.skipToMain}
       </a>
 
       <BentoHeader
-        brand={portfolioData.owner.fullName}
+        brand={currentData.owner.fullName}
         theme={theme}
         onToggleTheme={toggleTheme}
+        lang={lang}
+        onToggleLang={toggleLang}
         onOpenCommand={() => setCommandOpen(true)}
       />
 
       <main id="main-content" className="mx-auto max-w-4xl px-4 sm:px-8">
-        <Hero owner={portfolioData.owner} />
-        <OverviewSection about={portfolioData.about} />
+        <Hero owner={currentData.owner} lang={lang} />
+        <OverviewSection about={currentData.about} lang={lang} />
         <CapabilitiesSection
-          systemFlow={portfolioData.systemFlow}
-          pillars={portfolioData.pillars}
+          systemFlow={currentData.systemFlow}
+          pillars={currentData.pillars}
+          lang={lang}
         />
         <ProjectsSection
-          projects={portfolioData.projects}
+          projects={currentData.projects}
           onOpenDemo={openDemo}
+          lang={lang}
         />
         <ContactSection
-          contact={portfolioData.contact}
-          cvUrl={portfolioData.owner.cvUrl}
+          contact={currentData.contact}
+          cvUrl={currentData.owner.cvUrl}
+          lang={lang}
         />
       </main>
 
-      <SiteFooter ownerName={portfolioData.owner.fullName} />
+      <SiteFooter ownerName={currentData.owner.fullName} />
 
       <CommandMenu
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
         onOpenDemo={openDemo}
         onToggleTheme={toggleTheme}
+        onToggleLang={toggleLang}
         theme={theme}
-        email={portfolioData.contact.email}
-        cvUrl={portfolioData.owner.cvUrl}
-        githubUrl={portfolioData.contact.githubUrl}
+        lang={lang}
+        email={currentData.contact.email}
+        cvUrl={currentData.owner.cvUrl}
+        githubUrl={currentData.contact.githubUrl}
       />
     </div>
   )
