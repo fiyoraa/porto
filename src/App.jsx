@@ -1,30 +1,29 @@
 import { portfolioData } from './data/portfolioData.js'
 import { useTheme } from './hooks/useTheme.js'
-import { EditionBar } from './components/EditionBar.jsx'
+import { BentoHeader } from './components/BentoHeader.jsx'
 import { Hero } from './components/Hero.jsx'
-import { ProfileSection } from './components/ProfileSection.jsx'
+import { OverviewSection } from './components/OverviewSection.jsx'
 import { CapabilitiesSection } from './components/CapabilitiesSection.jsx'
 import { ProjectsSection } from './components/ProjectsSection.jsx'
 import { ContactSection, SiteFooter } from './components/ContactSection.jsx'
-import { FloatingDock } from './components/FloatingDock.jsx'
 
 export function App() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pt-4">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
       >
         Lewati ke konten utama
       </a>
 
-      <EditionBar owner={portfolioData.owner} />
+      <BentoHeader brand="M. Luthfi Hilmy" theme={theme} onToggleTheme={toggleTheme} />
 
-      <main id="main-content">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 sm:px-6">
         <Hero owner={portfolioData.owner} />
-        <ProfileSection about={portfolioData.about} />
+        <OverviewSection about={portfolioData.about} />
         <CapabilitiesSection
           systemFlow={portfolioData.systemFlow}
           pillars={portfolioData.pillars}
@@ -34,8 +33,6 @@ export function App() {
       </main>
 
       <SiteFooter ownerName={portfolioData.owner.fullName} />
-
-      <FloatingDock theme={theme} onToggleTheme={toggleTheme} />
     </div>
   )
 }

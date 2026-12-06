@@ -4,33 +4,20 @@ import { portfolioData } from '../../data/portfolioData.js'
 import { ProjectsSection } from '../ProjectsSection.jsx'
 import { ContactSection } from '../ContactSection.jsx'
 
-describe('ProjectsSection (archive accordion)', () => {
-  it('opens the first project by default and toggles rows on click', () => {
-    render(<ProjectsSection projects={portfolioData.projects} />)
-
-    expect(screen.getByRole('heading', { level: 2, name: /arsip proyek/i })).toBeInTheDocument()
-    const rows = screen.getAllByRole('button', { name: /^\d\d \/\//i })
-    expect(rows).toHaveLength(3)
-    expect(rows[0]).toHaveAttribute('aria-expanded', 'true')
-    expect(rows[1]).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByText(/Cakupan: Normalisasi skema relasional/)).toBeInTheDocument()
-    expect(screen.queryByText(/Cakupan: Perancangan struktur komponen/)).toBeNull()
-
-    fireEvent.click(rows[1])
-    expect(rows[1]).toHaveAttribute('aria-expanded', 'true')
-    expect(rows[0]).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByText(/Cakupan: Perancangan struktur komponen/)).toBeInTheDocument()
-
-    fireEvent.click(rows[1])
-    expect(rows[1]).toHaveAttribute('aria-expanded', 'false')
-  })
-
-  it('omits link anchors when URLs are empty and renders secure links when set', () => {
+describe('ProjectsSection (Bento Grid)', () => {
+  it('renders all 3 project bento cards visibly side-by-side with highlights and omits empty links', () => {
     const { container, rerender } = render(<ProjectsSection projects={portfolioData.projects} />)
+
+    expect(screen.getByRole('heading', { level: 2, name: /selected projects/i })).toBeInTheDocument()
+    expect(screen.getByText('Relational & Document Database Exploration')).toBeInTheDocument()
+    expect(screen.getByText('Modular Web Application & OOP Project')).toBeInTheDocument()
+    expect(screen.getByText('Business Process & System Specification')).toBeInTheDocument()
+    expect(screen.getByText(/Normalisasi skema relasional/)).toBeInTheDocument()
+    expect(screen.getByText(/Perancangan struktur komponen/)).toBeInTheDocument()
     expect(container.querySelectorAll('a')).toHaveLength(0)
 
     const updated = portfolioData.projects.map((p, i) =>
-      i === 0 ? { ...p, links: { repo: 'https://github.com/example/repo', demo: '  ', doc: '' } } : p
+      i === 0 ? { ...p, links: { repo: 'https://github.com/example/repo', demo: ' ', doc: '' } } : p
     )
     rerender(<ProjectsSection projects={updated} />)
     const anchors = container.querySelectorAll('a')
@@ -41,12 +28,12 @@ describe('ProjectsSection (archive accordion)', () => {
   })
 })
 
-describe('ContactSection', () => {
+describe('ContactSection (Bento Strip)', () => {
   afterEach(() => {
     vi.restoreAllMocks()
   })
 
-  it('renders contact links and handles clipboard success and failure', async () => {
+  it('renders direct contact actions and handles clipboard success and failure', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
 

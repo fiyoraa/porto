@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const STORAGE_KEY = 'portoo-theme:v1'
-const LIGHT_META_COLOR = '#F3EFE6'
-const DARK_META_COLOR = '#0F1311'
+const STORAGE_KEY = 'portoo-theme:v2'
+const LIGHT_META_COLOR = '#F5F6F8'
+const DARK_META_COLOR = '#0C0E12'
 
 function readInitialTheme() {
   if (typeof window === 'undefined') {
@@ -47,7 +47,6 @@ export function useTheme() {
       } catch (_err) {
         // Ignore storage write errors while keeping in-memory theme functional
       }
-      applyThemeToDom(next)
       return next
     })
   }, [])

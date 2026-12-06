@@ -13,7 +13,7 @@ function ThemeProbe() {
 
 describe('useTheme', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<meta name="theme-color" content="#0F1311" />'
+    document.head.innerHTML = '<meta name="theme-color" content="#0C0E12" />'
     delete document.documentElement.dataset.theme
     document.documentElement.style.colorScheme = ''
     window.localStorage.clear()
@@ -23,7 +23,7 @@ describe('useTheme', () => {
     vi.restoreAllMocks()
   })
 
-  it('defaults to dark theme and syncs dataset, colorScheme, storage, and meta theme-color on toggle', () => {
+  it('defaults to dark theme under portoo-theme:v2 and syncs dataset, colorScheme, storage, and meta theme-color on toggle', () => {
     render(<ThemeProbe />)
 
     const btn = screen.getByRole('button')
@@ -31,7 +31,7 @@ describe('useTheme', () => {
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(document.documentElement.style.colorScheme).toBe('dark')
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
-      '#0F1311'
+      '#0C0E12'
     )
 
     fireEvent.click(btn)
@@ -39,9 +39,9 @@ describe('useTheme', () => {
     expect(btn).toHaveTextContent('Theme: light')
     expect(document.documentElement.dataset.theme).toBe('light')
     expect(document.documentElement.style.colorScheme).toBe('light')
-    expect(window.localStorage.getItem('portoo-theme:v1')).toBe('light')
+    expect(window.localStorage.getItem('portoo-theme:v2')).toBe('light')
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
-      '#F3EFE6'
+      '#F5F6F8'
     )
   })
 

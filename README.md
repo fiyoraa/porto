@@ -1,6 +1,6 @@
 # Portofolio Muhammad Luthfi Hilmy
 
-Website portofolio pribadi berbasis **React (Vite) + Tailwind CSS** dengan konsep visual **Warm Paper & Terracotta Architectural Blueprint** (lengkap dengan mode terang *Warm Paper* & mode gelap *Warm Charcoal*).
+Website portofolio pribadi berbasis **React (Vite) + Tailwind CSS** dengan konsep **Executive Bento Grid** (tipografi *Sans-Serif* modern tegas, mode gelap *Obsidian Slate & Warm Gold* sebagai bawaan, serta dukungan mode terang bersih).
 
 ## Cara Menjalankan di Laptop
 

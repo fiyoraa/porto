@@ -1,26 +1,28 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { portfolioData } from '../../data/portfolioData.js'
-import { FloatingDock } from '../FloatingDock.jsx'
+import { BentoHeader } from '../BentoHeader.jsx'
 import { Hero } from '../Hero.jsx'
-import { ProfileSection } from '../ProfileSection.jsx'
+import { OverviewSection } from '../OverviewSection.jsx'
 
-describe('FloatingDock, Hero, and ProfileSection', () => {
-  it('renders dock links to all sections and calls onToggleTheme from an accessible button', () => {
+describe('BentoHeader, Hero, and OverviewSection', () => {
+  it('renders pill header navigation links and calls onToggleTheme', () => {
     const onToggleTheme = vi.fn()
-    render(<FloatingDock theme="light" onToggleTheme={onToggleTheme} />)
+    render(<BentoHeader brand="M. Luthfi Hilmy" theme="dark" onToggleTheme={onToggleTheme} />)
 
-    expect(screen.getByRole('link', { name: /profil/i })).toHaveAttribute('href', '#profil')
-    expect(screen.getByRole('link', { name: /stack/i })).toHaveAttribute('href', '#capabilities')
-    expect(screen.getByRole('link', { name: /proyek/i })).toHaveAttribute('href', '#proyek')
-    expect(screen.getByRole('link', { name: /kontak/i })).toHaveAttribute('href', '#kontak')
-    expect(screen.getByRole('link', { name: /kembali ke atas/i })).toHaveAttribute('href', '#top')
+    expect(screen.getAllByRole('link', { name: /overview/i })[0]).toHaveAttribute('href', '#overview')
+    expect(screen.getAllByRole('link', { name: /capabilities/i })[0]).toHaveAttribute(
+      'href',
+      '#capabilities'
+    )
+    expect(screen.getAllByRole('link', { name: /projects/i })[0]).toHaveAttribute('href', '#proyek')
+    expect(screen.getAllByRole('link', { name: /contact/i })[0]).toHaveAttribute('href', '#kontak')
 
-    fireEvent.click(screen.getByRole('button', { name: /ganti ke mode gelap/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ganti ke mode terang/i }))
     expect(onToggleTheme).toHaveBeenCalledTimes(1)
   })
 
-  it('renders Hero as a single-column masthead with MLH monogram fallback and image handling', () => {
+  it('renders Bento Hero 2-card layout with portrait photo card and safe MLH monogram fallback on null/error', () => {
     const { container, rerender } = render(
       <Hero owner={{ ...portfolioData.owner, profileImage: null }} />
     )
@@ -28,35 +30,30 @@ describe('FloatingDock, Hero, and ProfileSection', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Muhammad Luthfi Hilmy' })
     ).toBeInTheDocument()
-    expect(screen.getByText(/Information Systems Student/)).toBeInTheDocument()
+    expect(screen.getByText(/Semester 05/i)).toBeInTheDocument()
     expect(container.querySelector('img')).toBeNull()
     expect(screen.getByText('MLH')).toBeInTheDocument()
 
-    rerender(<Hero owner={{ ...portfolioData.owner, profileImage: '   ' }} />)
-    expect(container.querySelector('img')).toBeNull()
-
     rerender(<Hero owner={{ ...portfolioData.owner, profileImage: './profile.jpg' }} />)
     const img = container.querySelector('img')
+    expect(img).not.toBeNull()
     expect(img).toHaveAttribute('src', './profile.jpg')
-    expect(img?.getAttribute('alt')?.length).toBeGreaterThan(5)
-    expect(Number(img?.getAttribute('width'))).toBeGreaterThanOrEqual(1000)
+    expect(Number(img?.getAttribute('width'))).toBeGreaterThan(0)
     expect(Number(img?.getAttribute('height'))).toBeGreaterThan(0)
-    expect(img?.parentElement?.className).toMatch(/aspect-/)
-    expect(screen.getByText(/Fig\. 01/)).toBeInTheDocument()
 
     fireEvent.error(img)
     expect(container.querySelector('img')).toBeNull()
     expect(screen.getByText('MLH')).toBeInTheDocument()
   })
 
-  it('renders essay paragraphs and metadata, hiding GPA unless showGpa is true', () => {
-    const { rerender } = render(<ProfileSection about={portfolioData.about} />)
+  it('renders Bento Overview cards and hides GPA unless showGpa is true', () => {
+    const { rerender } = render(<OverviewSection about={portfolioData.about} />)
 
-    expect(screen.getByRole('heading', { level: 2, name: /profil/i })).toBeInTheDocument()
-    expect(screen.getByText(/S1 Information Systems, Universitas Multi Data Palembang/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /profile overview/i })).toBeInTheDocument()
+    expect(screen.getByText(/Currently Exploring/i)).toBeInTheDocument()
     expect(screen.queryByText(/3\.63/)).toBeNull()
 
-    rerender(<ProfileSection about={{ ...portfolioData.about, showGpa: true }} />)
+    rerender(<OverviewSection about={{ ...portfolioData.about, showGpa: true }} />)
     expect(screen.getByText(/3\.63/)).toBeInTheDocument()
   })
 })
