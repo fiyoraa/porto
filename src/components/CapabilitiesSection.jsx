@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]'
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
 
 export function CapabilitiesSection({ systemFlow, pillars }) {
   const [filterId, setFilterId] = useState(null)
@@ -9,23 +9,23 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
   return (
     <section
       id="capabilities"
-      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16 lg:py-20"
+      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16"
     >
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em] text-balance text-[var(--ink-primary)] sm:text-3xl">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <h2 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
           Kemampuan
         </h2>
 
         <div
           role="group"
           aria-label="Filter bidang kemampuan"
-          className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
+          className="inline-flex self-start overflow-x-auto rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] p-0.5"
         >
           <button
             type="button"
             aria-pressed={filterId === null}
             onClick={() => setFilterId(null)}
-            className={`min-h-10 shrink-0 cursor-pointer rounded-md px-3.5 py-2 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
+            className={`min-h-8 shrink-0 cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
               filterId === null
                 ? 'bg-[var(--bg-elevated)] text-[var(--ink-primary)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -42,7 +42,7 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setFilterId((prev) => (prev === node.id ? null : node.id))}
-                className={`min-h-10 shrink-0 cursor-pointer rounded-md px-3.5 py-2 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
+                className={`min-h-8 shrink-0 cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
                   selected
                     ? 'bg-[var(--bg-elevated)] text-[var(--ink-primary)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -55,8 +55,7 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
         </div>
       </div>
 
-      {/* Mobile: compact inline skill chips; Tablet: 2-col hybrid grid; Desktop: 3-col vertical lists */}
-      <div className="mt-7 grid gap-7 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10">
+      <div className="mt-7 grid gap-7 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
         {pillars.map((pillar, index) => {
           const state = filterId === null ? 'neutral' : filterId === pillar.id ? 'true' : 'false'
           const tabletSpan = index === 2 ? 'md:col-span-2 lg:col-span-1' : ''
@@ -65,36 +64,31 @@ export function CapabilitiesSection({ systemFlow, pillars }) {
               key={pillar.id}
               data-pillar-id={pillar.id}
               data-highlighted={state}
-              className={`border-t pt-5 transition-[border-color,opacity] duration-150 ${tabletSpan} ${
-                state === 'true'
-                  ? 'border-[var(--accent-primary)]'
-                  : state === 'false'
-                    ? 'border-[var(--border-line)] opacity-45'
-                    : 'border-[var(--border-strong)]'
+              className={`transition-[opacity] duration-150 ${tabletSpan} ${
+                state === 'false' ? 'opacity-35' : ''
               }`}
             >
-              <h3 translate="no" className="text-base font-semibold text-[var(--ink-primary)]">
+              <h3 translate="no" className="text-sm font-semibold text-[var(--ink-primary)]">
                 {pillar.title}
               </h3>
 
-              <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1.5 max-w-[54ch] text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
                 {pillar.summary}
               </p>
 
-              {/* Inline wrap chips on Smartphone/Tablet; clean itemized rows on Desktop */}
-              <ul className="mt-4 flex flex-wrap gap-2 lg:block lg:space-y-2">
+              <ul className="mt-3.5 flex flex-wrap gap-1.5 lg:block lg:space-y-1.5">
                 {pillar.items.map((item) => {
                   const isLearning = item.status === 'learning'
                   return (
                     <li
                       key={item.name}
-                      className="inline-flex items-center gap-2 rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] lg:flex lg:justify-between lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:text-sm"
+                      className="inline-flex items-center gap-2 rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--ink-primary)] lg:flex lg:justify-between lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-0.5 lg:text-[13.5px]"
                     >
                       <span translate="no">{item.name}</span>
                       {isLearning ? (
                         <span
                           translate="no"
-                          className="font-mono-spec rounded border border-[var(--accent-border)] bg-[var(--accent-tint)] px-1.5 py-0.5 text-[10px] text-[var(--accent-text)] lg:text-[11px]"
+                          className="font-mono-spec text-[11px] text-[var(--ink-muted)]"
                         >
                           learning
                         </span>

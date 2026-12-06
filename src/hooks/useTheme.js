@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'portoo-theme:v2'
-const LIGHT_META_COLOR = '#F7F5F0'
-const DARK_META_COLOR = '#111110'
+const LIGHT_META_COLOR = '#FAFAFA'
+const DARK_META_COLOR = '#0A0A0B'
 
 function readInitialTheme() {
   if (typeof window === 'undefined') {

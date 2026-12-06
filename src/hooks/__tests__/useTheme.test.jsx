@@ -13,7 +13,7 @@ function ThemeProbe() {
 
 describe('useTheme', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<meta name="theme-color" content="#111110" />'
+    document.head.innerHTML = '<meta name="theme-color" content="#0A0A0B" />'
     delete document.documentElement.dataset.theme
     document.documentElement.style.colorScheme = ''
     window.localStorage.clear()
@@ -31,7 +31,7 @@ describe('useTheme', () => {
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(document.documentElement.style.colorScheme).toBe('dark')
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
-      '#111110'
+      '#0A0A0B'
     )
 
     fireEvent.click(btn)
@@ -41,7 +41,7 @@ describe('useTheme', () => {
     expect(document.documentElement.style.colorScheme).toBe('light')
     expect(window.localStorage.getItem('portoo-theme:v2')).toBe('light')
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
-      '#F7F5F0'
+      '#FAFAFA'
     )
   })
 

@@ -2,26 +2,25 @@ const SPEC_LABELS_ID = {
   Education: 'Pendidikan',
   'Core Focus': 'Fokus Utama',
   'Currently Exploring': 'Semester Ini',
-  'Open For': 'Terbuka Untuk',
+  'Open For': 'Keperluan',
 }
 
 export function OverviewSection({ about }) {
   return (
     <section
       id="overview"
-      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16 lg:py-20"
+      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16"
     >
-      <h2 className="text-2xl font-semibold tracking-[-0.02em] text-balance text-[var(--ink-primary)] sm:text-3xl">
+      <h2 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
         Tentang
       </h2>
 
-      {/* Mobile: 1-col stack; Tablet: prose + 2x2 fact grid; Desktop: 2-col side-by-side */}
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+      <div className="mt-5 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
         <div className="space-y-4">
           {about.paragraphs.map((paragraph, idx) => (
             <p
               key={idx}
-              className="max-w-[65ch] text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base"
+              className="max-w-[62ch] text-[15px] leading-[1.7] text-pretty text-[var(--ink-secondary)]"
             >
               {paragraph}
             </p>
@@ -35,10 +34,10 @@ export function OverviewSection({ about }) {
             return (
               <div
                 key={spec.label}
-                className="grid gap-1 py-3.5 md:border-b md:border-[var(--border-line)] md:[&:nth-last-child(-n+2)]:border-b-0 lg:grid-cols-[8.5rem_1fr] lg:gap-4 lg:border-b-0"
+                className="grid gap-1 py-3 md:border-b md:border-[var(--border-line)] md:[&:nth-last-child(-n+2)]:border-b-0 lg:grid-cols-[7.5rem_1fr] lg:gap-4 lg:border-b-0"
               >
-                <dt className="text-xs font-medium text-[var(--ink-muted)]">{displayLabel}</dt>
-                <dd translate="no" className="text-sm text-[var(--ink-primary)]">
+                <dt className="text-xs text-[var(--ink-muted)]">{displayLabel}</dt>
+                <dd translate="no" className="text-[13.5px] leading-snug text-[var(--ink-primary)]">
                   {spec.value}
                   {showEducationGpa ? ` · IPK ${about.gpa}` : ''}
                 </dd>

@@ -19,9 +19,21 @@ const MONGO_TABS = [
 ]
 
 const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]'
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
 
-function TemperatureChart({ shipment }) {
+function getToneDotColor(tone) {
+  if (tone === 'breach') return 'var(--status-danger)'
+  if (tone === 'warn') return 'var(--status-warn)'
+  return 'var(--status-ok)'
+}
+
+function getToneTextColor(tone) {
+  if (tone === 'breach') return 'text-[var(--status-danger)]'
+  if (tone === 'warn') return 'text-[var(--status-warn)]'
+  return 'text-[var(--status-ok)]'
+}
+
+function TemperatureStrip({ shipment }) {
   const points = shipment.telemetry
   const allValues = [
     ...points.map((p) => p.tempC),
@@ -32,9 +44,9 @@ function TemperatureChart({ shipment }) {
   const maxVal = Math.max(...allValues)
   const span = Math.max(maxVal - minVal, 1)
 
-  const width = 760
-  const height = 190
-  const padX = 44
+  const width = 820
+  const height = 168
+  const padX = 42
   const padY = 24
   const innerW = width - padX * 2
   const innerH = height - padY * 2
@@ -55,39 +67,41 @@ function TemperatureChart({ shipment }) {
     .join(' ')
 
   return (
-    <div className="surface-card p-5 sm:p-6">
+    <div className="border-b border-[var(--border-line)] px-4 py-4 sm:px-6 sm:py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-base font-semibold text-[var(--ink-primary)]">
-          Grafik Suhu Boks Pendingin ({shipment.unitId} · Alat {shipment.sensorFirmware})
+        <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+          Grafik Suhu Boks Pendingin ({shipment.unitId} · Sensor {shipment.sensorFirmware})
         </h2>
         <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
-          Rentang aman: {shipment.minTempC}°C s/d {shipment.maxTempC}°C
+          Batas aman {shipment.minTempC}°C s/d {shipment.maxTempC}°C
         </span>
       </div>
 
-      <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">{shipment.summaryNote}</p>
+      <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+        {shipment.summaryNote}
+      </p>
 
-      <div className="mt-4 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label={`Grafik suhu pengiriman ${shipment.id}`}
-          className="h-44 min-w-[560px] w-full"
+          className="h-40 min-w-[540px] w-full"
         >
           <rect
             x={padX}
             y={safeTopY}
             width={innerW}
             height={Math.max(safeBottomY - safeTopY, 4)}
-            fill="var(--accent-tint)"
+            fill="var(--status-ok-bg)"
           />
           <line
             x1={padX}
             x2={width - padX}
             y1={safeTopY}
             y2={safeTopY}
-            stroke="var(--accent-primary)"
-            strokeDasharray="4 4"
+            stroke="var(--border-strong)"
+            strokeDasharray="3 3"
             strokeWidth="1"
           />
           <text
@@ -95,16 +109,16 @@ function TemperatureChart({ shipment }) {
             y={safeTopY - 5}
             textAnchor="end"
             fontSize="10"
-            fill="var(--accent-text)"
+            fill="var(--ink-muted)"
             fontFamily="IBM Plex Mono, monospace"
           >
-            Batas atas {shipment.maxTempC}°C
+            Maks {shipment.maxTempC}°C
           </text>
 
           <polyline
             fill="none"
             stroke="var(--ink-primary)"
-            strokeWidth="2"
+            strokeWidth="1.75"
             points={polylinePoints}
           />
 
@@ -117,10 +131,10 @@ function TemperatureChart({ shipment }) {
                 <circle
                   cx={cx}
                   cy={cy}
-                  r={isBreach ? 5 : 3.5}
-                  fill={isBreach ? 'var(--accent-primary)' : 'var(--bg-surface)'}
-                  stroke={isBreach ? 'var(--accent-primary)' : 'var(--ink-primary)'}
-                  strokeWidth="2"
+                  r={isBreach ? 4.5 : 3}
+                  fill={isBreach ? 'var(--status-danger)' : 'var(--bg-surface)'}
+                  stroke={isBreach ? 'var(--status-danger)' : 'var(--ink-primary)'}
+                  strokeWidth="1.75"
                 />
                 <text
                   x={cx}
@@ -128,7 +142,7 @@ function TemperatureChart({ shipment }) {
                   textAnchor="middle"
                   fontSize="10.5"
                   fontWeight={isBreach ? '600' : '400'}
-                  fill={isBreach ? 'var(--accent-text)' : 'var(--ink-secondary)'}
+                  fill={isBreach ? 'var(--status-danger)' : 'var(--ink-secondary)'}
                   fontFamily="IBM Plex Mono, monospace"
                 >
                   {pt.tempC}°C
@@ -165,7 +179,7 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-[var(--border-line)] bg-[var(--bg-nav)] backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-8">
           <a
             href="./"
             onClick={(e) => {
@@ -181,223 +195,269 @@ export function ColdChainLab({ theme, onToggleTheme, onBack }) {
                 onBack()
               }
             }}
-            className={`inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
+            className={`inline-flex min-h-10 items-center gap-2 text-[13px] font-medium text-[var(--ink-secondary)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
           >
-            <ArrowLeftIcon className="h-4 w-4" />
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
             <span>Kembali ke Portofolio</span>
           </a>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <span translate="no" className="font-mono-spec hidden text-xs text-[var(--ink-muted)] sm:inline">
-              SQL + MongoDB Polyglot Case Study
+              SQL + MongoDB Workbench
             </span>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-              className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] transition-[color,border-color] duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-9 md:w-9 ${focusRing}`}
+              className={`tactile-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-line)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:h-8 md:w-8 ${focusRing}`}
             >
-              {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
+              {isDark ? <SunIcon className="h-3.5 w-3.5" /> : <MoonIcon className="h-3.5 w-3.5" />}
             </button>
           </div>
         </div>
       </header>
 
-      <main id="main-content" className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
-        <div className="max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-4xl">
-            Pemantauan Suhu Pengiriman Vaksin
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-            Studi kasus pemakaian <strong>SQL</strong> dan <strong>MongoDB</strong> secara
-            bersamaan pada pengiriman obat dingin. Catatan resmi serah-terima pos dan hitungan denda
-            disimpan di SQL, sedangkan angka suhu dari sensor boks pendingin disimpan di MongoDB.
-          </p>
-        </div>
+      <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-balance text-[var(--ink-primary)] sm:text-3xl">
+              Pemantauan Suhu Pengiriman Vaksin
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Catatan resmi serah-terima pos dan hitungan denda dikunci di <strong>SQL</strong>,
+              sementara kiriman angka sensor dari tiap boks pendingin ditampung di{' '}
+              <strong>MongoDB</strong>.
+            </p>
+          </div>
 
-        {/* Shipment Batch Switcher */}
-        <div
-          role="group"
-          aria-label="Pilih batch pengiriman farmasi"
-          className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {COLDCHAIN_SHIPMENTS.map((item) => {
-            const active = item.id === shipmentId
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setShipmentId(item.id)}
-                className={`cursor-pointer rounded-xl border p-4 text-left transition-[border-color,background-color] duration-150 ${focusRing} ${
-                  active
-                    ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)]'
-                    : 'border-[var(--border-line)] bg-[var(--bg-surface)] opacity-80 hover:border-[var(--border-strong)] hover:opacity-100'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span translate="no" className="font-mono-spec text-xs font-medium text-[var(--ink-primary)]">
+          <div
+            role="group"
+            aria-label="Pilih batch pengiriman farmasi"
+            className="inline-flex flex-wrap gap-1 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] p-1"
+          >
+            {COLDCHAIN_SHIPMENTS.map((item) => {
+              const active = item.id === shipmentId
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setShipmentId(item.id)}
+                  className={`tactile-press inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium ${focusRing} ${
+                    active
+                      ? 'bg-[var(--bg-elevated)] text-[var(--ink-primary)] shadow-xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: getToneDotColor(item.statusTone) }}
+                  />
+                  <span translate="no" className="font-mono-spec">
                     {item.id}
                   </span>
-                  <span
-                    translate="no"
-                    className={`font-mono-spec rounded px-2 py-0.5 text-[11px] font-medium ${
-                      item.statusTone === 'breach'
-                        ? 'border border-[var(--accent-border)] bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                        : 'border border-[var(--border-line)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)]'
-                    }`}
-                  >
-                    {item.statusBadge}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm font-semibold text-[var(--ink-primary)]">
-                  {item.productName}
-                </p>
-                <p className="mt-1 text-xs text-[var(--ink-muted)]">{item.route}</p>
-              </button>
-            )
-          })}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        <div className="mt-5">
-          <TemperatureChart shipment={shipment} />
-        </div>
-
-        {/* Dual Database Engine Comparison */}
-        <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:items-start">
-          {/* SQL Relational Panel */}
-          <section aria-label="Panel audit SQL relasional" className="surface-card p-5 sm:p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
-                Bagian SQL (Data Resmi &amp; Hitungan Denda)
-              </h2>
-              <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
-                SQL · JOIN · LAG()
+        {/* Single Unified Inspector Frame */}
+        <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)]">
+          {/* Batch Metadata Strip */}
+          <div className="grid divide-y divide-[var(--border-line)] border-b border-[var(--border-line)] bg-[var(--bg-elevated)] text-xs sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            <div className="px-4 py-3 sm:px-5">
+              <span className="block text-[11px] text-[var(--ink-muted)]">Muatan &amp; Batch</span>
+              <span className="mt-0.5 block font-medium text-[var(--ink-primary)]">
+                {shipment.productName}{' '}
+                <span translate="no" className="font-mono-spec text-[var(--ink-muted)]">
+                  ({shipment.batchCode})
+                </span>
               </span>
             </div>
-
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {SQL_TABS.map((tab) => {
-                const selected = sqlTab === tab.key
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setSqlTab(tab.key)}
-                    className={`min-h-10 cursor-pointer rounded-md px-3 py-2 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
-                      selected
-                        ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
-                        : 'bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                )
-              })}
+            <div className="px-4 py-3 sm:px-5 sm:border-l sm:border-[var(--border-line)] lg:border-l-0">
+              <span className="block text-[11px] text-[var(--ink-muted)]">Rute Pengiriman</span>
+              <span className="mt-0.5 block font-medium text-[var(--ink-primary)]">
+                {shipment.route}
+              </span>
             </div>
+            <div className="px-4 py-3 sm:px-5 sm:border-t sm:border-[var(--border-line)] lg:border-t-0">
+              <span className="block text-[11px] text-[var(--ink-muted)]">Durasi Lewat Batas</span>
+              <span translate="no" className="font-mono-spec mt-0.5 block font-medium text-[var(--ink-primary)]">
+                {shipment.actualBreachMinutes}m (maks {shipment.maxExcursionMin}m)
+              </span>
+            </div>
+            <div className="px-4 py-3 sm:px-5 sm:border-t sm:border-l sm:border-[var(--border-line)] lg:border-t-0 lg:border-l-0">
+              <span className="block text-[11px] text-[var(--ink-muted)]">Status Pengiriman</span>
+              <span className={`mt-0.5 inline-flex items-center gap-1.5 font-medium ${getToneTextColor(shipment.statusTone)}`}>
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: getToneDotColor(shipment.statusTone) }}
+                />
+                <span>{shipment.statusBadge}</span>
+              </span>
+            </div>
+          </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-              {sqlOutput.rationale}
-            </p>
+          {/* Flush Telemetry Strip */}
+          <TemperatureStrip shipment={shipment} />
 
-            <pre
-              translate="no"
-              className="font-mono-spec mt-4 overflow-x-auto rounded-lg border border-[var(--border-line)] bg-[var(--bg-canvas)] p-3.5 text-xs leading-relaxed text-[var(--ink-primary)]"
-            >
-              <code>{sqlOutput.sql}</code>
-            </pre>
+          {/* Split-Pane Database Inspector */}
+          <div className="divide-y divide-[var(--border-line)] lg:grid lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+            {/* Left Pane: Relational SQL */}
+            <section aria-label="Panel audit SQL relasional" className="flex flex-col min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] px-4 py-3 sm:px-5">
+                <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+                  SQL · Data Resmi &amp; Denda
+                </h2>
+                <span translate="no" className="font-mono-spec text-[11px] text-[var(--ink-muted)]">
+                  JOIN · LAG() · CHECK
+                </span>
+              </div>
 
-            <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-line)]">
-              <table className="w-full border-collapse text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[var(--border-line)] bg-[var(--bg-elevated)]">
-                    {sqlOutput.columns.map((col) => (
-                      <th
-                        key={col}
-                        translate="no"
-                        className="font-mono-spec px-3 py-2 font-medium text-[var(--ink-muted)]"
-                      >
-                        {col}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-line)]">
-                  {sqlOutput.rows.map((row, rIdx) => (
-                    <tr key={rIdx}>
+              <div className="flex flex-wrap gap-1 border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-3 py-2 sm:px-4">
+                {SQL_TABS.map((tab) => {
+                  const selected = sqlTab === tab.key
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setSqlTab(tab.key)}
+                      className={`tactile-press min-h-8 cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium ${focusRing} ${
+                        selected
+                          ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
+              </div>
+
+              <p className="px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)] sm:px-5">
+                {sqlOutput.rationale}
+              </p>
+
+              <pre
+                translate="no"
+                className="font-mono-spec overflow-x-auto border-y border-[var(--border-line)] bg-[var(--bg-canvas)] px-4 py-3.5 text-[11.5px] leading-relaxed text-[var(--ink-primary)] sm:px-5"
+              >
+                <code>{sqlOutput.sql}</code>
+              </pre>
+
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border-line)] bg-[var(--bg-elevated)]">
                       {sqlOutput.columns.map((col) => (
-                        <td
+                        <th
                           key={col}
                           translate="no"
-                          className="font-mono-spec px-3 py-2.5 text-[var(--ink-primary)]"
+                          className="font-mono-spec px-3.5 py-2 text-[11px] font-medium text-[var(--ink-muted)]"
                         >
-                          {row[col]}
-                        </td>
+                          {col}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-line)]">
+                    {sqlOutput.rows.map((row, rIdx) => (
+                      <tr key={rIdx} className="hover:bg-[var(--bg-hover)]">
+                        {sqlOutput.columns.map((col) => {
+                          const cellValue = row[col]
+                          const isDanger = cellValue === 'KENA DENDA' || cellValue === 'Terbuka'
+                          const isOk = cellValue === 'AMAN' || cellValue === 'Utuh'
+                          return (
+                            <td
+                              key={col}
+                              translate="no"
+                              className={`font-mono-spec px-3.5 py-2.5 text-[11.5px] ${
+                                isDanger
+                                  ? 'font-medium text-[var(--status-danger)]'
+                                  : isOk
+                                    ? 'font-medium text-[var(--status-ok)]'
+                                    : 'text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              {cellValue}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
 
-          {/* MongoDB Document & Aggregation Panel */}
-          <section aria-label="Panel dokumen dan agregasi MongoDB" className="surface-card p-5 sm:p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
-                Bagian MongoDB (Catatan Sensor Suhu Truk)
-              </h2>
-              <span translate="no" className="font-mono-spec text-xs text-[var(--ink-muted)]">
-                MongoDB · JSON · Aggregate
-              </span>
-            </div>
+            {/* Right Pane: MongoDB Document & Aggregation */}
+            <section aria-label="Panel dokumen dan agregasi MongoDB" className="flex flex-col min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] px-4 py-3 sm:px-5">
+                <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+                  MongoDB · Sensor Suhu Boks
+                </h2>
+                <span translate="no" className="font-mono-spec text-[11px] text-[var(--ink-muted)]">
+                  Document · Aggregate
+                </span>
+              </div>
 
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {MONGO_TABS.map((tab) => {
-                const selected = mongoTab === tab.key
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setMongoTab(tab.key)}
-                    className={`min-h-10 cursor-pointer rounded-md px-3 py-2 text-xs font-medium transition-[color,background-color] duration-150 ${focusRing} ${
-                      selected
-                        ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
-                        : 'bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                )
-              })}
-            </div>
+              <div className="flex flex-wrap gap-1 border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-3 py-2 sm:px-4">
+                {MONGO_TABS.map((tab) => {
+                  const selected = mongoTab === tab.key
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setMongoTab(tab.key)}
+                      className={`tactile-press min-h-8 cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium ${focusRing} ${
+                        selected
+                          ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
+              </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-              {mongoOutput.rationale}
-            </p>
+              <p className="px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)] sm:px-5">
+                {mongoOutput.rationale}
+              </p>
 
-            <pre
-              translate="no"
-              className="font-mono-spec mt-4 overflow-x-auto rounded-lg border border-[var(--border-line)] bg-[var(--bg-canvas)] p-3.5 text-xs leading-relaxed text-[var(--ink-primary)]"
-            >
-              <code>{mongoOutput.pipelineCode}</code>
-            </pre>
+              <pre
+                translate="no"
+                className="font-mono-spec overflow-x-auto border-y border-[var(--border-line)] bg-[var(--bg-canvas)] px-4 py-3.5 text-[11.5px] leading-relaxed text-[var(--ink-primary)] sm:px-5"
+              >
+                <code>{mongoOutput.pipelineCode}</code>
+              </pre>
 
-            <pre
-              translate="no"
-              className="font-mono-spec mt-4 overflow-x-auto rounded-lg border border-[var(--border-line)] bg-[var(--bg-elevated)] p-3.5 text-xs leading-relaxed text-[var(--ink-primary)]"
-            >
-              <code>
-                {JSON.stringify(
-                  mongoOutput.result ?? mongoOutput.sampleDocument,
-                  null,
-                  2
-                )}
-              </code>
-            </pre>
-          </section>
+              <div className="flex-1 bg-[var(--bg-surface)]">
+                <div className="border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-4 py-1.5 sm:px-5">
+                  <span translate="no" className="font-mono-spec text-[11px] text-[var(--ink-muted)]">
+                    Output JSON ({shipment.sensorFirmware})
+                  </span>
+                </div>
+                <pre
+                  translate="no"
+                  className="font-mono-spec overflow-x-auto px-4 py-3.5 text-[11.5px] leading-relaxed text-[var(--ink-primary)] sm:px-5"
+                >
+                  <code>
+                    {JSON.stringify(
+                      mongoOutput.result ?? mongoOutput.sampleDocument,
+                      null,
+                      2
+                    )}
+                  </code>
+                </pre>
+              </div>
+            </section>
+          </div>
         </div>
       </main>
     </div>

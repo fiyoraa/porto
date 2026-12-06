@@ -8,7 +8,7 @@ const LINK_LABELS = [
 ]
 
 const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]'
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]'
 
 function getActiveLinks(links) {
   if (!links || typeof links !== 'object') {
@@ -24,13 +24,23 @@ function getActiveLinks(links) {
   return items
 }
 
-function ProjectPreviewImage({ src, title }) {
+function ProjectPreviewWindow({ src, title }) {
   const [failed, setFailed] = useState(false)
   if (!src || failed) {
     return null
   }
   return (
     <div className="mb-6 overflow-hidden rounded-lg border border-[var(--border-line)] bg-[var(--bg-canvas)]">
+      <div className="flex items-center justify-between border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-3.5 py-2">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+          <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+          <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+        </div>
+        <span translate="no" className="font-mono-spec text-[11px] text-[var(--ink-muted)]">
+          SQL + MongoDB Workbench
+        </span>
+      </div>
       <img
         src={src}
         alt={`Tangkapan layar ${title}`}
@@ -48,18 +58,18 @@ export function ProjectsSection({ projects, onOpenDemo }) {
   return (
     <section
       id="proyek"
-      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16 lg:py-20"
+      className="scroll-mt-20 border-t border-[var(--border-line)] py-12 sm:py-16"
     >
-      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em] text-balance text-[var(--ink-primary)] sm:text-3xl">
+      <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+        <h2 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
           Proyek
         </h2>
-        <p className="text-sm text-[var(--ink-muted)]">
-          Beberapa latihan dan studi kasus dari materi kuliah Sistem Informasi
+        <p className="text-xs text-[var(--ink-muted)]">
+          Studi kasus interaktif dari materi kuliah Sistem Informasi
         </p>
       </div>
 
-      <div className="mt-7 grid gap-4 md:grid-cols-2">
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
         {projects.map((project, index) => {
           const activeLinks = getActiveLinks(project.links)
           const isFeatured = index === 0
@@ -70,38 +80,42 @@ export function ProjectsSection({ projects, onOpenDemo }) {
           return (
             <article
               key={project.id}
-              className={`surface-card flex flex-col p-5 sm:p-7 lg:p-8 ${isFeatured ? 'md:col-span-2' : ''}`}
+              className={`surface-card flex flex-col p-5 hover:border-[var(--border-strong)] sm:p-6 ${
+                isFeatured ? 'md:col-span-2' : ''
+              }`}
             >
               {hasImage ? (
-                <ProjectPreviewImage src={project.image.trim()} title={project.title} />
+                <ProjectPreviewWindow src={project.image.trim()} title={project.title} />
               ) : null}
 
               <div
                 className={
                   isFeatured
-                    ? 'grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start'
-                    : 'flex flex-1 flex-col justify-between gap-6'
+                    ? 'grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start'
+                    : 'flex flex-1 flex-col justify-between gap-5'
                 }
               >
                 <div>
-                  <p translate="no" className="text-xs font-medium text-[var(--ink-muted)]">
-                    {project.category}
-                  </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <span translate="no" className="font-mono-spec text-[11px] text-[var(--ink-muted)]">
+                      {project.category}
+                    </span>
+                  </div>
 
-                  <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.015em] text-balance text-[var(--ink-primary)]">
+                  <h3 className="mt-1.5 text-base font-semibold tracking-[-0.01em] text-balance text-[var(--ink-primary)] sm:text-lg">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-2.5 max-w-[60ch] text-[14px] leading-[1.65] text-pretty text-[var(--ink-secondary)]">
                     {project.description}
                   </p>
 
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                  <ul className="mt-3.5 flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <li
                         key={tag}
                         translate="no"
-                        className="font-mono-spec rounded border border-[var(--border-line)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-xs text-[var(--ink-primary)]"
+                        className="font-mono-spec rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]"
                       >
                         {tag}
                       </li>
@@ -109,7 +123,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                   </ul>
 
                   {hasInternalDemo || activeLinks.length > 0 ? (
-                    <div className="mt-6 flex flex-wrap items-center gap-3.5">
+                    <div className="mt-5 flex flex-wrap items-center gap-4">
                       {hasInternalDemo ? (
                         <a
                           href={`?demo=${project.internalDemo.trim()}`}
@@ -126,10 +140,10 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                               onOpenDemo(project.internalDemo.trim())
                             }
                           }}
-                          className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-[background-color] duration-150 hover:bg-[var(--accent-hover)] sm:w-auto ${focusRing}`}
+                          className={`tactile-press inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--ink-muted)] sm:min-h-8 sm:w-auto ${focusRing}`}
                         >
                           <span>Lihat Simulasi</span>
-                          <ArrowUpRightIcon className="h-4 w-4" />
+                          <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                         </a>
                       ) : null}
 
@@ -139,7 +153,7 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1 text-sm font-medium text-[var(--accent-text)] underline decoration-[var(--accent-border)] transition-[color] duration-150 hover:text-[var(--accent-hover)] ${focusRing}`}
+                          className={`inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-[color] duration-150 hover:text-[var(--ink-primary)] ${focusRing}`}
                         >
                           <span>{item.label}</span>
                           <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -150,10 +164,10 @@ export function ProjectsSection({ projects, onOpenDemo }) {
                 </div>
 
                 <ul
-                  className={`space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] ${
+                  className={`space-y-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)] ${
                     isFeatured
-                      ? 'border-t border-[var(--border-line)] pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8'
-                      : 'border-t border-[var(--border-line)] pt-5'
+                      ? 'border-t border-[var(--border-line)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6'
+                      : 'border-t border-[var(--border-line)] pt-4'
                   }`}
                 >
                   {project.highlights.map((point, idx) => (

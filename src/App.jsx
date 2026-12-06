@@ -10,6 +10,7 @@ import { ContactSection, SiteFooter } from './components/ContactSection.jsx'
 import { ColdChainLab } from './components/ColdChainLab.jsx'
 import { SmartQueueLab } from './components/SmartQueueLab.jsx'
 import { CampusRoomLab } from './components/CampusRoomLab.jsx'
+import { CommandMenu } from './components/CommandMenu.jsx'
 
 const VALID_DEMOS = new Set(['coldchain', 'queue', 'campus-room'])
 
@@ -25,6 +26,7 @@ function readActiveDemoFromUrl() {
 export function App() {
   const { theme, toggleTheme } = useTheme()
   const [activeDemo, setActiveDemo] = useState(readActiveDemoFromUrl)
+  const [commandOpen, setCommandOpen] = useState(false)
 
   useEffect(() => {
     function handlePopState() {
@@ -32,6 +34,17 @@ export function App() {
     }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  useEffect(() => {
+    function handleGlobalShortcut(event) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setCommandOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', handleGlobalShortcut)
+    return () => window.removeEventListener('keydown', handleGlobalShortcut)
   }, [])
 
   const openDemo = useCallback((demoKey) => {
@@ -75,9 +88,10 @@ export function App() {
         brand={portfolioData.owner.fullName}
         theme={theme}
         onToggleTheme={toggleTheme}
+        onOpenCommand={() => setCommandOpen(true)}
       />
 
-      <main id="main-content" className="mx-auto max-w-5xl px-5 sm:px-8">
+      <main id="main-content" className="mx-auto max-w-4xl px-4 sm:px-8">
         <Hero owner={portfolioData.owner} />
         <OverviewSection about={portfolioData.about} />
         <CapabilitiesSection
@@ -95,6 +109,17 @@ export function App() {
       </main>
 
       <SiteFooter ownerName={portfolioData.owner.fullName} />
+
+      <CommandMenu
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onOpenDemo={openDemo}
+        onToggleTheme={toggleTheme}
+        theme={theme}
+        email={portfolioData.contact.email}
+        cvUrl={portfolioData.owner.cvUrl}
+        githubUrl={portfolioData.contact.githubUrl}
+      />
     </div>
   )
 }

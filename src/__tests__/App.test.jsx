@@ -6,7 +6,7 @@ import App from '../App.jsx'
 
 describe('App integration', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<meta name="theme-color" content="#111110" />'
+    document.head.innerHTML = '<meta name="theme-color" content="#0A0A0B" />'
     delete document.documentElement.dataset.theme
     window.localStorage.clear()
   })
@@ -41,6 +41,18 @@ describe('App integration', () => {
 
     const desktopTopNav = screen.getByRole('navigation', { name: /navigasi utama/i })
     expect(desktopTopNav.className).toContain('md:flex')
+  })
+
+  it('opens and closes the Ctrl+K Command Menu via keyboard shortcut', () => {
+    render(<App />)
+
+    expect(screen.queryByRole('dialog', { name: /menu perintah cepat/i })).toBeNull()
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true })
+    expect(screen.getByRole('dialog', { name: /menu perintah cepat/i })).toBeInTheDocument()
+
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: /menu perintah cepat/i })).toBeNull()
   })
 
   it('uses Hanken Grotesk + IBM Plex Mono without AI-overused fonts or eyebrow kickers', () => {
